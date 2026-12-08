@@ -1,8 +1,11 @@
 # Don't Lie: The Wall $\longrightarrow$ Its Map $\longrightarrow$ The Door
 ### Proof-Carrying Monotone 1-in-3 SAT Solving & Algebraic–Integer Blindness Barriers in Pure Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24959336.svg)](https://doi.org/10.5281/zenodo.24959336)
+
 **Author:** Miguel Gutierrez (Independent Researcher, `miguelgutierrezbarcelo@gmail.com`)  
 **Repository:** https://github.com/its-miguel/dont-lie  
+**DOI:** https://doi.org/10.5281/zenodo.24959336  
 **License:** Code & Lean 4 formalization under [Apache-2.0](LICENSE); manuscripts under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ---
@@ -85,7 +88,10 @@ If you build on this work, please cite the repository via GitHub's **"Cite this 
   author       = {Miguel Gutierrez},
   title        = {Don't Lie (The Wall, Its Map, and The Door): Proof-Carrying Monotone 1-in-3 SAT Solving and Algebraic--Integer Blindness Barriers in Pure Lean 4},
   year         = {2026},
-  month        = nov,
-  howpublished = {\url{https://github.com/its-miguel/dont-lie}}
+  month        = dec,
+  publisher    = {Zenodo},
+  version      = {v3.0.1},
+  doi          = {10.5281/zenodo.24959336},
+  url          = {https://doi.org/10.5281/zenodo.24959336}
 }
 ```
