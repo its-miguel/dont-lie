@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/its-miguel/dont-lie"
 url: "https://github.com/its-miguel/dont-lie"
 license: Apache-2.0
-version: "3.0.0"
-date-released: "2026-11-27"
+version: "3.0.1"
+date-released: 2026-12-07
 keywords:
   - monotone 1-in-3 sat
   - proof complexity
