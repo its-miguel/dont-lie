@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: "If you use this software, Lean 4 formalization, or any paper from the Don't Lie Trilogy, please cite it as below."
+title: "Don't Lie (The Wall, Its Map, and The Door): Proof-Carrying Monotone 1-in-3 SAT Solving and Algebraic-Integer Blindness Barriers in Pure Lean 4"
+type: software
+authors:
+  - family-names: "Gutierrez"
+    given-names: "Miguel"
+    email: "miguelgutierrezbarcelo@gmail.com"
+repository-code: "https://github.com/its-miguel/dont-lie"
+url: "https://github.com/its-miguel/dont-lie"
+license: Apache-2.0
+version: "3.0.0"
+date-released: "2026-11-27"
+keywords:
+  - monotone 1-in-3 sat
+  - proof complexity
+  - lean 4
+  - cutting planes
+  - polynomial calculus
+  - stabbing planes
+  - formal verification
+  - rust
+references:
+  - type: article
+    title: "The Wall: Fast, Zero-Backtracking Constraint Solving with Machine-Checked Proofs in Lean 4"
+    authors:
+      - family-names: "Gutierrez"
+        given-names: "Miguel"
+    year: 2026
+    month: 11
+    url: "https://github.com/its-miguel/dont-lie/blob/main/paper/dont_lie_paper.pdf"
+    notes: "Paper I of the Don't Lie Trilogy: The Wall -> Its Map -> The Door."
+  - type: article
+    title: "Its Map: Formalized Algebraic-Integer Blindness Barriers for Monotone 1-in-3 SAT in Pure Lean 4"
+    authors:
+      - family-names: "Gutierrez"
+        given-names: "Miguel"
+    year: 2026
+    month: 11
+    url: "https://github.com/its-miguel/dont-lie/blob/main/paper/its_map_paper.pdf"
+    notes: "Paper II of the Don't Lie Trilogy: The Wall -> Its Map -> The Door."
+  - type: article
+    title: "The Door: Breaking Algebraic-Integer Blindness via Bidirectional Z <-> F2 Lifting and Shallow Stabbing Planes"
+    authors:
+      - family-names: "Gutierrez"
+        given-names: "Miguel"
+    year: 2026
+    month: 11
+    url: "https://github.com/its-miguel/dont-lie/blob/main/paper/the_door_paper.pdf"
+    notes: "Paper III of the Don't Lie Trilogy: The Wall -> Its Map -> The Door."

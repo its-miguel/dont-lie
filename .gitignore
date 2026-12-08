@@ -38,3 +38,6 @@ paper/*.fls
 paper/*.fdb_latexmk
 paper/*.synctex.gz
 paper/*.toc
+
+# Separate local evaluation / pitch scratch (excluded from public trilogy release)
+reports/ortools_eval/
