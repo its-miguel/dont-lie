@@ -68,7 +68,7 @@ impl AlgebraicState {
     }
 
     #[inline]
-    fn push_lin_step(&mut self, step: ProofStep) -> usize {
+    pub(crate) fn push_lin_step(&mut self, step: ProofStep) -> usize {
         if self.record_proof {
             self.proof_steps.push(step);
             let id = self.next_lemma_id;
@@ -80,7 +80,7 @@ impl AlgebraicState {
     }
 
     #[inline]
-    fn push_ann_step(&mut self, step: ProofStep) {
+    pub(crate) fn push_ann_step(&mut self, step: ProofStep) {
         if self.record_proof {
             self.proof_steps.push(step);
         }
@@ -92,7 +92,7 @@ impl AlgebraicState {
     }
 
     #[inline]
-    fn set_ann_raw(&mut self, u: usize, v: usize) -> bool {
+    pub(crate) fn set_ann_raw(&mut self, u: usize, v: usize) -> bool {
         let idx1 = u * self.n_words + (v >> 6);
         let mask1 = 1u64 << (v & 63);
         if (self.ann[idx1] & mask1) != 0 {
@@ -292,7 +292,7 @@ impl AlgebraicState {
         }
         let n = self.n;
         let n_words = self.n_words;
-        let max_rounds = 16usize.min(n + 2);
+        let max_rounds = 32usize.min(n + 2);
         let mut s_used = 0u64;
 
         for _round in 0..max_rounds {
@@ -301,8 +301,11 @@ impl AlgebraicState {
             // 1. Extract constants and binary equivalences from RREF
             let mut new_consts: Vec<(usize, u8, usize)> = Vec::new();
             let mut bin_eqs: Vec<(usize, usize, u8, usize)> = Vec::new();
-            // Signature map for finding x_p1 ^ x_p2 = c across two RREF rows with identical free tail
-            let mut sig_map: HashMap<Vec<u64>, (usize, u8, usize)> = HashMap::new();
+            // First-representative tail-bucketing by (tail_signature, rhs) across all weights >= 1:
+            // - weight 1 (tail == 0): pairs fixed zeros via F2Xor for SubstAnnihilator merging
+            // - weight 2: pairs anti-equivalences (p1 ^ v = 1, p2 ^ v = 1 -> p1 ^ p2 = 0) and NegEquivClauseZero
+            // - weight > 2: pairs matching tails across rhs in {0, 1}
+            let mut sig_by_rhs: HashMap<Vec<u64>, [Option<(usize, usize)>; 2]> = HashMap::new();
 
             for p_idx in 0..self.pivot_cols.len() {
                 let pcol = self.pivot_cols[p_idx];
@@ -325,11 +328,9 @@ impl AlgebraicState {
                             }
                         }
                     }
-                    if total_bits > 2 {
-                        self.scratch_sig.copy_from_slice(&prow.words);
-                        self.scratch_sig[pcol >> 6] ^= 1u64 << (pcol & 63);
-                    }
-                    (prow.rhs, prow.lemma_id, total_bits, other_col)
+                    self.scratch_sig.copy_from_slice(&prow.words);
+                    self.scratch_sig[pcol >> 6] ^= 1u64 << (pcol & 63);
+                    (prow.rhs & 1, prow.lemma_id, total_bits, other_col)
                 };
                 if total_bits == 1 {
                     if self.fixed[pcol].is_none() {
@@ -348,18 +349,25 @@ impl AlgebraicState {
                     }
                 } else if total_bits == 2 {
                     bin_eqs.push((pcol, other_col, prow_rhs, prow_lemma_id));
-                } else {
-                    if let Some(&(prev_pcol, prev_rhs, prev_id)) = sig_map.get(&self.scratch_sig) {
-                        // XORing these two rows yields x_pcol ^ x_prev_pcol = prow.rhs ^ prev_rhs!
-                        let eq_rhs = prow_rhs ^ prev_rhs;
-                        let eq_id = self.push_lin_step(ProofStep::F2Xor {
-                            lhs: prev_id,
-                            rhs: prow_lemma_id,
-                        });
-                        bin_eqs.push((prev_pcol, pcol, eq_rhs, eq_id));
-                    } else {
-                        sig_map.insert(self.scratch_sig.clone(), (pcol, prow_rhs, prow_lemma_id));
+                }
+
+                if let Some(&reps) = sig_by_rhs.get(&self.scratch_sig) {
+                    for other_rhs in [0u8, 1u8] {
+                        if let Some((prev_pcol, prev_id)) = reps[other_rhs as usize] {
+                            let eq_rhs = prow_rhs ^ other_rhs;
+                            let eq_id = self.push_lin_step(ProofStep::F2Xor {
+                                lhs: prev_id,
+                                rhs: prow_lemma_id,
+                            });
+                            bin_eqs.push((prev_pcol, pcol, eq_rhs, eq_id));
+                        }
                     }
+                }
+                let entry = sig_by_rhs
+                    .entry(self.scratch_sig.clone())
+                    .or_insert([None, None]);
+                if entry[prow_rhs as usize].is_none() {
+                    entry[prow_rhs as usize] = Some((pcol, prow_lemma_id));
                 }
             }
 
@@ -555,7 +563,7 @@ impl AlgebraicState {
                                 let b = w_bits.trailing_zeros() as usize;
                                 let w = (w_idx << 6) + b;
                                 w_bits &= w_bits - 1;
-                                if w >= n || w == c_lit || self.fixed[w].is_some() {
+                                if w >= n || w == c_lit {
                                     continue;
                                 }
                                 let bw = w * n_words;
@@ -743,11 +751,35 @@ impl AlgebraicState {
         s_poly_budget: u64,
         max_passes: usize,
     ) -> (bool, usize) {
+        let probe_budget = (s_poly_budget / (self.n as u64 + 1)).max(512);
+        self.run_root_failed_literal_elim_with_budget(
+            inst,
+            inc,
+            ledger,
+            probe_budget,
+            s_poly_budget,
+            max_passes,
+            None,
+        )
+    }
+
+    /// Configurable depth-1 Failed-Literal Elimination at the root with explicit `probe_budget`,
+    /// `root_close_budget`, and optional `max_vars_per_pass` cap (on unfixed variables sorted by
+    /// clause degree descending).
+    pub fn run_root_failed_literal_elim_with_budget(
+        &mut self,
+        inst: &Instance,
+        inc: &Incidence,
+        ledger: &mut BitLedger,
+        probe_budget: u64,
+        root_close_budget: u64,
+        max_passes: usize,
+        max_vars_per_pass: Option<usize>,
+    ) -> (bool, usize) {
         if self.inconsistent {
             return (false, 0);
         }
         let n = self.n;
-        let probe_budget = (s_poly_budget / (n as u64 + 1)).max(512);
         let mut total_elims = 0usize;
 
         let mut var_order: Vec<usize> = (0..n).collect();
@@ -755,6 +787,7 @@ impl AlgebraicState {
 
         for _pass in 0..max_passes {
             let mut pass_progress = false;
+            let mut tested_unfixed = 0usize;
 
             // Keep a lightweight non-proof clone for fast probing
             let mut base_probe = self.clone();
@@ -765,6 +798,13 @@ impl AlgebraicState {
                 if self.fixed[v].is_some() {
                     continue;
                 }
+                if let Some(cap) = max_vars_per_pass {
+                    if tested_unfixed >= cap {
+                        break;
+                    }
+                }
+                tested_unfixed += 1;
+
                 for test_val in [1u8, 0u8] {
                     if self.fixed[v].is_some() {
                         break;
@@ -800,7 +840,7 @@ impl AlgebraicState {
                         }
                         sub_alg.next_lemma_id = assumed_id;
                         let sub_ok = sub_alg.init_from_instance(inst, ledger)
-                            && sub_alg.close(inst, inc, ledger, probe_budget * 2);
+                            && sub_alg.close(inst, inc, ledger, probe_budget.saturating_mul(2));
                         if sub_ok || !sub_alg.inconsistent {
                             // Subproof relied on non-constant root facts (e.g. gadget eqs); skip safely
                             continue;
@@ -818,7 +858,7 @@ impl AlgebraicState {
                     pass_progress = true;
 
                     let root_ok = self.add_const(v, forced_val, lid, ledger)
-                        && self.close(inst, inc, ledger, s_poly_budget);
+                        && self.close(inst, inc, ledger, root_close_budget);
                     if !root_ok {
                         return (false, total_elims);
                     }

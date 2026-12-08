@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!70!black
+}
+
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\penalty0\hspace{0pt}}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{intuition}[1]{
+  colback=blue!4,
+  colframe=blue!55!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.7pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+\newtcolorbox{openproblembox}[1]{
+  colback=orange!5,
+  colframe=orange!65!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.7pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=10pt,after skip=10pt
+}
+
+\newtcolorbox{falsificationbox}[1]{
+  colback=red!4,
+  colframe=red!60!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.7pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+% Status Badges (exact Paper II tags + Phase 5 honest replay tag)
+\newcommand{\badgeproved}{\textnormal{\textcolor{teal!70!black}{\texttt{\textbf{[PROVED]}}}}}
+\newcommand{\badgelean}{\textnormal{\textcolor{blue!65!black}{\texttt{\textbf{[VERIFIED IN LEAN 4]}}}}}
+\newcommand{\badgepy}{\textnormal{\textcolor{cyan!60!black}{\texttt{\textbf{[VERIFIED IN PYTHON]}}}}}
+\newcommand{\badgerust}{\textnormal{\textcolor{violet!70!black}{\texttt{\textbf{[VERIFIED IN RUST]}}}}}
+\newcommand{\badgefalsified}{\textnormal{\textcolor{red!70!black}{\texttt{\textbf{[FALSIFIED]}}}}}
+\newcommand{\badgeopen}{\textnormal{\textcolor{orange!75!black}{\texttt{\textbf{[OPEN OBSTRUCTION]}}}}}
+\newcommand{\badgestatic}{\textnormal{\textcolor{brown!75!black}{\texttt{\textbf{[STATIC + PYTHON REPLAY VERIFIED]}}}}}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PiDL}{\Pi_{\mathrm{DL}}}
+\newcommand{\PiDoor}{\Pi_{\mathrm{Door}}}
+\newcommand{\ghyp}{g_{\mathrm{hyp}}}
+\newcommand{\gbip}{g_{\mathrm{bip}}}
+\newcommand{\dodd}{\partial_{\mathrm{odd}}}
+\newcommand{\Gexcl}{G_{\mathrm{excl}}}
+\newcommand{\aff}{\mathrm{aff}_{\F}}
+
+\title{\textbf{\LARGE The Door}\\[5pt]
+{\large Breaking Algebraic--Integer Blindness via Bidirectional $\mathbb{Z} \leftrightarrow \mathbb{F}_2$ Lifting and Shallow Stabbing Planes}\\[4pt]
+{\normalsize\itshape Paper~III of the Trilogy: The Wall $\longrightarrow$ Its Map $\longrightarrow$ The Door}}
+\author{Miguel Gutierrez\\
+\small Independent Researcher \textbar\ \texttt{miguelgutierrezbarcelo@gmail.com}\\
+\small Code \& Lean~4 Artifacts: \url{https://github.com/its-miguel/dont-lie}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Across Papers~I (\emph{The Wall}, $69/72$ high-scale) and II (\emph{Its Map}, $72/72$ high-scale plus $22{,}568$ lines of pure Lean~\texttt{4.36.0}), we established that unidirectional $\F \to \Z$ reasoning combined with depth-1 Failed-Literal Elimination ($\PiDL(d, R)$ / Rust Layer~2.8) stalls completely once a Monotone 1-in-3 SAT formula exhibits consistent $\F$ parities, zero $\Lambda^2$ odd-boundary nullity (\texttt{L2\_null = 0}), no $K_4$ exclusion cliques, and hypergraph girth $\ghyp \ge 6$. In this capstone (\textbf{Paper~III: \emph{The Door}}), we construct and certify a $20$-instance \texttt{F7} ($n \in \{120, 180, 250, 350, 500\}$, $\ghyp = 6$) locked vault on which Layer~2.8, $\mathrm{PC}_2(\F)$, $\mathrm{PC}_3(\F)$, and standalone root degree-2 Sum-of-Squares all score \textbf{$0/20$ ($0\%$)}. We then design, falsify, and verify four candidate escape mechanisms (\textbf{Keys~1--4}) head-to-head. Our positive synthesis---combining \textbf{Key~1} (Farkas-certified bidirectional $\Z \leftrightarrow \F$ lifts and shallow Stabbing Planes with integer hyperplane bit-width \texttt{max\_int\_bits = 2}) and \textbf{Key~2}'s quotient-ranked top-4 bounded FLE lookahead---yields \textbf{Rust Layer~3.0}, which breaks \texttt{F7} at \textbf{$20/20$ ($100\%$)} in $19.998\,\text{s}$ total ($224$ SP branches, max depth $9$, $744$ pre-pruning / $734$ post-pruning Farkas lifts) while maintaining zero regressions across $140/140$ parity, $72/72$ \texttt{F1}--\texttt{F5}, and $18/18$ \texttt{F6} (\textbf{$92/92$ combined \texttt{F1}--\texttt{F5}+\texttt{F7}; $110/110$ including \texttt{F6}}). Equally centrally, controlled ablations \emph{falsify} three tempting shortcuts: pure SP+quotient ordering without lookahead ($1.0318\times$ splits vs.\ \texttt{MaxDeg}), standalone root degree-2 SoS/SDP + Padberg cuts ($0/20$ closed), and dual-hypergraph tensor contraction beyond $n \ge 350$ due to an intrinsic linear treewidth wall ($w \approx 0.18n$). Finally, we extend pure Lean~\texttt{4.36.0} (\texttt{0} Mathlib, \texttt{0} \texttt{sorry}, \texttt{0} custom axioms) from $22{,}568$ to \textbf{$26{,}815$ lines} across $16$ files with a $32$-rule \texttt{UnifiedProofStep} and recursive \texttt{ProofTree} soundness theorem (\texttt{proof\_tree\_sound}), exporting and compressing the real $\ghyp = 6$ certificate \texttt{F7120s121001Cert} ($19{,}671 \to 3{,}264$ pruned Rust steps $\to 3{,}268$ Lean steps, depth $3$) and proving it UNSAT via pure-kernel \texttt{by decide} (\texttt{lake build}: \textbf{$34/34$ jobs}, \texttt{0} errors, \texttt{0} warnings, \texttt{\#print axioms}: \texttt{[propext, Classical.choice, Quot.sound]} only).
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Trilogy Synthesis: \texorpdfstring{\emph{The Wall} $\to$ \emph{Its Map} $\to$ \emph{The Door}}{The Wall -> Its Map -> The Door}}
+\label{sec:intro}
+
+\subsection{Completing the Monotone 1-in-3 SAT Trilogy}
+Paper~I (\emph{Don't Lie / The Wall}~\cite{gutierrez2026wall}) introduced a zero-backtracking, proof-carrying Rust solver for Monotone 1-in-3 SAT ($x_a + x_b + x_c = 1$), demonstrating that an adversarial falsification loop over $\F$ parity algebra, gadget peeling, $\Z$ cutting planes, and depth-1 Failed-Literal Elimination (FLE) could resolve $140/140$ parity instances and $69/72$ ($95.8\%$) high-scale benchmarks in $328.8\,\text{KB}$ of RAM while checking refutations up to $783$ variables inside Lean~4's kernel. Paper~II (\emph{Its Map}~\cite{gutierrez2026map}) diagnosed the exact algebraic and geometric barriers of that unified unidirectional system $\PiDL(d, R)$: it proved the Hypertree Affine Hull Theorem (Lemma~A), characterized $\mathrm{PC}_2(\F)$ via Odd-Boundary Non-Isotropy (\texttt{Lambda2Obstruction.lean}), proved Constructive Rainbow 3-Coloring Local Rank-$\infty$ Cutting Planes Immunity (\texttt{expansion18\_rank\_inf\_immunity} in \texttt{DualPhiImmunity.lean}), upgraded \texttt{verifier.rs} depth-1 FLE to lift Rust Layer~2.8 to $72/72$ ($100.0\%$) on \texttt{F1}--\texttt{F6} in $7.898\,\text{s}$, and sealed a $22{,}568$-line pure Lean~4 codebase ($32/32$ \texttt{lake build} jobs).
+
+Yet \emph{Its Map} also revealed exactly where $\PiDL(d, R)$ hits a structural wall. Recall Paper~II's ``Two Ghosts'' picture:
+\begin{itemize}
+  \item \textbf{The $\F$ Ghost:} When $m < n$ and $L(F)$ has full row rank $m$, the parity subspace has dimension $k = n - m > 0$ ($2^k$ parity solutions). At $\ghyp \ge 6$ and \texttt{L2\_null = 0}, neither local gadget peeling nor $\mathrm{PC}_2(\F)$ nor matched-density $\mathrm{PC}_3(\F)$ nor depth-1 FLE extracts a single root constant or contradiction.
+  \item \textbf{The $\Z$ Ghost:} The uniform fractional point $x^* = \mathbf{1}/3$ satisfies every clause equality ($1/3+1/3+1/3=1$), box bound ($0 \le 1/3 \le 1$), exclusion edge, and triangle clique cut ($K_4$-free by Lemma~D1). As long as the $\F \to \Z$ bridge is unidirectional and empty, integer cutting planes never move.
+\end{itemize}
+
+\textbf{Paper~III (\emph{The Door})} asks: \emph{what is the minimal, machine-certifiable extension $\PiDoor$ beyond $\PiDL(d, R)$ that shatters the $\ghyp = 6$ wall without losing exact low-bit-width integer verification?} Table~\ref{tab:trilogy_synthesis} summarizes the complete progression across all three papers.
+
+\begin{table}[!ht]
+\centering
+\caption{Trilogy Synthesis across \emph{The Wall} (Paper~I), \emph{Its Map} (Paper~II), and \emph{The Door} (Paper~III). High-scale counts reflect the $72$-instance \texttt{F1}--\texttt{F5} suite ($n \in \{150, 300, 600\}$) and the $20$-instance \texttt{F7} ($\ghyp = 6$, $n \in \{120\text{--}500\}$) vault; the coupled \texttt{F6} suite adds $18$ instances ($9\mathrm{S}/9\mathrm{U}$), bringing Paper~III's full regression total to $110/110$ (plus $140/140$ parity).}
+\label{tab:trilogy_synthesis}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Paper~I (\emph{The Wall})} & \textbf{Paper~II (\emph{Its Map})} & \textbf{Paper~III (\emph{The Door})} \\
+\midrule
+\textbf{Core Objective} & Zero-backtracking 4-lens solver \& pure-kernel \texttt{by decide} bridge & Formalize $\PiDL(d, R)$ algebraic \& geometric blindness barriers & Break $\ghyp=6$ blindness via bidirectional $\Z \leftrightarrow \F$ + shallow SP \\
+\midrule
+\textbf{Rust Solver Layer} & Layer~2.8 pre-upgrade ($46/72$ L2 $\to$ $69/72$ L2.8) & Layer~2.8 upgraded ($47/72$ L2 $\to$ $72/72$ L2.8 in $7.898\,\text{s}$) & \textbf{Layer~3.0}: Key~1 Farkas+SP + Key~2 Top-4 FLE + cone pruning \\
+\midrule
+\textbf{140-Parity / \texttt{F1}--\texttt{F5} / \texttt{F6}} & $140/140$ / $69/72$ ($95.8\%$) / $17/18$ & $140/140$ / $72/72$ ($100\%$) / $18/18$ & $140/140$ / $72/72$ ($100\%$) / $18/18$ \\
+\midrule
+\textbf{\texttt{F7} Vault ($20$ inst., $\ghyp=6$)} & --- & $0/20$ ($0\%$ — L2.8, $\mathrm{PC}_2$, $\mathrm{PC}_3$ all blind) & \textbf{$20/20$ ($100\%$)} in $19.998\,\text{s}$ ($224$ SP branches, depth $\le 9$) \\
+\midrule
+\textbf{Combined High-Scale} & $69/72$ ($95.8\%$) & $72/72$ ($100.0\%$) & \textbf{$92/92$ ($100.0\%$)} ($72/72$ \texttt{F1}--\texttt{F5} + $20/20$ \texttt{F7}; $110/110$ w/\ \texttt{F6}) \\
+\midrule
+\textbf{Integer Bit-Width} & $\le 4$ bits / $328.8\,\text{KB}$ RAM & $\le 4$ bits / $328.8\,\text{KB}$ RAM & \texttt{max\_int\_bits = 2} (\texttt{max\_farkas\_int\_bits} $\in [6, 30]$) \\
+\midrule
+\textbf{Pure Lean~4.36.0 Codebase} & Phase~1 kernel checker ($22$ \texttt{lake} jobs; \texttt{by decide} to $n=783$) & $22{,}568$ lines across $15$ \texttt{.lean} files ($32/32$ \texttt{lake} jobs) & \textbf{$26{,}815$ lines} across $16$ \texttt{.lean} files ($34/34$ \texttt{lake} jobs; $32$ rules + \texttt{ProofTree}) \\
+\midrule
+\textbf{Flagship Lean~4 Artifacts} & \texttt{unified\_certificate\_sound} (\texttt{tseitin\_610}, \texttt{php\_637}, \texttt{hybrid\_783}) & \texttt{hypertree\_affine\_hull}, \texttt{odd\_boundary\_...}, \texttt{expansion18\_rank\_inf\_immunity}, \texttt{f4\_300\_s4511\_unsat} & \texttt{proof\_tree\_sound}, \texttt{layer3\_*} ($3$ pos + $4$ neg tests), \texttt{f7\_120\_s121001\_unsat} ($3{,}268$ steps) \\
+\midrule
+\textbf{Falsified Hypotheses} & Pairwise flows; naive \texttt{Fraction} Cholesky ($3{,}566$ bits) & Naive BO06, $L_\infty$, global $|S|>r$, $g=6$ $[A\mid A^\top]$, \texttt{verifier.rs} FLE blindness & Pure SP+quotient ordering ($1.0318\times$); standalone root SoS ($0/20$); Tensor Min-Cut ($w \approx 0.18n$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Architecture of \emph{The Door}: Bidirectional \texorpdfstring{$\Z \leftrightarrow \F$}{Z <-> F2} and \texttt{ProofTree}}
+The architectural diagram below contrasts Paper~III's bidirectional $\PiDoor$ loop against Paper~II's unidirectional $\PiDL(d, R)$. Rather than introducing an untrusted external solver or blowing up integer bit-widths, \texttt{Layer30Solver} couples sparse $\F$ Markowitz elimination and depth-1 FLE directly with a sparse bounded dual simplex solver via exact Farkas-certified lifts, while isolating recursive integer branching ($a^\top x \le b_{\mathrm{le}} \lor a^\top x \ge b_{\mathrm{ge}}$, $b_{\mathrm{ge}} \le b_{\mathrm{le}} + 1$) inside a clean inductive \texttt{ProofTree} checked by both \texttt{rust\_layer2/src/verifier.rs} and Lean~4's \texttt{Certificate.lean}.
+
+\begin{center}
+\begin{tcolorbox}[colback=gray!3,colframe=gray!55!black,title=\textbf{Layer~3.0 Architecture ($\PiDoor$): Bidirectional $\Z \leftrightarrow \F$ Bridge and Recursive \texttt{ProofTree}},fonttitle=\small\bfseries,arc=3pt,boxrule=0.6pt]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.75cm and 1.2cm,
+  lens/.style={rectangle, rounded corners=3pt, draw=blue!65!black, fill=blue!4, thick, align=center, inner sep=6pt, font=\footnotesize},
+  bridge/.style={rectangle, rounded corners=3pt, draw=teal!75!black, fill=teal!7, thick, align=center, inner sep=5pt, font=\footnotesize},
+  tree/.style={rectangle, rounded corners=3pt, draw=violet!70!black, fill=violet!6, thick, align=center, inner sep=6pt, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.1mm]}, thick}
+]
+  \node[lens] (L1) {\textbf{Lens~1: $\F$ Parity + Annihilators + Top-4 FLE}\\Sparse Markowitz RREF, \texttt{Deg3}, Quotient-Ranked Lookahead};
+  \node[lens, right=2.4cm of L1] (L2) {\textbf{Lens~2: $\Z$ Polytope + Bounded Dual Simplex}\\Clauses, Box Bounds, CG Cuts, Exact Rational Duals};
+  \path (L1) -- (L2) coordinate[midway] (MID);
+  \node[bridge, above=0.85cm of MID] (F2Z) {\textbf{$\F \to \Z$ Lifts}\\ \texttt{IntegerConst}, \texttt{Equiv}, \texttt{AntiEquiv}, \texttt{Ann}, \texttt{CliqueLift}};
+  \node[bridge, below=0.85cm of MID] (Z2F) {\textbf{$\Z \to \F$ Farkas Lifts (Root/Prefix Only)}\\ \texttt{ZImpliedConst}, \texttt{Ann}, \texttt{Equiv}, \texttt{EqualityToF2}};
+  \node[tree, below=0.75cm of Z2F] (SP) {\textbf{Shallow Stabbing Planes \texttt{ProofTree} (\texttt{geRhs <= leRhs + 1})}\\$\text{\texttt{Split}}(\mathrm{prefix}, a, b_{\mathrm{le}}, b_{\mathrm{ge}}, T_{\le}, T_{\ge}) \mid \text{\texttt{Leaf}}(\mathrm{steps}) \implies$ Cone Pruner $\to$ \texttt{verify\_proof\_tree} / Lean~4 \texttt{proof\_tree\_sound}};
+
+  \draw[arr] (L1.north) |- (F2Z.west);
+  \draw[arr] (F2Z.east) -| (L2.north);
+  \draw[arr] (L2.south) |- (Z2F.east);
+  \draw[arr] (Z2F.west) -| (L1.south);
+  \draw[arr, dashed] ([xshift=-0.8cm]L1.south) -- ([xshift=-0.8cm]L1.south |- SP.north);
+  \draw[arr, dashed] ([xshift=0.8cm]L2.south) -- ([xshift=0.8cm]L2.south |- SP.north);
+\end{tikzpicture}%
+}
+\end{tcolorbox}
+\end{center}
+
+\subsection{Contributions and Honesty Discipline}
+Every empirical claim in this manuscript is bound to verified artifacts in \texttt{reports/the\_door/}, \texttt{rust\_layer2/}, and \texttt{lean4\_layer3/}, independently audited by \texttt{e2e\_soundness\_audit.py} (\texttt{overall\_passed = true}, \texttt{false\_claim\_count = 0}). Following Paper~I and Paper~II's ``Don't Lie'' standard, we explicitly distinguish:
+\begin{enumerate}
+  \item \textbf{Certified successes:} Rust Layer~3.0 resolves $92/92$ high-scale instances ($72/72$ \texttt{F1}--\texttt{F5} + $20/20$ \texttt{F7}) plus $18/18$ \texttt{F6} ($110/110$) and $140/140$ parity with $22/22$ \texttt{cargo test} passing (including $6$ negative malformed-certificate tests) and $71/71$ Python unit tests passing.
+  \item \textbf{Falsified mechanisms:} Pure SP+quotient branching without lookahead ($1.0318\times$), standalone root SoS/SDP ($0/20$), and tensor contraction at $n \ge 350$ ($w \approx 0.18n$) are reported with exact failure telemetry.
+  \item \textbf{End-to-end pure Lean~4.36.0 kernel verification:} All $16$ modules ($26{,}815$ lines, including \texttt{ProofTree}, \texttt{proof\_tree\_sound}, $3$ positive + $4$ negative \texttt{by decide} tests, and the real $\ghyp=6$ \texttt{F7120s121001Cert.lean} proved UNSAT via pure-kernel \texttt{by decide}) pass live \texttt{lake build} ($34/34$ jobs, \texttt{0} errors, \texttt{0} warnings, \texttt{0} forbidden constructs, and \texttt{\#print axioms} = \texttt{[propext, Classical.choice, Quot.sound]} only).
+\end{enumerate}
+
+% =============================================================================
+\section{The Locked \texttt{F7} Vault and Sharpness Validation}
+\label{sec:f7_vault}
+
+\subsection{Constructive Invariants of \texttt{F7}}
+Paper~II established that algebraic and geometric blindness in $\PiDL(d, R)$ require four simultaneous properties on NP-complete Monotone 1-in-3 SAT~\cite{schaefer1978} (whose random satisfiability threshold sits at $\alpha_c \approx 0.6263$~\cite{raymond2007}, distinct from signed 1-in-3 SAT~\cite{achlioptas2001}): (i) pure ternary hygiene ($3$ distinct variables per clause, no duplicate clauses), (ii) a full-rank consistent $\F$ linear parity system $L(F)$ with zero root constants or binary equivalences, (iii) non-isotropic $\Lambda^2$ odd boundaries (\texttt{L2\_null = 0}) and $K_4$-free exclusion graph ($\omega(\Gexcl) = 3$), and (iv) hypergraph girth $\ghyp \ge 6$ ($\gbip \ge 12$) with high local expansion. To test mechanisms on formulas where $\PiDL(d, R)$ fails completely, we constructed the \texttt{F7} vault (\texttt{benchmarks/f7/}): $20$ random unsatisfiable Monotone 1-in-3 SAT instances across five scales $n \in \{120, 180, 250, 350, 500\}$ ($4$ seeds per scale, $\alpha = m/n \in [0.783333, 0.800000]$, parity nullity $k = n - m \in [26, 100]$).
+
+Across all $20/20$ instances (\texttt{reports/the\_door/f7\_audit.json} and \texttt{door\_metrics.json}):
+\begin{itemize}
+  \item \textbf{Hygiene and Round-Trip Equivalence:} \texttt{hygiene\_ok = true}, \texttt{degenerate\_clauses = 0}, \texttt{duplicate\_clauses = 0}, \texttt{round\_trip\_verified = true}, and \texttt{opb\_cnf\_eq = true} across all DIMACS CNF and OPB encodings.
+  \item \textbf{Algebraic \& Girth Invariants:} $\ghyp = 6$ ($\gbip = 12$), \texttt{f2\_consistent = true}, \texttt{f2\_rank = m}, \texttt{root\_consts = 0}, \texttt{root\_equiv\_pairs = 0}, \texttt{L2\_null = 0}, empty 2-core (\texttt{V\_2core = 0, E\_2core = 0, alpha\_2core = 0.0}), $\omega(\Gexcl) = 3$ (\texttt{k4\_cliques\_count = 0}), and \texttt{fle\_depth1\_any\_contradiction = false} (with maximum single-probe cascade lengths in $[9, 15]$).
+  \item \textbf{Three-Oracle Ground Truth:} All $20/20$ instances are independently certified UNSAT by \texttt{CaDiCaL 1.9.5}~\cite{biere2024cadical} ($0.000402\text{--}0.011454\,\text{s}$, UNSAT core sizes $89\text{--}392$), \texttt{CryptoMiniSat 5}~\cite{soos2009} ($0.025929\text{--}0.072915\,\text{s}$), and \texttt{Z3 PbEq}~\cite{demoura2008z3} ($0.002576\text{--}0.017657\,\text{s}$).
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\caption{Per-scale structural invariants, total $\PiDL$ blindness (\texttt{Layer28\_Mirror}, $\mathrm{PC}_2$, $\mathrm{PC}_3$), and three-oracle ground truth across the $20$-instance \texttt{F7} vault (\texttt{f7\_audit.json}, \texttt{door\_metrics.json}).}
+\label{tab:f7_vault}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rrrrrrlrrrlrrr@{}}
+\toprule
+$n$ & $m$ & $k$ & $\alpha$ & \texttt{L2.8} & \texttt{L2.8} Avg (s) & \texttt{L2.8 cp\_cuts}* & \texttt{fle\_casc} & $\mathrm{PC}_2$ / $\mathrm{PC}_3$ & $\mathrm{PC}_3$ Avg (s) & CaDiCaL Avg (s) & \texttt{min\_conn} $\beta$ & \texttt{loc\_conn} $\beta$ ($s\le 12$) & \texttt{exact\_min} $\beta$ \\
+\midrule
+120 & 94 & 26 & 0.7833 & 0/4 & 0.5025 & 372--406 & 9--11 & 0/4 / 0/4 & 0.0529 & 0.000504 & 1.875 ($s=8$) & 1.8333--1.9091 & 1.2688--1.2717 \\
+180 & 144 & 36 & 0.8000 & 0/4 & 1.0405 & 546--588 & 11--15 & 0/4 / 0/4 & 0.3827 & 0.001080 & 1.875 ($s=8$) & 1.9091--1.9167 & 1.2361--1.2378 \\
+250 & 198 & 52 & 0.7920 & 0/4 & 2.4464 & 742--762 & 11--15 & 0/4 / 0/4 & 1.3749 & 0.001984 & 2.000 ($s=6$) & 1.9167--2.0000 & 1.2275--1.2448 \\
+350 & 276 & 74 & 0.7886 & 0/4 & 5.9839 & 1008--1042 & 13--13 & 0/4 / 0/4 & 10.7465 & 0.005232 & 2.000 ($s=6$) & 1.9000--2.0000 & 1.2107--1.2357 \\
+500 & 400 & 100 & 0.8000 & 0/4 & 8.8570 & 1440--1480 & 13--15 & 0/4 / 0/4 & 94.4051 & 0.007197 & 2.000 ($s=6$) & 1.9167--2.0000 & 1.1818--1.2066 \\
+\midrule
+\textbf{All} & --- & --- & 0.783--0.80 & \textbf{0/20} & \textbf{3.7661} & 372--1480 & 9--15 & \textbf{0/20} / \textbf{0/20} & \textbf{21.3924} & 0.0004--0.0115 & 1.875--2.000 & 1.8333--2.0000 & 1.1818--1.2717 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip\noindent{\footnotesize *All $372\text{--}1{,}480$ internal \texttt{L2.8 cp\_cuts} on \texttt{F7} are trivial divisor-1 steps rolled back with \texttt{steps\_total = 0}, \texttt{flp\_elims\_total = 0}, \texttt{cp\_forced\_units\_total = 0}, and \texttt{cp\_clique\_cuts\_total = 0}.}
+\end{table}
+
+\subsection{Complete \texorpdfstring{$\PiDL$}{Pi\_DL} Blindness and Sharpness Probes}
+Table~\ref{tab:f7_vault} and Figure~\ref{fig:f7_vault} confirm that \texttt{F7} locks every unidirectional baseline completely:
+\begin{itemize}
+  \item \textbf{Layer~2.8 Mirror Rollback Invariant:} Across all $20/20$ instances, \texttt{Layer28\_Mirror} exhausts all $24$ Survey Propagation restarts in $75.3210\,\text{s}$ total ($3.7661\,\text{s}$ mean) while keeping \texttt{0} proof steps, \texttt{0} FLE eliminations, \texttt{0} forced CP units, and \texttt{0} clique cuts (\texttt{cp\_consistent = true} on $20/20$).
+  \item \textbf{Quotient $\mathrm{PC}_2(\F)$ and $\mathrm{PC}_3(\F)$ Blindness:} Neither $\mathrm{PC}_2(\F)$ ($0/20$) nor $\mathrm{PC}_3(\F)$ ($0/20$) refutes a single \texttt{F7} instance, despite $\mathrm{PC}_3$ runtime exploding from $0.0529\,\text{s}$ ($n=120$) to $94.4051\,\text{s}$ ($n=500$, $21.3924\,\text{s}$ overall mean), consistent with classical Polynomial Calculus degree barriers~\cite{razborov1998}.
+  \item \textbf{Why $n=80$ Is Excluded (\texttt{n80\_pc3\_blindness\_floor}):} Full $\F$ rank with \texttt{L2\_null = 0} forces $k = n - m$. At $n=80$ with $\ghyp \ge 5$, random UNSAT instances require $m \ge 62$, capping $k \le 18$ so that the degree-$\le 3$ quotient monomial budget $\binom{k}{\le 3}$ drops below $m \cdot k$: \texttt{n80\_m62\_g5\_probe} gives $\binom{18}{\le 3} = 988 < 62 \times 18 = 1{,}116$ (\texttt{PC3\_ref = true}, \texttt{nL3 = 16}, basis $859$), and \texttt{n80\_m63\_g6\_probe} gives $\binom{17}{\le 3} = 834 < 63 \times 17 = 1{,}071$ (\texttt{PC3\_ref = true}, \texttt{nL3 = 15}, basis $828$).
+  \item \textbf{Sharp Girth Transition at $\ghyp = 6$ \& Expansion Caveat:} At $n=120, m=94$, lowering girth by one step to $\ghyp = 5$ (\texttt{g5\_n120\_m94\_probe}, \texttt{min\_conn} $= 1.857143$) causes immediate collapse under both $\mathrm{PC}_3$ (\texttt{nL3 = 15}) and Layer~2.8 (\texttt{VERIFIED\_UNSAT}, $3$ FLE eliminations, $5{,}780$ steps). At $\ghyp = 6$ (\texttt{g6\_n120\_vault\_ref}, \texttt{g6\_n500\_vault\_ref}) and $\ghyp = 7$ (\texttt{g7\_n500\_m400\_probe}, \texttt{min\_conn} $= 2.166667$), both $\mathrm{PC}_3$ and Layer~2.8 lock at $0$ steps. Finally, \texttt{s504004}'s global minimum subset expansion $13/11 = 1.181818$ ($455$ variables over $385$ clauses) reflects a large global subgraph, whereas every local connected subset ($s \le 12$) across all $20$ \texttt{F7} instances maintains $\beta \ge 1.833333$ ($\ge 1.916667$ on \texttt{s504004}), preserving local 3-colorability.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/the_door/paper3_fig1_f7_locked_vault.pdf}
+\caption{The \texttt{F7} Locked Vault ($\ghyp = 6$) and Unidirectional Blindness Wall: (A) Paper~II suites ($72/72$ on \texttt{F1}--\texttt{F5}, $18/18$ on \texttt{F6}) vs.\ $0/20$ across Layer~2.8, $\mathrm{PC}_2$, $\mathrm{PC}_3$, and standalone root SoS on \texttt{F7} (against $20/20$ three-oracle UNSAT ground truth); (B) $n=80$ $\mathrm{PC}_3$ impossibility floor, sharp $\ghyp = 5 \to 6 \to 7$ transition, $\mathrm{PC}_3$ vs.\ Layer~2.8 blind scaling, and local ($\beta \ge 1.833$) vs.\ global ($13/11$) expansion profiles.}
+\label{fig:f7_vault}
+\end{figure}
+
+% =============================================================================
+\section{Theory of Bidirectional \texorpdfstring{$\Z \leftrightarrow \F$}{Z <-> F2} Lifting and Shallow \texttt{ProofTree}s}
+\label{sec:theory}
+
+Why does $\PiDL(d, R)$ fail on \texttt{F7} while \texttt{Key~1} succeeds with \texttt{max\_int\_bits = 2} and shallow splits? Because breaking the Two Ghosts requires \emph{bidirectional} communication across the $\Z$ Gomory--Chv\'atal Cutting Planes lens~\cite{cook1987} and the $\F$ parity lens coupled with exact integer hyperplane dichotomy (Stabbing Planes~\cite{beame2018}), extending proof systems that mix linear equations and inequalities~\cite{itsykson2020} into a minimal kernel-checkable schema.
+
+\subsection{Bidirectional Farkas-Certified \texorpdfstring{$\Z \leftrightarrow \F$}{Z <-> F2} Lifting}
+We extend Paper~II's $25$-constructor \texttt{UnifiedProofStep} (\texttt{Certificate.lean:533--578}) with $7$ exact bidirectional bridge rules ($32$ total constructors, matching all $31$ \texttt{ProofStep} variants in \texttt{rust\_layer2/src/verifier.rs} plus \texttt{.f2Contradiction}):
+
+\begin{definition}[Bidirectional Bridge Rules in $\PiDoor$]
+\label{def:bidirectional_rules}
+Given a verifier state $\sigma = (\mathcal{L}_{\F}, \mathcal{I}_{\Z}, \mathcal{A})$ storing verified $\F$ linear equations $\mathcal{L}_{\F}$, verified integer linear inequalities $\mathcal{I}_{\Z}$ of the form $\sum_i c_i x_i \le b$, and verified quadratic annihilators $\mathcal{A}$ ($x_u x_v = 0$):
+\begin{enumerate}
+  \item \textbf{Expanded $\F \to \Z$ Lifts ($3$ rules):}
+  \begin{itemize}
+    \item \texttt{IntegerAntiEquivLift}$(\mathrm{eq\_id}, u, v, \mathrm{isUpper})$: from $x_u \oplus x_v = 1$ in $\mathcal{L}_{\F}$, emit $x_u + x_v \le 1$ (\texttt{isUpper=true}) or $-x_u - x_v \le -1$ (\texttt{isUpper=false}).
+    \item \texttt{IntegerAnnLift}$(u, v)$: from $u \neq v$ and $(u, v) \in \mathcal{A}$, emit $x_u + x_v \le 1$.
+    \item \texttt{IntegerCliqueLift}$(S)$: from nonempty $S \subseteq V$ pairwise in $\mathcal{A}$, emit $\sum_{v \in S} x_v \le 1$.
+  \end{itemize}
+  \item \textbf{Farkas-Certified $\Z \to \F$ Lifts ($4$ rules):} For nonnegative integer parent combinations $\mathrm{linComb}(P) := \sum_{(r, \lambda) \in P} \lambda \cdot \mathcal{I}_{\Z}[r]$ with $\lambda \ge 0$ (via \texttt{resolveParents}):
+  \begin{itemize}
+    \item \texttt{ZImpliedConstToF2}$(P, v, \mathrm{val})$: if $\mathrm{linComb}(P)$ simplifies to $c\, x_v \le \beta$ with $0 < c \land \beta < c$ (for $\mathrm{val}=0$), or $c < 0 \land \beta < 0$ (for $\mathrm{val}=1$), emit $x_v = \mathrm{val}$ into $\mathcal{L}_{\F}$.
+    \item \texttt{ZImpliedAnnToF2}$(P, u, v)$: if $u \neq v$ and $\mathrm{linComb}(P)$ simplifies to $c_1 x_u + c_2 x_v \le \beta$ with $c_1, c_2 > 0$ and $\beta < c_1 + c_2$, emit $x_u x_v = 0$ into $\mathcal{A}$.
+    \item \texttt{ZImpliedEquivToF2}$(P_{\uparrow}, P_{\downarrow}, u, v, \mathrm{rhs}, d_{\uparrow}, d_{\downarrow})$: with $u \neq v$ and $d_{\uparrow}, d_{\downarrow} > 0$, verify two-sided strict integer gaps—either $d_{\uparrow}(x_u + x_v) < 2 d_{\uparrow}$ and $-d_{\downarrow}(x_u + x_v) < 0$ (for $\mathrm{rhs}=1$), or $d_{\uparrow}(x_u - x_v) < d_{\uparrow}$ and $d_{\downarrow}(-x_u + x_v) < d_{\downarrow}$ (for $\mathrm{rhs}=0$)—to emit $x_u \oplus x_v = \mathrm{rhs}$ into $\mathcal{L}_{\F}$.
+    \item \texttt{ZImpliedEqualityToF2}$(P_{\uparrow}, P_{\downarrow}, \mathbf{c}, k, d_{\uparrow}, d_{\downarrow})$: with $d_{\uparrow}, d_{\downarrow} > 0$, verify $d_{\uparrow}(\mathbf{c}^\top x) \le \beta_{\uparrow} < d_{\uparrow}(k+1)$ and $-d_{\downarrow}(\mathbf{c}^\top x) \le \beta_{\downarrow} < d_{\downarrow}(-k+1)$ over $x \in \{0,1\}^n$ (forcing $\mathbf{c}^\top x = k$), and emit $\bigoplus_{c_i \text{ odd}} x_i \equiv k \pmod 2$ into $\mathcal{L}_{\F}$.
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Soundness of Bidirectional Lifts \& Root/Prefix-Only Invariant \badgeproved\ + \badgestatic]
+\label{thm:farkas_sound}
+Let $x : V \to \{0,1\}$ satisfy every Monotone 1-in-3 clause of $F$ and every invariant in $\sigma$. Then:
+\begin{enumerate}
+  \item Every step in Definition~\ref{def:bidirectional_rules} preserves \texttt{StateSound x $\sigma$}: integer inequalities from \texttt{ZImplied*} enforce the exact $\F$ or annihilator conclusion over $\{0,1\}^n$, and \texttt{ZImpliedEqualityToF2} holds because integer strict inequalities $d_{\uparrow}(\mathbf{c}^\top x) < d_{\uparrow}(k+1)$ and $-d_{\downarrow}(\mathbf{c}^\top x) < d_{\downarrow}(-k+1)$ with $d_{\uparrow}, d_{\downarrow} > 0$ imply $\mathbf{c}^\top x = k$ in $\Z$, hence $\sum_i (c_i \bmod 2)\, x_i \equiv k \pmod 2$.
+  \item \textbf{Root/Prefix-Only Invariant:} Disallowing all \texttt{integer*} and \texttt{zImplied*} rules inside depth-1 \texttt{FailedLiteralElim.subSteps} (\texttt{checkSubStep} in \texttt{Certificate.lean:844--962} and \texttt{verify\_subproof\_with\_assumptions} in \texttt{verifier.rs:1575}) prevents speculative branch inequalities from leaking across FLE assumptions and keeps \texttt{checkSubStep} strictly non-recursive.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Shallow Stabbing Planes \texttt{ProofTree} \& Dichotomy Soundness}
+Unlike depth-1 FLE, Stabbing Planes~\cite{beame2018} on \texttt{F7} branches recursively on integer linear inequalities up to depth $9\text{--}11$. Encoding recursive trees inside flat \texttt{UnifiedProofStep} lists would force nested well-founded list induction in Lean~4. Instead, both \texttt{rust\_layer2/src/verifier.rs} and \texttt{Certificate.lean:2025--2112} isolate branching in an inductive \texttt{ProofTree}:
+\[
+\text{\texttt{ProofTree}} ::= \text{\texttt{leaf}}(\mathrm{steps}) \;\mid\; \text{\texttt{split}}(\mathrm{prefixSteps},\, \mathbf{a},\, b_{\mathrm{le}},\, b_{\mathrm{ge}},\, T_{\le},\, T_{\ge}).
+\]
+At every \texttt{split} node, the checker verifies that $\mathbf{a}$ is nonempty, checks the explicit integer dichotomy guard
+\[
+b_{\mathrm{ge}} \le b_{\mathrm{le}} + 1,
+\]
+runs $\mathrm{prefixSteps}$ once via \texttt{checkSteps} to yield $\sigma_{\mathrm{pre}}$ (sharing pre-split Farkas lifts and FLE deductions across both children without duplication), and recurses on $(\sigma_{\mathrm{pre}} + \{\mathbf{a}^\top x \le b_{\mathrm{le}}\},\, T_{\le})$ and $(\sigma_{\mathrm{pre}} + \{-\mathbf{a}^\top x \le -b_{\mathrm{ge}}\},\, T_{\ge})$.
+
+\begin{theorem}[Shallow Stabbing Planes \texttt{ProofTree} Soundness \allowbreak \badgeproved\ + \badgestatic]
+\label{thm:prooftree_sound}
+\sloppy If \texttt{verifyProofTree F tree = true}, then $\neg \exists x : \mathbb{N} \to \mathrm{Bool},\allowbreak\ \text{\texttt{SatisfiesFormula}}\ F\ x$.
+\end{theorem}
+\begin{proof}[Proof Sketch (\texttt{proof\_tree\_sound\_aux}, \texttt{Certificate.lean:2056--2112})]
+By structural induction on \texttt{tree} generalizing the verifier state $\sigma$ satisfying \texttt{StateSound x $\sigma$}:
+\begin{itemize}
+  \item \textbf{Base case (\texttt{.leaf steps}):} \texttt{checkSteps} terminates in $\sigma'$ with $\sigma'.\text{\texttt{refuted}} = \text{\texttt{true}}$; by \texttt{checkSteps\_sound}, $\sigma'.\text{\texttt{refuted}} = \text{\texttt{true}} \to \mathrm{False}$.
+  \item \textbf{Inductive case (\texttt{.split prefixSteps a $b_{\mathrm{le}}$ $b_{\mathrm{ge}}$ $T_{\le}$ $T_{\ge}$}):} First \texttt{checkSteps\_sound} preserves \texttt{StateSound x $\sigma_{\mathrm{pre}}$}. Since $x_v \in \{0,1\} \subseteq \Z$, $\mathbf{a}^\top x$ is an integer. Either $\mathbf{a}^\top x \le b_{\mathrm{le}}$, in which case pushing $\langle \mathbf{a}, b_{\mathrm{le}} \rangle$ preserves \texttt{StateSound} and the left induction hypothesis yields \texttt{False}; or $\mathbf{a}^\top x > b_{\mathrm{le}}$, which combined with $b_{\mathrm{ge}} \le b_{\mathrm{le}} + 1$ yields $(-\mathbf{a})^\top x \le -b_{\mathrm{ge}}$ by integer arithmetic (\texttt{omega}), and the right induction hypothesis yields \texttt{False}.
+\end{itemize}
+Because $b_{\mathrm{ge}}$ is stored explicitly and checked via \texttt{decide (geRhs $\le$ leRhs + 1)}, invalid gap certificates such as $b_{\mathrm{ge}} = b_{\mathrm{le}} + 2$ are rejected immediately.
+\end{proof}
+
+\begin{intuition}{Pocket Example: How One Integer Split Collapses the $\F$ Ghost}
+In a formula where $x^* = \mathbf{1}/3$ survives all clause and clique cuts, consider a sparse hyperplane cut $x_0 + x_1 \le 0$ vs.\ $x_0 + x_1 \ge 1$ (\texttt{max\_int\_bits = 1}, or coefficients in $\{-2,-1,0,1,2\}$ for \texttt{max\_int\_bits = 2}). On the left branch ($x_0 + x_1 \le 0$), \texttt{ZImpliedConstToF2} uses $x_0 + x_1 \le 0$ and box bounds $-x_1 \le 0$ (resp.\ $-x_0 \le 0$) to push $x_0 = 0, x_1 = 0$ into $\mathcal{L}_{\F}$; on the right branch ($-x_0 - x_1 \le -1$), \texttt{ZImpliedEqualityToF2} combined with a clause $x_0 + x_1 + x_2 = 1$ forces $x_2 = 0$ and feeds $x_0 \oplus x_1 = 1$ directly into $\F$ RREF and FLE, collapsing the remaining parity kernel.
+\end{intuition}
+
+% =============================================================================
+\section{Head-to-Head Evaluation of Keys~1--4 and Falsified Hypotheses}
+\label{sec:keys_h2h}
+
+We implemented and benchmarked a Control Baseline and four distinct algorithmic keys across all $20$ \texttt{F7} instances under strict certificate verification (\texttt{results\_\{baseline,key1,key2,key3,key4\}.json}, \texttt{door\_metrics.json}). Tables~\ref{tab:keys_summary} and~\ref{tab:keys_scale} report exact solver metrics alongside explicit telemetry scope tags (since peak memory and \texttt{max\_int\_bits} measure solver-specific structures across Python prototypes).
+
+\begin{table}[!ht]
+\centering
+\caption{Head-to-head Python prototype comparison across all $20$ \texttt{F7} instances (\texttt{door\_metrics.json}, \texttt{results\_*.json}). \emph{Telemetry scope note:} Peak memory and \texttt{max\_int\_bits} reflect each solver's native representation and are annotated explicitly.}
+\label{tab:keys_summary}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrlll@{}}
+\toprule
+\textbf{Solver} & \textbf{Budget Cap} & \textbf{Solved} & \textbf{Total / Med RT (s)} & \textbf{Branches / Depth} & \textbf{\texttt{max\_int\_bits} / Peak Mem (Scope)} & \textbf{Verdict} \\
+\midrule
+\textbf{Layer~2.8 Mirror} & $24$ SP restarts & $0/20$ ($0\%$) & $75.32$ / --- & $0$ steps / $0$ & --- / --- & \badgeopen\ (\texttt{BLIND}) \\
+\textbf{Control Baseline} & $45\,\text{s}$, 4-pass FLE & $14/20$ ($70\%$) & $439.02$ / $15.48$ & $4\text{--}28$ splits / $4\text{--}10$ & $1$ (scalar) / $2.96\text{--}27.66\,\text{MB}^a$ & Exponential FLE wall \\
+\textbf{Key~1} ($\Z\leftrightarrow\F$ + SP) & $50\,\text{s}$ ($20/20$ @ $65\,\text{s}$) & $19/20$ ($95\%$) & $244.24$ / $4.98$ & $214$ SP ($448$ nodes) / $2\text{--}11$ & $1\text{--}2$ (SP scalar) / $9.16\text{--}52.07\,\text{MB}^b$ & \badgeproved\ (\textbf{Breaks \texttt{F7}}) \\
+\textbf{Key~2} (SP + $\F[Z]$ + FLE4) & $60\,\text{s}$ Stage~B & $20/20$ ($100\%$) & $48.39$ / $0.72$ & $5\text{--}78$ splits / $3\text{--}12$ & $325\text{--}4{,}950^c$ / $1.48\text{--}19.78\,\text{MB}$ & Stage~A \badgefalsified; Top-4 FLE breaks RT \\
+\textbf{Key~3} (Root Deg-2 SoS) & $9\,\text{s}$ SDP + $4.5\,\text{s}$ Padberg & $0/20$ ($0\%$) & --- / --- & $0$ / $0$ & $154$ ($K_4$ witness) / Stages~1--4 & \badgefalsified\ (Feasible at root) \\
+\textbf{Key~3} (Spectral Feedback) & Bounded DFS & $20/20$ ($100\%$) & $488.41$ / $19.66$ & $9\text{--}39$ nodes / $3\text{--}8$ & $120\text{--}500$ (bitmask) / $2.61\text{--}32.38\,\text{MB}^d$ & Accelerates branching \\
+\textbf{Key~4} (Tensor Min-Cut) & $2^{20}$ entries, $45\,\text{s}$ & $12/20$ ($60\%$) & $240.14$ / $10.29^e$ & $45.25\text{--}177.75$ / $28\text{--}94$ & $1\text{--}5$ ($\#\mathrm{SAT}$ bits) / $0.37\text{--}160.52\,\text{MB}$ & Linear treewidth wall ($n \ge 350$) \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip\noindent{\footnotesize $^a$Control \texttt{TIMEOUT} runs ($n=500$: $0.32\text{--}0.54\,\text{MB}$) omit post-solve leaf replay. $^b$Solve-only \texttt{os.fork} RSS delta ($25.69\text{--}434.80\,\text{MB}$ total solve+build+verify RSS). $^c$Bivector $k(k-1)/2$ bitmask; scalar bits $12\text{--}15$. $^d$Bounded DFS (\texttt{rlt=2/1, dfs=6/4/2}). $^e$Overall median; solved-only median $2.18\,\text{s}$.}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Per-scale breakdown ($4$ instances per scale $n$) across Python Control Baseline and Keys~1--4.}
+\label{tab:keys_scale}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+$n$ & \textbf{Metric} & \textbf{Control Baseline} & \textbf{Key~1} ($50\,\text{s}$ cap) & \textbf{Key~2} ($60\,\text{s}$ cap) & \textbf{Key~3} (Feedback) & \textbf{Key~4} ($2^{20}$ cap) \\
+\midrule
+120 & Solved / Med RT & 4/4, 1.143\,s & 4/4, 0.525\,s (avg 0.499\,s) & 4/4, 0.126\,s & 4/4, 6.357\,s & 4/4, 0.617\,s (avg 0.610\,s) \\
+    & Med Branches / Depth & 4.5 / 4--5 & 3.5 SP (7.5 iters) / $\le 5$ & 7.0 (6.0 2-way) / 3--5 & 9.0 / 3--4 & 92.0 steps / 28--31 \\
+180 & Solved / Med RT & 4/4, 6.735\,s & 4/4, 2.776\,s (avg 2.565\,s) & 4/4, 0.425\,s & 4/4, 13.973\,s & 4/4, 2.181\,s (avg 2.375\,s) \\
+    & Med Branches / Depth & 8.0 / 5--6 & 4.5 SP (15.0 iters) / $\le 5$ & 9.0 (9.0 2-way) / 4--6 & 13.0 / 5 & 137.5 steps / 37--44 \\
+250 & Solved / Med RT & 4/4, 15.484\,s & 4/4, 4.981\,s (avg 5.034\,s) & 4/4, 0.721\,s & 4/4, 19.658\,s & 4/4, 10.290\,s (avg 12.560\,s) \\
+    & Med Branches / Depth & 11.0 / 6--7 & 7.0 SP (14.0 iters) / $\le 7$ & 11.0 (10.0 2-way) / 4--6 & 16.0 / 4--6 & 176.5 steps / 48--51 \\
+350 & Solved / Med RT & 2/4, 41.630\,s & 4/4, 17.874\,s (avg 17.417\,s) & 4/4, 3.554\,s & 4/4, 30.760\,s & 0/4 (\texttt{MEM\_CAP}), 24.260\,s \\
+    & Med Branches / Depth & 25.0 / 7--10 & 22.0 SP (30.5 iters) / $\le 11$ & 36.5 (26.5 2-way) / 7--10 & 31.0 / 5--8 & 66.5 steps / 61--63 \\
+500 & Solved / Med RT & 0/4, 45.002\,s & 3/4*, 33.711\,s (avg 35.545\,s) & 4/4, 6.621\,s & 4/4, 47.244\,s & 0/4 (\texttt{MEM\_CAP}), 19.998\,s \\
+    & Med Branches / Depth & 15.5 (censored) / 6--8 & 15.0 SP (23.5 iters) / $\le 8$ & 40.5 (29.0 2-way) / 7--12 & 29.0 / 5--7 & 45.5 steps / 89--94 \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip\noindent{\footnotesize *Under an isolated \texttt{--timeout 65.0} run, Key~1 closes \texttt{s504003} as \texttt{VERIFIED\_UNSAT} in $59.199\,\text{s}$ ($29$ SP branches, $59$ nodes, depth $8$), achieving $20/20$.}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/the_door/paper3_fig2_keys_head_to_head.pdf}
+\caption{Head-to-head mechanism evaluation on \texttt{F7} and falsified hypotheses: (A) Median runtime scaling ($n=120\text{--}500$) showing Control ($45\,\text{s}$ cap) and Key~4 (\texttt{MEM\_CAP} at $n \ge 350$) stalling while Key~1 and Key~2 scale cleanly; (B) Key~2 controlled $7$-instance ablation falsifying pure SP+quotient ordering ($292$ vs.\ $283$ splits $= 1.0318\times$) and Stage~A SP convergence decay ($6/20$ overall, $0/12$ for $n \ge 250$); (C) Key~4 linear treewidth wall ($w \approx 0.18n$ across $7$ width estimators) and Root SoS falsification summary.}
+\label{fig:keys_h2h}
+\end{figure}
+
+\subsection{Key~1: Bidirectional \texorpdfstring{$\Z \leftrightarrow \F$}{Z <-> F2} + Shallow Stabbing Planes}
+The Control Baseline fails at $n \ge 350$ because running $4$-pass full-formula FLE ($O(n^2 m)$ probes) at every branching node exhausts the $45\,\text{s}$ wall ($2/4$ at $n=350$, $0/4$ at $n=500$). By contrast, Key~1 solves an exact bounded dual simplex LP at each tree node and extracts $251$ Farkas-certified $\Z \to \F$ lifts ($29 + 76 + 42 + 48 + 56$ across scales) plus $214$ shallow Stabbing Planes splits ($448$ SP nodes, depth $2\text{--}11$, \texttt{max\_int\_bits} $\le 2$), collapsing $232$ leaves via $\F$/FLE and $1$ leaf directly via Farkas (\texttt{s251987}). Key~1 closes $19/20$ within $50\,\text{s}$ ($4.98\,\text{s}$ median) and $20/20$ at $65\,\text{s}$ (\texttt{s504003} in $59.199\,\text{s}$). Its only limitation in Python is engineering overhead: exact \texttt{Fraction} simplex plus JSON certificate materialization drives verify RSS up to $434.80\,\text{MB}$—which native Rust Layer~3.0 eliminates.
+
+\subsection{Key~2: Quotient-Ranked Top-4 FLE Lookahead vs.\ Falsification of Pure SP/Quotient}
+Key~2 achieves the fastest Python runtime ($20/20$ in $48.3945\,\text{s}$, $0.7214\,\text{s}$ overall median, $6.6211\,\text{s}$ median at $n=500$), yet its internal ablation proves that this speedup does \emph{not} come from Survey Propagation~\cite{mezard2002} or $\F[Z]$ quotient ordering alone:
+
+\begin{falsificationbox}{Falsified Hypothesis 1: Pure SP + $\F[Z]$ Quotient Ordering Breaks \texttt{F7} Alone}
+\badgefalsified\ In \texttt{results\_key2.json} (\texttt{door\_metrics.json:1084--1435}), Stage~A non-backtracking SP converges on only $6/20$ instances ($4/4$ at $n=120$ to paramagnetic $p^* \approx 0.9999$, $2/4$ at $n=180$, and \textbf{$0/12$ at $n \ge 250$}), tempered BP converges on $6/20$, and root FLE eliminations equal $0/20$ (non-backtracking greedy decimation collapses only by guessing into an UNSAT subtree, \texttt{l2\_null\_after\_probe\_median = 198.0}). More decisively, a controlled $7$-instance ablation with identical quotient budget $s_{\mathrm{bud}} = \max(4096, 128(m+1))$ yields:
+\begin{itemize}
+  \item \texttt{pure\_maxdeg} (no lookahead): $283$ splits in $26.9074\,\text{s}$.
+  \item \texttt{pure\_sp\_quotient\_no\_lookahead}: \textbf{$292$ splits ($1.0318\times$)} in $35.9233\,\text{s}$ \badgefalsified\ (zero split reduction).
+  \item \texttt{key2\_sp\_quotient\_lookahead4}: \textbf{$167$ two-way splits ($0.5901\times$)} and $230$ tree splits ($0.8127\times$) in $32.8202\,\text{s}$ (Figure~\ref{fig:keys_h2h}B).
+\end{itemize}
+Thus Key~2's runtime breakthrough stems specifically from \textbf{quotient-ranked top-4 bounded FLE lookahead}, pruning dead branches inline without $O(n^2 m)$ full-instance probing.
+\end{falsificationbox}
+
+\subsection{Key~3: Falsification of Standalone Root Degree-2 SoS/SDP vs.\ Spectral Feedback}
+\begin{falsificationbox}{Falsified Hypothesis 2: Standalone Root Degree-2 SoS/SDP + Padberg Cuts Refute \texttt{F7}}
+\badgefalsified\ Because $\ghyp = 6$, every radius-2 neighborhood of \texttt{F7} is an acyclic hypertree supporting valid 1-in-3 assignments with uniform marginal $1/3$~\cite{lasserre2001,parrilo2003}. In \texttt{results\_key3.json}, standalone root Degree-2 SoS + RLT + Padberg triangle separation closes \textbf{$0/20$} instances at root despite adding $115\text{--}6{,}850$ violated Padberg cuts per instance ($115\text{--}332$ at $120$; $614\text{--}690$ at $180$; $1{,}117\text{--}1{,}191$ at $250$; $1{,}460\text{--}1{,}902$ at $350$; $5{,}734\text{--}6{,}850$ at $500$). At $n=120$, $4/4$ instances converge \textbf{strictly primal-feasible} (\texttt{min\_eig} $\in [0.00358206, 0.02218720]$, \texttt{max\_viol} $\in [0.00010828, 0.00027326]$, Gershgorin-verified PSD margin $\sim 2.813 \times 10^{14}$), and \texttt{s181441} converges primal-feasible at $n=180$.
+\end{falsificationbox}
+
+When repurposed as a branching heuristic (\texttt{SpectralFeedbackBrancher}), Douglas--Rachford nullspace leverage scores solve $20/20$ instances ($488.41\,\text{s}$ total, $19.66\,\text{s}$ median, $47.24\,\text{s}$ at $n=500$). However, \texttt{pair\_forced\_eqs\_total = 0} across all $240$ pair probes ($12$/instance) confirms that spectral feedback acts purely as a branching guide rather than a root algebraic deduction engine.
+
+\subsection{Key~4: Dual-Hypergraph Tensor Contraction and the \texorpdfstring{$w \approx 0.18n$}{w ~ 0.18n} Treewidth Wall}
+Key~4 contracts sparse $2\times 2\times 2$ 1-in-3 clause tensors directly over the dual hypergraph, avoiding $\F$ Markowitz RREF fill-in ($46\text{--}50$ nonzeros per row at $n=500$) and solving $12/12$ instances cleanly for $n \le 250$ ($0.61\,\text{s} \to 2.37\,\text{s} \to 12.56\,\text{s}$ mean, \texttt{max\_int\_bits} $\le 5$, peak table $\le 396{,}352$ entries). Yet random $\ghyp = 6$ formulas at $\alpha \approx 0.79$ are linear expanders whose sequential cutwidth and fill-in scale linearly across all $7$ measured graph orderings (Figure~\ref{fig:keys_h2h}C):
+\begin{itemize}
+  \item \texttt{seq\_min\_cut\_width}: $25.25$ ($n=120$) $\to 36.50$ ($180$) $\to 48.50$ ($250$) $\to 62.00$ ($350$, $0.1771n$) $\to 91.25$ ($500$, $0.1825n$).
+  \item \texttt{f2\_quotient\_greedy\_min\_cut}: $24.25 \to 33.25 \to 42.75 \to 58.25 \to 72.25$; \texttt{primal\_min\_fill}: $25.50 \to 101.25$; \texttt{dual\_clique\_min\_fill}: $28.75 \to 132.25$; \texttt{bipartite\_min\_fill}: $26.75 \to 102.00$; \texttt{fiedler\_cutwidth}: $31.75 \to 115.75$; \texttt{fm\_bisect\_width}: $33.50 \to 117.50$.
+\end{itemize}
+Once active boundary rank crosses $38\text{--}44$, sparse tensor tables hit the $2^{20} = 1{,}048{,}577$ entry cap on $8/8$ instances at $n \ge 350$ (\texttt{UNRESOLVED\_MEM\_CAP}, peak memory $\sim 160\,\text{MB}$). Thus, unlike Key~4, only Key~1 + Key~2's shallow Stabbing Planes + Top-4 FLE escapes both Markowitz blowup and the $w \approx 0.18n$ treewidth wall.
+
+% =============================================================================
+\section{Native Rust Layer~3.0 (\texorpdfstring{$92/92$}{92/92}) and SOTA Comparison}
+\label{sec:rust_l30}
+
+\subsection{Architecture of \texttt{solver\_v30.rs} and \texttt{verifier.rs}}
+\texttt{Layer30Solver} (\texttt{rust\_layer2/src/solver\_v30.rs}, $2{,}264$ lines) unites Paper~II's Layer~2.8 fast path with the winning Paper~III synthesis:
+\begin{enumerate}
+  \item \textbf{Zero-Regression Fast Path:} Layer~2.8 Phases~0--2 + escalated depth-1 FLE resolve $140/140$ parity, $72/72$ \texttt{F1}--\texttt{F5}, and $18/18$ \texttt{F6} directly without invoking the branching engine, emitting flat proofs wrapped as \texttt{ProofTree::Leaf}.
+  \item \textbf{Bidirectional $\Z \leftrightarrow \F$ + Top-4 Lookahead \texttt{ProofTree} Engine:} On unresolved high-girth instances (\texttt{F7}), \texttt{Layer30Solver} couples sparse Markowitz $\F$ RREF with a sparse bounded dual simplex (\texttt{lp\_simplex.rs}) using exact \texttt{i128} integer Farkas extraction (\texttt{ZImpliedConstToF2}, \texttt{Ann}, \texttt{Equiv}, \texttt{EqualityToF2}) and Key~2's quotient-ranked top-4 bounded FLE lookahead (\texttt{lookahead\_k = 4}), branching on low-bit-width hyperplanes (\texttt{max\_int\_bits = 2}) with explicit \texttt{ge\_rhs <= le\_rhs + 1} dichotomies.
+  \item \textbf{Tree-Wide Backward-Cone Pruning \& CLI:} \texttt{prune\_proof\_tree} (\texttt{verifier.rs}) traces exact dependencies back from every leaf contradiction across split prefixes and nested \texttt{FailedLiteralElim.sub\_steps}, re-verifying every pruned tree via \texttt{verify\_proof\_tree} and serializing \texttt{layer3\_proof\_tree\_v1} JSON certificates via \texttt{--solve-file <path.cnf|.opb>}, \texttt{--export-cert <out.json>}, \texttt{--bench-f7}, and \texttt{--bench-layer30-regression}.
+\end{enumerate}
+
+\subsection{Regression, Negative Tests, and Full \texttt{F7} Performance \allowbreak\texorpdfstring{\badgerust}{[VERIFIED IN RUST]}}
+\begin{sloppypar}
+Per \texttt{lean4\_layer3/\allowbreak VERIFICATION\_SUMMARY.md} and \texttt{reports/\allowbreak the\_door/\allowbreak rust\_layer30\_f7\_results.json}:
+\end{sloppypar}
+\begin{itemize}
+  \item \textbf{Build \& Unit/Negative Tests:} \texttt{cargo check --all-targets} passes with $0$ errors and $0$ warnings; \texttt{cargo test} passes \textbf{$22/22$} ($6$ in \texttt{generators.rs}, $5$ in \texttt{solver\_v25.rs}, $2$ in \texttt{solver\_v30.rs}, and $9$ in \texttt{verifier.rs}, including \textbf{$6$ explicit negative malformed-certificate tests} verifying rejection of bad Farkas multipliers, invalid $b_{\mathrm{ge}} = b_{\mathrm{le}} + 2$ split gaps, unclosed branches, and nested $\Z \to \F$ steps inside FLE).
+  \item \textbf{Trilogy Regression (\texttt{140/140} + \texttt{72/72} + \texttt{18/18} + \texttt{20/20}):} Zero regressions on $140/140$ parity ($101\mathrm{S}/39\mathrm{U}/0?$), $72/72$ high-scale \texttt{F1}--\texttt{F5} ($49\mathrm{S}/23\mathrm{U}/0?$), and $18/18$ \texttt{F6} ($9\mathrm{S}/9\mathrm{U}/0?$), plus \textbf{$20/20$ ($100\%$)} \texttt{VERIFIED\_UNSAT} on \texttt{F7} with \texttt{verify\_proof\_tree == Ok(())} on both raw and pruned trees ($92/92$ combined \texttt{F1}--\texttt{F5}+\texttt{F7}; $110/110$ including \texttt{F6}).
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\caption{Native Rust Layer~3.0 per-instance and per-scale telemetry on \texttt{F7} (\texttt{rust\_layer30\_f7\_results.json} and \texttt{f7\_certs/*.json}) vs.\ uncertified SOTA baselines (\texttt{CaDiCaL 1.9.5}, \texttt{CryptoMiniSat 5.18.0}, \texttt{Z3 5.4.1 OPB}).}
+\label{tab:rust_l30_f7}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\textbf{Instance / Scale} & $n$ & \textbf{Rust 3.0 (s)} & \textbf{SP Nodes / Br.} & \textbf{Depth} & \textbf{Farkas Pre/Post} & \textbf{Bits} \emph{(res/cert / Farkas)} & \textbf{Raw $\to$ Pruned Steps} & \textbf{Comp.} & \textbf{CaDiCaL (s)} & \textbf{CMS5 / Z3 5.4.1 (s)} \\
+\midrule
+\texttt{s121001} & 120 & 0.106372 & 7 / 3 & 3 & 19 / 18 & 2/2 / 6 & 19,671 $\to$ 3,264 & 6.03$\times$ & 0.000590 & 0.0451 / 0.0114 \\
+\texttt{s121064} & 120 & 0.101277 & 7 / 3 & 3 & 11 / 11 & 2/1 / 6 & 24,511 $\to$ 3,823* & 6.41$\times$ & 0.001041 & 0.0522 / 0.0034 \\
+\texttt{s121111} & 120 & 0.107862 & 15 / 7 & 6 & 21 / 21 & 2/2 / 6 & 30,541 $\to$ 4,358 & 7.01$\times$ & 0.001146 & 0.0550 / 0.0036 \\
+\texttt{s121140} & 120 & 0.108587 & 11 / 5 & 5 & 19 / 19 & 2/2 / 7 & 27,690 $\to$ 3,922 & 7.06$\times$ & 0.001215 & 0.0514 / 0.0059 \\
+\texttt{s181441} & 180 & 0.205764 & 11 / 5 & 5 & 15 / 15 & 2/1 / 8 & 70,365 $\to$ 6,916 & 10.17$\times$ & 0.002403 & 0.0646 / 0.0125 \\
+\texttt{s181446} & 180 & 0.305122 & 11 / 5 & 5 & 35 / 32 & 2/2 / 11 & 72,100 $\to$ 7,895 & 9.13$\times$ & 0.002756 & 0.0453 / 0.0100 \\
+\texttt{s181447} & 180 & 0.241482 & 11 / 5 & 5 & 21 / 21 & 2/2 / 11 & 42,135 $\to$ 6,368 & 6.62$\times$ & 0.003721 & 0.0573 / 0.0091 \\
+\texttt{s181448} & 180 & 0.273489 & 11 / 5 & 5 & 31 / 31 & 2/2 / 12 & 78,976 $\to$ 7,793 & 10.13$\times$ & 0.002453 & 0.0600 / 0.0080 \\
+\texttt{s251985} & 250 & 0.721193 & 21 / 10 & 6 & 54 / 54 & 2/1 / 14 & 252,114 $\to$ 17,317 & 14.56$\times$ & 0.004293 & 0.0616 / 0.0117 \\
+\texttt{s251987} & 250 & 0.532060 & 19 / 9 & 6 & 34 / 32 & 2/2 / 10 & 197,682 $\to$ 11,583 & 17.07$\times$ & 0.003877 & 0.0637 / 0.0110 \\
+\texttt{s251989} & 250 & 0.367469 & 13 / 6 & 5 & 14 / 14 & 2/1 / 11 & 154,618 $\to$ 10,144 & 15.24$\times$ & 0.003706 & 0.0623 / 0.0101 \\
+\texttt{s251990} & 250 & 0.398432 & 13 / 6 & 5 & 24 / 24 & 2/1 / 10 & 140,711 $\to$ 10,947 & 12.85$\times$ & 0.004193 & 0.0612 / 0.0112 \\
+\texttt{s352761} & 350 & 1.376375 & 47 / 23 & 9 & 64 / 63 & 2/2 / 12 & 722,370 $\to$ 37,733 & 19.14$\times$ & 0.012639 & 0.0678 / 0.0181 \\
+\texttt{s352762} & 350 & 1.354721 & 49 / 24 & 9 & 58 / 58 & 2/2 / 17 & 777,357 $\to$ 41,789 & 18.60$\times$ & 0.021464 & 0.0630 / 0.0190 \\
+\texttt{s352763} & 350 & 1.115714 & 35 / 17 & 9 & 50 / 50 & 2/2 / 17 & 517,818 $\to$ 28,001 & 18.49$\times$ & 0.008339 & 0.0682 / 0.0143 \\
+\texttt{s352764} & 350 & 1.300948 & 31 / 15 & 6 & 50 / 49 & 2/2 / 20 & 515,684 $\to$ 26,540 & 19.43$\times$ & 0.007590 & 0.0672 / 0.0154 \\
+\texttt{s504001} & 500 & 2.394896 & 31 / 15 & 6 & 49 / 49 & 2/2 / 24 & 1,159,601 $\to$ 44,878* & 25.84$\times$ & 0.015387 & 0.0718 / 0.0208 \\
+\texttt{s504002} & 500 & 2.346735 & 27 / 13 & 7 & 36 / 34 & 2/2 / 22 & 1,107,111 $\to$ 29,985 & 36.92$\times$ & 0.011982 & 0.0811 / 0.0163 \\
+\texttt{s504003} & 500 & 4.282135 & 63 / 31 & 9 & 94 / 94 & 2/2 / 26 & 2,106,860 $\to$ 78,180 & 26.95$\times$ & 0.022289 & 0.0755 / 0.0241 \\
+\texttt{s504004} & 500 & 2.357277 & 35 / 17 & 7 & 45 / 45 & 2/1 / 30 & 1,216,457 $\to$ 46,053 & 26.41$\times$ & 0.015422 & 0.0781 / 0.0226 \\
+\midrule
+\textbf{Total / Mean} & --- & \textbf{19.9979} / 0.9999 & 468 / \textbf{224} & $\le 9$ & \textbf{744 / 734} & 2 / $\le 2$ / $\le 30$ & \textbf{9,234,372 $\to$ 427,489}* & \textbf{21.60$\times$} & \textbf{0.1465} & \textbf{1.2524 / 0.2584} \\
+\bottomrule
+\end{tabular}%
+}
+\par\smallskip\noindent{\footnotesize *Pruned metadata counts include nested \texttt{FailedLiteralElim.sub\_steps} on the $2$ instances with \texttt{fle\_inline\_prunes = 1} (\texttt{s121064}: $3{,}520 + 303 = 3{,}823$; \texttt{s504001}: $42{,}463 + 2{,}415 = 44{,}878$), totaling $424{,}771$ top-level + $2{,}718$ nested $= 427{,}489$ steps.}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/the_door/paper3_fig3_rust_layer30_performance.pdf}
+\caption{Native Rust Layer~3.0 performance and mechanistic profile on \texttt{F7}: (A) Mean runtime vs.\ Python Key~1/Key~2 and uncertified SOTA baselines (\texttt{CaDiCaL 1.9.5}, \texttt{Z3 5.4.1 OPB}, \texttt{CryptoMiniSat 5.18.0}), noting the $12.2\times$ speedup over Python Key~1 ($2.4\times$ over Key~2) and $92/92$ ($110/110$ w/\ \texttt{F6}) regression scoreboard; (B) Per-scale retained Farkas lifts ($734$ post-pruning vs.\ $744$ pre-pruning), SP splits ($224$, depth $\le 9$), and constant \texttt{max\_int\_bits = 2} vs.\ \texttt{max\_farkas\_int\_bits} ($6\text{--}30$).}
+\label{fig:rust_l30}
+\end{figure}
+
+Table~\ref{tab:rust_l30_f7} and Figure~\ref{fig:rust_l30} clarify two essential quantitative distinctions:
+\begin{enumerate}
+  \item \textbf{Pre-Pruning vs.\ Post-Pruning Farkas Telemetry:} Solver-side counters log $744$ Farkas lifts (\texttt{total\_farkas\_lifts}), while traversing all $20$ pruned \texttt{f7\_certs/*.json} trees yields exactly \textbf{$734$} retained lifts ($601$ \texttt{ZImpliedConstToF2}, $129$ \texttt{ZImpliedAnnToF2}, $4$ \texttt{ZImpliedEqualityToF2}, $0$ \texttt{ZImpliedEquivToF2}) alongside $244$ \texttt{F2\_FLE\_UNSAT} leaves, $0$ \texttt{Z\_FARKAS} leaves, and $2$ inline FLE prunes. Similarly, solver-side hyperplane bit-width is uniformly \texttt{max\_int\_bits = 2} across all $20/20$ runs (dropping to $1$ on $6$ pruned JSON trees), while exact \texttt{i128} Farkas multipliers stay within $6\text{--}30$ bits.
+  \item \textbf{TCB Trade-off vs.\ Uncertified SOTA Solvers:} \texttt{CaDiCaL 1.9.5} ($0.1465\,\text{s}$), \texttt{Z3 5.4.1 OPB} ($0.2584\,\text{s}$), and \texttt{CryptoMiniSat 5.18.0} ($1.2524\,\text{s}$) run faster than Layer~3.0 ($19.9979\,\text{s}$) on \texttt{F7}, because they run uncertified CDCL/PB search without constructing, cone-pruning, and self-checking an explicit hybrid $\Z \leftrightarrow \F$ proof tree (external proof-checking tools~\cite{elffers2018,gocht2022} add separate checker pipelines). Layer~3.0 is $12.2\times$ faster than Python Key~1 ($244.24\,\text{s}$), $2.4\times$ faster than Python Key~2 ($48.39\,\text{s}$), and emits deterministic certificates verified both in Rust (\texttt{verify\_proof\_tree == Ok(())}) and exportable directly to Lean~4.
+\end{enumerate}
+
+% =============================================================================
+\section{Pure Lean~4.36.0 \texttt{ProofTree} Verification and \texttt{F7} Certificate}
+\label{sec:lean_l30}
+
+\subsection{1-to-1 Schema Extension, Positive/Negative Tests, and \texttt{F7120s121001Cert}}
+To close the Rust Layer~3.0 $\to$ Lean~4 bridge without touching Paper~II's frozen blindness modules (\texttt{BlindnessLemmas.lean}, \texttt{DualPhiImmunity.lean}, \texttt{Lambda2Obstruction.lean}), we extended \texttt{lean4\_layer3/} in pure Lean~\texttt{4.36.0} (zero Mathlib, zero \texttt{sorry}, zero \texttt{Float}, zero \texttt{native\_decide}, zero custom axioms):
+\begin{itemize}
+  \item \textbf{\texttt{Certificate.lean} ($2{,}113$ lines, $35$ theorems):} Expands \texttt{UnifiedProofStep} from $25$ to $32$ constructors (lines $533\text{--}578$), extends \texttt{checkStep} and \texttt{checkStep\_sound} while leaving \texttt{checkSubStep} strictly depth-1 (\texttt{unified\_certificate\_sound} preserved intact for Papers~I--II), and adds \texttt{ProofTree}, \texttt{checkProofTree}, \texttt{verifyProofTree}, and \texttt{proof\_tree\_sound} / \texttt{proof\_tree\_sound\_forall} (lines $2024\text{--}2111$).
+  \item \textbf{\texttt{Examples.lean} ($418$ lines, $22$ theorems):} Retains all $6$ Paper~II \texttt{by decide} theorems and adds $3$ positive Layer~3.0 theorems (\texttt{layer3\_farkas\_const\_ann\_unsat}, \texttt{layer3\_equiv\_anti\_equality\_unsat}, \texttt{layer3\_sp\_split\_tree\_unsat}) plus \textbf{$4$ negative \texttt{by decide} rejection theorems} proving \texttt{verifyProofTree ... = false}: \texttt{bad\_farkas\_mult\_rejected}, \texttt{bad\_split\_gap\_rejected} ($b_{\mathrm{ge}} = b_{\mathrm{le}} + 2$), \texttt{unclosed\_branch\_rejected}, and \texttt{nested\_z\_implied\_in\_fle\_rejected}.
+  \item \textbf{Real \texttt{F7} ($\ghyp = 6$) Export (\texttt{export\_f7\_certs.py}, $1{,}427$ lines):} Translates the backward-cone pruned Rust \texttt{ProofTree} for \texttt{F7\_rand\_g6\_n120\_m94\_s121001} ($n=120, m=94, \ghyp=6$) into \texttt{F7120s121001Cert.lean} ($3{,}444$ lines): $19{,}671$ raw Rust steps $\to 3{,}264$ pruned Rust steps ($6.03\times$) $\to 3{,}268$ Lean steps ($+4$ \texttt{.f2Contradiction} closers), $3$ splits, $4$ leaves, max depth $3$, $18$ Farkas lifts ($19$ pre-pruning), \texttt{max\_int\_bits = 2}, and \texttt{max\_farkas\_int\_bits = 6}. \texttt{VerifyBridge.lean} ($79$ lines, lines $69\text{--}77$) declares \texttt{f7\_120\_s121001\_cert\_valid} (\texttt{by decide}) and \texttt{f7\_120\_s121001\_unsat} (\texttt{proof\_tree\_sound}).
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\caption{Complete Pure Lean~\texttt{4.36.0} Verification Ledger ($26{,}815$ lines across $16$ \texttt{.lean} files; $28{,}858$ lines including Python exporters). Live \texttt{lake build} passes $34/34$ jobs with \texttt{0} errors, \texttt{0} warnings, and zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{axiom}, \texttt{Float}, \texttt{native\_decide}, \texttt{unsafe}, \texttt{implemented\_by}, \texttt{csimp}, \texttt{Mathlib}, or \texttt{partial}.}
+\label{tab:lean4_ledger}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{File} & \textbf{Role / Key Formalized Theorems} & \textbf{Lines} & \textbf{Honest Verification Status} \\
+\midrule
+\texttt{Monotone1in3Layer3.lean} & Root import manifest & 9 & \badgelean\ (\texttt{34/34} jobs) \\
+\texttt{Semantics.lean} & Clause $\F/\Z$ \& unit-collapse projections & 136 & \badgelean\ (zero axioms) \\
+\texttt{F2AndGadgets.lean} & \texttt{f2\_xor\_reduce\_sound}, \texttt{local\_cluster\_f2\_sound} & 113 & \badgelean\ (zero axioms) \\
+\texttt{CuttingPlanes.lean} & \texttt{gomory\_chvatal\_cut\_sound}, \texttt{integer\_contradiction\_sound} & 222 & \badgelean\ (zero axioms) \\
+\texttt{Certificate.lean} (P5) & $32$-ctor \texttt{UnifiedProofStep}, \texttt{ProofTree}, \texttt{proof\_tree\_sound} & 2,113 & \badgelean\ (\texttt{34/34} jobs; std axioms) \\
+\texttt{Examples.lean} (P5) & $6$ Paper~II + $3$ pos + $4$ neg Layer~3.0 \texttt{by decide} tests & 418 & \badgelean\ (\texttt{34/34} jobs; \texttt{by decide}) \\
+\texttt{BlindnessLemmas.lean} & Lemma~D1, Lemma~A (\texttt{hypertree\_affine\_hull}), \texttt{extension\_lemma\_1\_8} & 1,216 & \badgelean\ (frozen; zero axioms) \\
+\texttt{Lambda2Obstruction.lean} & \texttt{odd\_boundary\_bilinear\_identity}, \texttt{sumOmega\_vanishes\_...} & 522 & \badgelean\ (frozen; zero axioms) \\
+\texttt{DualPhiImmunity.lean} & Sec~1--11: Dual-$\phi$, Rainbow 3-Coloring, \texttt{expansion18\_rank\_inf\_immunity} & 6,596 & \badgelean\ (frozen; zero axioms) \\
+\midrule
+\textbf{Core Subtotal} & \textbf{Root + 8 core modules} & \textbf{11,345} & \textbf{0 errors, 0 warnings} \\
+\midrule
+\texttt{Tseitin610Cert.lean} & \texttt{F3-600} ($n=610, m=433$, $3{,}780 \to 626$ steps) & 1,086 & \badgelean\ (kernel \texttt{by decide}) \\
+\texttt{Pigeonhole637Cert.lean} & \texttt{PHP9\_10} ($n=637, m=556$, $9{,}936 \to 1{,}914$ steps) & 2,515 & \badgelean\ (kernel \texttt{by decide}) \\
+\texttt{HybridF2Z600Cert.lean} & \texttt{F6-600} ($n=783, m=580$, $11{,}629 \to 1{,}329$ steps) & 1,946 & \badgelean\ (kernel \texttt{by decide}) \\
+\texttt{F4300s4511Cert.lean} & \texttt{F4-300 s4511} ($n=306, m=221$, $956$ Lean steps) & 1,211 & \badgelean\ (kernel \texttt{by decide} $6.03\,\text{s}$) \\
+\texttt{F4600s9736Cert.lean} & \texttt{F4-600 s9736} ($n=610, m=441$, $4{,}662$ Lean steps) & 5,189 & \badgelean\ (\texttt{lake build} + \texttt{\#eval} $0.32\,\text{s}$ + replay) \\
+\texttt{F7120s121001Cert.lean} (P5) & \texttt{F7 n=120 s121001} ($\ghyp=6$, $3{,}268$ Lean steps, depth $3$) & 3,444 & \badgelean\ (kernel \texttt{by decide}; std axioms) \\
+\texttt{VerifyBridge.lean} (P5) & \texttt{tseitin}, \texttt{php}, \texttt{hybrid}, \texttt{f4\_300}, \texttt{f7\_120\_s121001\_unsat} & 79 & \badgelean\ (\texttt{34/34} jobs; std axioms) \\
+\midrule
+\textbf{GeneratedCerts Subtotal} & \textbf{7 files in \texttt{GeneratedCerts/}} & \textbf{15,470} & \textbf{Total Lean~4: 26,815 ($16$ files)} \\
+\texttt{export\_f4\_certs.py} & Python \texttt{F4} exporter \& AST replay validator & 616 & \badgepy \\
+\texttt{export\_f7\_certs.py} (P5) & Python \texttt{F7} \texttt{ProofTree} exporter \& $20/20$ AST replay validator & 1,427 & \badgepy\ (Grand total: $28{,}858$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/the_door/paper3_fig4_lean4_proof_tree_pipeline.pdf}
+\caption{End-to-end Rust Layer~3.0 $\to$ Pure Lean~\texttt{4.36.0} \texttt{ProofTree} pipeline: (A) Backward-cone pruning compression across all $5$ \texttt{F7} scales ($6.66\times \to 28.08\times$; $21.60\times$ aggregate from $9{,}234{,}372 \to 427{,}489$ metadata steps) and \texttt{F7\_n120\_s121001} export ($19{,}671 \to 3{,}264 \to 3{,}268$ Lean steps); (B) $26{,}815$-line Lean~4 codebase ledger across $16$ files (\texttt{34/34} \texttt{lake build} jobs, pure-kernel \texttt{by decide}).}
+\label{fig:lean_l30}
+\end{figure}
+
+\subsection{Live Lean~4 Kernel Build and Axiom Audit}
+Live \texttt{lake build} under Lean~\texttt{4.36.0} (\texttt{Lake 5.0.0}) completed cleanly across all $34/34$ jobs (\texttt{0} errors, \texttt{0} warnings), certifying both the Phase~1--4 core ($22{,}568$ lines) and the Phase~5 Layer~3.0 extensions ($+4{,}247$ lines, bringing the codebase to $26{,}815$ lines across $16$ files), including all $3$ positive + $4$ negative Layer~3.0 \texttt{Examples.lean} theorems and the real $\ghyp = 6$ \texttt{F7120s121001Cert} refutation (\texttt{f7\_120\_s121001\_unsat}) via pure-kernel \texttt{by decide}. Running \texttt{lake env lean --stdin} \texttt{\#print axioms} on \texttt{Monotone1in3.proof\_tree\_sound}, \texttt{Monotone1in3.unified\_certificate\_sound}, and \texttt{Monotone1in3.Bridge.f7\_120\_s121001\_unsat} confirmed standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]} only (no \texttt{sorryAx}, no \texttt{Lean.ofReduceBool}, no custom axioms), alongside 1:1 Python AST semantic replay across all $20/20$ \texttt{F7} JSON certificates (\texttt{export\_f7\_certs.py --validate-only}).
+
+% =============================================================================
+\section{Conclusion, Remaining Horizons, and Paper~III Status Ledger}
+\label{sec:conclusion}
+
+With \emph{The Door}, the Monotone 1-in-3 SAT trilogy reaches closure: \emph{The Wall} built a $328.8\,\text{KB}$ zero-backtracking proof-carrying solver ($69/72$), \emph{Its Map} formalized why unidirectional $\PiDL(d, R)$ stalls at $\ghyp \ge 6$ and lifted Rust Layer~2.8 to $72/72$, and \emph{The Door} demonstrates that Farkas-certified bidirectional $\Z \leftrightarrow \F$ lifting plus Top-4 FLE lookahead and shallow \texttt{max\_int\_bits = 2} Stabbing Planes (\texttt{ProofTree}) break the $\ghyp = 6$ \texttt{F7} vault at $20/20$ ($92/92$ combined \texttt{F1}--\texttt{F5}+\texttt{F7}; $110/110$ including \texttt{F6}) in $19.998\,\text{s}$ while cleanly falsifying pure SP+quotient ordering, standalone root SoS, and exponential-table tensor contraction above $n \ge 350$.
+
+Three crisp horizons remain honestly open beyond this paper:
+\begin{enumerate}
+  \item \textbf{Larger \texttt{F7} Kernel Timing ($n \ge 180$) \allowbreak\badgeopen:} Benchmarking pure-kernel \texttt{by decide} vs.\ \texttt{\#eval} timing on larger $n \ge 180$ \texttt{F7} certificates ($6{,}916\text{--}78{,}180$ pruned steps) beyond the kernel-verified $n = 120$ certificate.
+  \item \textbf{\texttt{key4\_tensor\_chain\_v1} Bridge} \badgeopen\textbf{:} Extending \texttt{UnifiedProofStep} with full step-by-step dual-hypergraph tensor projection certificates for $n \le 250$ instances.
+  \item \textbf{Paper~II Theoretical Obstructions \badgeopen:} \sloppy Closing Global Rank-$R$ D2(b) and the dense MQ/Fr\"oberg $\mathrm{PC}_{\Omega(n)}$ degree lower bound inside $\PiDL(d, R)$~\cite{gutierrez2026map}.
+\end{enumerate}
+
+\begin{table}[!ht]
+\centering
+\caption{Paper~III 1-to-1 Status Ledger audited against \texttt{e2e\_audit.json}, \texttt{f7\_audit.json}, \texttt{door\_metrics.json}, \texttt{rust\_layer30\_f7\_results.json}, and \texttt{VERIFICATION\_SUMMARY.md}.}
+\label{tab:p3_ledger}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+\textbf{Component / Claim} & \textbf{Status} & \textbf{Authoritative Evidence} \\
+\midrule
+\texttt{F7} Vault Invariants & \badgepy\ + \badgerust & $20/20$ $\ghyp=6$, \texttt{L2\_null=0}, $\omega=3$; $0/20$ under L2.8, $\mathrm{PC}_2$, $\mathrm{PC}_3$; $20/20$ UNSAT via CaDiCaL/CMS5/Z3. \\
+$n=80$ $\mathrm{PC}_3$ Floor \& $g \in \{5,6,7\}$ Sharpness & \badgepy & $\binom{18}{\le 3}=988 < 1{,}116$, $\binom{17}{\le 3}=834 < 1{,}071$; \texttt{g5\_n120} collapses ($5{,}780$ steps) vs.\ \texttt{g6}/\texttt{g7} locked. \\
+Bidirectional Farkas \& \texttt{ProofTree} Soundness & \badgeproved\ + \badgelean & $7$ bridge rules ($32$ ctors total) + \texttt{ProofTree} (\texttt{geRhs <= leRhs + 1}), root/prefix-only invariant, \texttt{proof\_tree\_sound}. \\
+Control Baseline (\texttt{MaxDeg+FLE}) & \badgepy & $14/20$ ($439.02\,\text{s}$, $0/4$ at $n=500$, $45\,\text{s}$ cap). \\
+Key~1 ($\Z \leftrightarrow \F$ + SP) & \badgepy\ + \badgeproved & $19/20$ at $50\,\text{s}$ ($20/20$ at $65\,\text{s}$), $251$ lifts, $214$ SP splits, \texttt{max\_int\_bits} $\le 2$. \\
+Key~2 Pure SP+Quotient (No Lookahead) & \badgefalsified & Stage~A converges $6/20$ ($0/12$ at $n \ge 250$); $7$-inst.\ ablation $292$ vs.\ $283$ splits ($1.0318\times$). \\
+Key~2 Top-4 Bounded FLE Lookahead & \badgepy & $20/20$ in $48.39\,\text{s}$ ($6.62\,\text{s}$ med at $n=500$); $167$ 2-way splits ($0.5901\times$). \\
+Key~3 Standalone Root Deg-2 SoS/SDP & \badgefalsified & $0/20$ closed at root ($115\text{--}6{,}850$ Padberg cuts); $4/4$ $n=120$ strictly primal-feasible. \\
+Key~3 Spectral Feedback Brancher & \badgepy & $20/20$ in $488.41\,\text{s}$ (\texttt{pair\_forced\_eqs = 0}; leverage-guided branching). \\
+Key~4 Tensor Min-Cut \& $w \approx 0.18n$ Wall & \badgepy\ + \badgefalsified\ ($n\ge 350$) & $12/12$ for $n \le 250$; $0/8$ \texttt{MEM\_CAP} ($2^{20}$) at $n \ge 350$ (\texttt{seq\_min\_cut} $= 62.00 \to 91.25$). \\
+Rust Layer~3.0 (\texttt{92/92} + \texttt{18/18} \texttt{F6}) & \badgerust & $20/20$ \texttt{F7} in $19.998\,\text{s}$ ($744$ pre / $734$ post Farkas, $224$ SP, \texttt{max\_int\_bits=2}, $21.60\times$ pruning), $72/72$ \texttt{F1}--\texttt{F5}, $18/18$ \texttt{F6}, $140/140$ parity, $22/22$ \texttt{cargo test} ($6$ neg). \\
+Lean~4.36.0 Phase~5 \& \texttt{F7120s121001Cert} & \badgelean & $26{,}815$ lines ($16$ files), $34/34$ \texttt{lake build} jobs (\texttt{0} errors/warnings), $3$ pos + $4$ neg \texttt{Examples}, \texttt{F7120s121001Cert} ($3{,}268$ steps, depth $3$) proved via \texttt{by decide}; std axioms only. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\FloatBarrier
+% =============================================================================
+\begin{thebibliography}{17}
+\small
+\bibitem{achlioptas2001} D.~Achlioptas, A.~Chtcherba, G.~Istrate, and C.~Moore, ``The phase transition in 1-in-$k$ SAT and NAE 3-SAT,'' \emph{Proc.\ 12th ACM-SIAM SODA}, pp.~721--722, 2001.
+\bibitem{beame2018} P.~Beame, N.~Fleming, R.~Impagliazzo, A.~Kolokolova, D.~Pankratov, T.~Pitassi, and R.~Robere, ``Stabbing planes,'' \emph{Proc.\ 9th ITCS}, LIPIcs 94, pp.~10:1--10:20, 2018.
+\bibitem{biere2024cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt, ``CaDiCaL 2.0,'' \emph{Proc.\ CAV 2024}, LNCS 14681, pp.~133--152, 2024.
+\bibitem{cook1987} W.~Cook, C.~R. Coullard, and G.~Tur\'an, ``On the complexity of cutting-plane proofs,'' \emph{Discrete Appl.\ Math.}, 18(1):25--38, 1987.
+\bibitem{demoura2008z3} L.~de~Moura and N.~Bj{\o}rner, ``Z3: An efficient SMT solver,'' \emph{Proc.\ TACAS 2008}, LNCS 4963, pp.~337--340, 2008.
+\bibitem{elffers2018} J.~Elffers and J.~Nordstr\"om, ``Divide and conquer: Towards faster pseudo-Boolean solving,'' \emph{Proc.\ IJCAI 2018}, pp.~1291--1299, 2018.
+\bibitem{gocht2022} S.~Gocht, R.~Martins, J.~Nordstr\"om, and A.~Oertel, ``Certified CNF translations for pseudo-Boolean solving,'' \emph{Proc.\ SAT 2022}, LIPIcs 236, 2022.
+\bibitem{gutierrez2026wall} M.~Gutierrez, ``Don't Lie: Fast, zero-backtracking constraint solving with machine-checked proofs in Lean~4,'' Repository manuscript (\emph{Paper~I: The Wall}), \url{https://github.com/its-miguel/dont-lie}, November 2026.
+\bibitem{gutierrez2026map} M.~Gutierrez, ``Its Map: Formalized algebraic--integer blindness barriers for Monotone 1-in-3 SAT in pure Lean~4,'' Repository manuscript (\emph{Paper~II: Its Map}), \url{https://github.com/its-miguel/dont-lie}, November 2026.
+\bibitem{itsykson2020} D.~Itsykson and D.~Sokolov, ``Resolution over linear equations modulo two,'' \emph{Ann.\ Pure Appl.\ Logic}, 171(1):102722, 2020.
+\bibitem{lasserre2001} J.~B. Lasserre, ``Global optimization with polynomials and the problem of moments,'' \emph{SIAM J.\ Optim.}, 11(3):796--817, 2001.
+\bibitem{mezard2002} M.~M\'ezard, G.~Parisi, and R.~Zecchina, ``Analytic and algorithmic solution of random satisfiability problems,'' \emph{Science}, 297(5582):812--815, 2002.
+\bibitem{parrilo2003} P.~A. Parrilo, ``Semidefinite programming relaxations for semialgebraic problems,'' \emph{Math.\ Program.}, 96(2):293--320, 2003.
+\bibitem{raymond2007} J.~Raymond, A.~Sportiello, and L.~Zdeborov\'a, ``Phase diagram of the 1-in-3 satisfiability problem,'' \emph{Phys.\ Rev.\ E}, 76:011101, 2007.
+\bibitem{razborov1998} A.~A. Razborov, ``Lower bounds for the polynomial calculus,'' \emph{Comput.\ Complexity}, 7(4):291--324, 1998.
+\bibitem{schaefer1978} T.~J. Schaefer, ``The complexity of satisfiability problems,'' \emph{Proc.\ 10th ACM STOC}, pp.~216--226, 1978.
+\bibitem{soos2009} M.~Soos, K.~Nohl, and C.~Castelluccia, ``Extending SAT solvers to cryptographic problems,'' \emph{Proc.\ SAT 2009}, LNCS 5584, pp.~244--257, 2009.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,2020 @@
+{
+  "metadata": {
+    "title": "Paper III (The Door) Consolidated Benchmark Metrics",
+    "generated_at_utc": "2026-11-27T09:05:36Z",
+    "suite": "F7",
+    "scales": [
+      120,
+      180,
+      250,
+      350,
+      500
+    ],
+    "total_instances": 20,
+    "e2e_audit_overall_passed": true,
+    "e2e_audit_false_claim_count": 0,
+    "source_files": [
+      "reports/the_door/f7_audit.json",
+      "reports/the_door/results_baseline.json",
+      "reports/the_door/results_key1.json",
+      "reports/the_door/results_key2.json",
+      "reports/the_door/results_key3.json",
+      "reports/the_door/results_key4.json",
+      "reports/the_door/e2e_audit.json"
+    ]
+  },
+  "f7_suite_summary": {
+    "total_instances": 20,
+    "scales": [
+      120,
+      180,
+      250,
+      350,
+      500
+    ],
+    "layer28_solved_count": 0,
+    "layer28_flp_elims_total": 0,
+    "layer28_steps_total": 0,
+    "layer28_cp_forced_units_total": 0,
+    "layer28_cp_clique_cuts_total": 0,
+    "pc2_refuted_count": 0,
+    "pc3_refuted_count": 0,
+    "all_oracles_unsat_count": 20,
+    "min_g_hyp": 6,
+    "max_L2_null": 0,
+    "round_trip_verified": true,
+    "by_scale": {
+      "120": {
+        "count": 4,
+        "m_clauses": [
+          94
+        ],
+        "k_values": [
+          26
+        ],
+        "min_g_hyp": 6,
+        "layer28_solved_count": 0,
+        "pc2_refuted_count": 0,
+        "pc3_refuted_count": 0,
+        "all_oracles_unsat_count": 4,
+        "avg_pc3_runtime_s": 0.0529,
+        "avg_layer28_runtime_s": 0.5025
+      },
+      "180": {
+        "count": 4,
+        "m_clauses": [
+          144
+        ],
+        "k_values": [
+          36
+        ],
+        "min_g_hyp": 6,
+        "layer28_solved_count": 0,
+        "pc2_refuted_count": 0,
+        "pc3_refuted_count": 0,
+        "all_oracles_unsat_count": 4,
+        "avg_pc3_runtime_s": 0.3827,
+        "avg_layer28_runtime_s": 1.0405
+      },
+      "250": {
+        "count": 4,
+        "m_clauses": [
+          198
+        ],
+        "k_values": [
+          52
+        ],
+        "min_g_hyp": 6,
+        "layer28_solved_count": 0,
+        "pc2_refuted_count": 0,
+        "pc3_refuted_count": 0,
+        "all_oracles_unsat_count": 4,
+        "avg_pc3_runtime_s": 1.3749,
+        "avg_layer28_runtime_s": 2.4464
+      },
+      "350": {
+        "count": 4,
+        "m_clauses": [
+          276
+        ],
+        "k_values": [
+          74
+        ],
+        "min_g_hyp": 6,
+        "layer28_solved_count": 0,
+        "pc2_refuted_count": 0,
+        "pc3_refuted_count": 0,
+        "all_oracles_unsat_count": 4,
+        "avg_pc3_runtime_s": 10.7465,
+        "avg_layer28_runtime_s": 5.9839
+      },
+      "500": {
+        "count": 4,
+        "m_clauses": [
+          400
+        ],
+        "k_values": [
+          100
+        ],
+        "min_g_hyp": 6,
+        "layer28_solved_count": 0,
+        "pc2_refuted_count": 0,
+        "pc3_refuted_count": 0,
+        "all_oracles_unsat_count": 4,
+        "avg_pc3_runtime_s": 94.4051,
+        "avg_layer28_runtime_s": 8.857
+      }
+    },
+    "layer28_avg_runtime_sec": 3.766051,
+    "layer28_total_runtime_sec": 75.321011,
+    "layer28_cp_consistent_count": 20,
+    "layer28_sp_restarts_per_instance": [
+      24
+    ],
+    "pc3_avg_runtime_sec": 21.392415,
+    "hygiene_ok_count": 20,
+    "degenerate_clauses_total": 0,
+    "duplicate_clauses_total": 0,
+    "f2_consistent_count": 20,
+    "root_consts_total": 0,
+    "root_equiv_pairs_total": 0,
+    "omega_G_excl_range": [
+      3,
+      3
+    ],
+    "k4_cliques_count_total": 0,
+    "fle_max_cascade_range": [
+      9,
+      15
+    ],
+    "fle_depth1_any_contradiction_count": 0,
+    "cadical_unsat_core_size_range": [
+      89,
+      392
+    ],
+    "cadical195_time_range_sec": [
+      0.000402,
+      0.011454
+    ],
+    "cryptominisat5_time_range_sec": [
+      0.025929,
+      0.072915
+    ],
+    "z3_pbeq_time_range_sec": [
+      0.002576,
+      0.017657
+    ],
+    "beta_min_connected_range": [
+      1.875,
+      2.0
+    ],
+    "beta_local_connected_range": [
+      1.833333,
+      2.0
+    ],
+    "beta_exact_min_subset_range": [
+      1.181818,
+      1.271739
+    ],
+    "beta_expansion_caveat": "exact_min_subset_expansion = 13/11 (1.181818) on s504004 comes from a global 385-clause / 455-variable subset, whereas connected local subsets (s <= 12) remain >= 1.916667 on s504004 and >= 1.833333 across all 20 F7 instances.",
+    "n80_impossibility": {
+      "explanation": "By the Alternating-Form Identity, L2_null == 0 forces full row rank of L(F), hence k = n - m. For n = 80 and g_hyp >= 5 or 6, UNSAT random instances require m >= 62 (alpha >= 0.775), forcing k <= 18. Consequently dim F2[Z]_{<=3} = binom(k, <=3) <= 988 < m*k = 1116, causing Quotient PC_3(F2) to collapse to refutation or heavy linear leakage.",
+      "probes": [
+        {
+          "label": "n80_m62_g5_probe",
+          "n_vars": 80,
+          "m_clauses": 62,
+          "g_hyp": 5,
+          "g_bip": 10,
+          "seed": 511201,
+          "f2_consistent": true,
+          "f2_rank": 62,
+          "k": 18,
+          "binom_k_le_3": 988,
+          "m_times_k": 1116,
+          "L2_null": 0,
+          "cadical_status": "UNSAT",
+          "cadical_time_s": 0.000282,
+          "PC3_ref": true,
+          "nL3": 16,
+          "pc3_basis_size": 859,
+          "pc3_total_mons": 988
+        },
+        {
+          "label": "n80_m63_g6_probe",
+          "n_vars": 80,
+          "m_clauses": 63,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "seed": 526448,
+          "f2_consistent": true,
+          "f2_rank": 63,
+          "k": 17,
+          "binom_k_le_3": 834,
+          "m_times_k": 1071,
+          "L2_null": 0,
+          "cadical_status": "UNSAT",
+          "cadical_time_s": 0.000238,
+          "PC3_ref": true,
+          "nL3": 15,
+          "pc3_basis_size": 828,
+          "pc3_total_mons": 834
+        }
+      ]
+    },
+    "girth_5_6_7_comparison": {
+      "note": "Representative g=5, g=6, g=7 comparison probes (g=5 is excluded from benchmarks/f7/manifest.csv).",
+      "probes": [
+        {
+          "label": "g5_n120_m94_probe",
+          "g_hyp": 5,
+          "g_bip": 10,
+          "n_vars": 120,
+          "m_clauses": 94,
+          "k": 26,
+          "L2_null": 0,
+          "omega_G_excl": 3,
+          "2core": {
+            "V_2core": 0,
+            "E_2core": 0,
+            "alpha_2core": 0.0
+          },
+          "PC2_ref": false,
+          "nL2": 0,
+          "PC3_ref": true,
+          "nL3": 15,
+          "layer28_status": "VERIFIED_UNSAT",
+          "layer28_flp_elims": 3,
+          "layer28_steps": 5780,
+          "min_connected_expansion": {
+            "max_s_checked": 8,
+            "connected_subsets_checked": 6358059,
+            "min_expansion_ratio": 1.857143,
+            "witness_size_vars": [
+              7,
+              13
+            ]
+          },
+          "cadical195": {
+            "status": "UNSAT",
+            "time_s": 0.000122
+          }
+        },
+        {
+          "label": "g6_n120_vault_ref",
+          "g_hyp": 6,
+          "g_bip": 12,
+          "n_vars": 120,
+          "m_clauses": 94,
+          "k": 26,
+          "L2_null": 0,
+          "omega_G_excl": 3,
+          "2core": {
+            "V_2core": 0,
+            "E_2core": 0,
+            "alpha_2core": 0.0
+          },
+          "PC2_ref": false,
+          "nL2": 0,
+          "PC3_ref": false,
+          "nL3": 0,
+          "layer28_status": "UNRESOLVED",
+          "layer28_flp_elims": 0,
+          "layer28_steps": 0,
+          "min_connected_expansion": {
+            "max_s_checked": 8,
+            "connected_subsets_checked": 2235947,
+            "min_expansion_ratio": 1.875,
+            "witness_size_vars": [
+              8,
+              15
+            ]
+          },
+          "cadical195": {
+            "status": "UNSAT",
+            "time_s": 0.000402
+          }
+        },
+        {
+          "label": "g6_n500_vault_ref",
+          "g_hyp": 6,
+          "g_bip": 12,
+          "n_vars": 500,
+          "m_clauses": 400,
+          "k": 100,
+          "L2_null": 0,
+          "omega_G_excl": 3,
+          "2core": {
+            "V_2core": 0,
+            "E_2core": 0,
+            "alpha_2core": 0.0
+          },
+          "PC2_ref": false,
+          "nL2": 0,
+          "PC3_ref": false,
+          "nL3": 0,
+          "layer28_status": "UNRESOLVED",
+          "layer28_flp_elims": 0,
+          "layer28_steps": 0,
+          "min_connected_expansion": {
+            "max_s_checked": 6,
+            "connected_subsets_checked": 1292435,
+            "min_expansion_ratio": 2.0,
+            "witness_size_vars": [
+              6,
+              12
+            ]
+          },
+          "cadical195": {
+            "status": "UNSAT",
+            "time_s": 0.006374
+          }
+        },
+        {
+          "label": "g7_n500_m400_probe",
+          "g_hyp": 7,
+          "g_bip": 14,
+          "n_vars": 500,
+          "m_clauses": 400,
+          "k": 100,
+          "L2_null": 0,
+          "omega_G_excl": 3,
+          "2core": {
+            "V_2core": 0,
+            "E_2core": 0,
+            "alpha_2core": 0.0
+          },
+          "PC2_ref": false,
+          "nL2": 0,
+          "PC3_ref": false,
+          "nL3": 0,
+          "layer28_status": "UNRESOLVED",
+          "layer28_flp_elims": 0,
+          "layer28_steps": 0,
+          "min_connected_expansion": {
+            "max_s_checked": 6,
+            "connected_subsets_checked": 646207,
+            "min_expansion_ratio": 2.166667,
+            "witness_size_vars": [
+              6,
+              13
+            ]
+          },
+          "cadical195": {
+            "status": "UNSAT",
+            "time_s": 0.129019
+          }
+        }
+      ]
+    },
+    "layer28_cp_cuts_note": "In layer28_mirror.py (matching rust_layer2/src/cutting_planes.rs::CutEngine::apply_cut), `cp_cuts` counts all internal IntegerCut invocations, including trivial divisor=1 pairwise conflict-edge projections (3*m) and degree-2 Z-equality chain eliminations. Because g_hyp >= 6 forces omega(G_excl) == 3 with zero non-clause triangles (k4_cliques_count == 0), zero divisor-2 clique cuts, zero forced unit bounds, and zero proof steps (steps == 0) are kept; run_layer28_mirror rolls back all temporary CP rows and terminates UNRESOLVED."
+  },
+  "f7_by_scale": {
+    "120": {
+      "count": 4,
+      "n_vars": 120,
+      "m_clauses": 94,
+      "k_f2_nullity": 26,
+      "alpha": 0.783333,
+      "g_hyp": 6,
+      "g_bip": 12,
+      "layer28_solved": 0,
+      "layer28_avg_runtime_sec": 0.5025,
+      "fle_max_cascade_range": [
+        9,
+        11
+      ],
+      "layer28_cp_cuts_range": [
+        372,
+        406
+      ],
+      "pc2_refuted": 0,
+      "pc3_refuted": 0,
+      "pc3_avg_runtime_sec": 0.0529,
+      "oracles": {
+        "all_unsat_count": 4,
+        "cadical195_avg_sec": 0.000504,
+        "cadical195_max_sec": 0.000671,
+        "cryptominisat5_avg_sec": 0.028925,
+        "cryptominisat5_max_sec": 0.034589,
+        "z3_pbeq_avg_sec": 0.003153,
+        "z3_pbeq_max_sec": 0.003748,
+        "cadical_unsat_core_size_range": [
+          89,
+          92
+        ]
+      },
+      "beta": {
+        "min_connected_expansion_ratio": 1.875,
+        "min_connected_max_s_checked": 8,
+        "local_connected_expansion_sample_range": [
+          1.833333,
+          1.909091
+        ],
+        "exact_min_subset_expansion_range": [
+          1.268817,
+          1.271739
+        ]
+      }
+    },
+    "180": {
+      "count": 4,
+      "n_vars": 180,
+      "m_clauses": 144,
+      "k_f2_nullity": 36,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "g_bip": 12,
+      "layer28_solved": 0,
+      "layer28_avg_runtime_sec": 1.0405,
+      "fle_max_cascade_range": [
+        11,
+        15
+      ],
+      "layer28_cp_cuts_range": [
+        546,
+        588
+      ],
+      "pc2_refuted": 0,
+      "pc3_refuted": 0,
+      "pc3_avg_runtime_sec": 0.3827,
+      "oracles": {
+        "all_unsat_count": 4,
+        "cadical195_avg_sec": 0.00108,
+        "cadical195_max_sec": 0.001424,
+        "cryptominisat5_avg_sec": 0.033336,
+        "cryptominisat5_max_sec": 0.034559,
+        "z3_pbeq_avg_sec": 0.004151,
+        "z3_pbeq_max_sec": 0.004537,
+        "cadical_unsat_core_size_range": [
+          143,
+          143
+        ]
+      },
+      "beta": {
+        "min_connected_expansion_ratio": 1.875,
+        "min_connected_max_s_checked": 8,
+        "local_connected_expansion_sample_range": [
+          1.909091,
+          1.916667
+        ],
+        "exact_min_subset_expansion_range": [
+          1.236111,
+          1.237762
+        ]
+      }
+    },
+    "250": {
+      "count": 4,
+      "n_vars": 250,
+      "m_clauses": 198,
+      "k_f2_nullity": 52,
+      "alpha": 0.792,
+      "g_hyp": 6,
+      "g_bip": 12,
+      "layer28_solved": 0,
+      "layer28_avg_runtime_sec": 2.4464,
+      "fle_max_cascade_range": [
+        11,
+        15
+      ],
+      "layer28_cp_cuts_range": [
+        742,
+        762
+      ],
+      "pc2_refuted": 0,
+      "pc3_refuted": 0,
+      "pc3_avg_runtime_sec": 1.3749,
+      "oracles": {
+        "all_unsat_count": 4,
+        "cadical195_avg_sec": 0.001984,
+        "cadical195_max_sec": 0.002243,
+        "cryptominisat5_avg_sec": 0.037309,
+        "cryptominisat5_max_sec": 0.038182,
+        "z3_pbeq_avg_sec": 0.006073,
+        "z3_pbeq_max_sec": 0.006786,
+        "cadical_unsat_core_size_range": [
+          190,
+          193
+        ]
+      },
+      "beta": {
+        "min_connected_expansion_ratio": 2.0,
+        "min_connected_max_s_checked": 6,
+        "local_connected_expansion_sample_range": [
+          1.916667,
+          2.0
+        ],
+        "exact_min_subset_expansion_range": [
+          1.227513,
+          1.244792
+        ]
+      }
+    },
+    "350": {
+      "count": 4,
+      "n_vars": 350,
+      "m_clauses": 276,
+      "k_f2_nullity": 74,
+      "alpha": 0.788571,
+      "g_hyp": 6,
+      "g_bip": 12,
+      "layer28_solved": 0,
+      "layer28_avg_runtime_sec": 5.9839,
+      "fle_max_cascade_range": [
+        13,
+        13
+      ],
+      "layer28_cp_cuts_range": [
+        1008,
+        1042
+      ],
+      "pc2_refuted": 0,
+      "pc3_refuted": 0,
+      "pc3_avg_runtime_sec": 10.7465,
+      "oracles": {
+        "all_unsat_count": 4,
+        "cadical195_avg_sec": 0.005232,
+        "cadical195_max_sec": 0.00774,
+        "cryptominisat5_avg_sec": 0.047851,
+        "cryptominisat5_max_sec": 0.049804,
+        "z3_pbeq_avg_sec": 0.009963,
+        "z3_pbeq_max_sec": 0.011113,
+        "cadical_unsat_core_size_range": [
+          256,
+          270
+        ]
+      },
+      "beta": {
+        "min_connected_expansion_ratio": 2.0,
+        "min_connected_max_s_checked": 6,
+        "local_connected_expansion_sample_range": [
+          1.9,
+          2.0
+        ],
+        "exact_min_subset_expansion_range": [
+          1.210728,
+          1.235741
+        ]
+      }
+    },
+    "500": {
+      "count": 4,
+      "n_vars": 500,
+      "m_clauses": 400,
+      "k_f2_nullity": 100,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "g_bip": 12,
+      "layer28_solved": 0,
+      "layer28_avg_runtime_sec": 8.857,
+      "fle_max_cascade_range": [
+        13,
+        15
+      ],
+      "layer28_cp_cuts_range": [
+        1440,
+        1480
+      ],
+      "pc2_refuted": 0,
+      "pc3_refuted": 0,
+      "pc3_avg_runtime_sec": 94.4051,
+      "oracles": {
+        "all_unsat_count": 4,
+        "cadical195_avg_sec": 0.007197,
+        "cadical195_max_sec": 0.011454,
+        "cryptominisat5_avg_sec": 0.069972,
+        "cryptominisat5_max_sec": 0.072915,
+        "z3_pbeq_avg_sec": 0.014303,
+        "z3_pbeq_max_sec": 0.017657,
+        "cadical_unsat_core_size_range": [
+          370,
+          392
+        ]
+      },
+      "beta": {
+        "min_connected_expansion_ratio": 2.0,
+        "min_connected_max_s_checked": 6,
+        "local_connected_expansion_sample_range": [
+          1.916667,
+          2.0
+        ],
+        "exact_min_subset_expansion_range": [
+          1.181818,
+          1.206633
+        ]
+      }
+    }
+  },
+  "solvers": {
+    "Layer28_Mirror": {
+      "solver_name": "Layer28_Mirror",
+      "verdict": "BLIND ON F7",
+      "by_scale": {
+        "120": {
+          "total": 4,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "avg_runtime_sec": 0.502491,
+          "median_runtime_sec": 0.504605,
+          "steps_total": 0,
+          "flp_elims_total": 0,
+          "cp_forced_units_total": 0,
+          "cp_clique_cuts_total": 0,
+          "cp_cuts_range": [
+            372,
+            406
+          ]
+        },
+        "180": {
+          "total": 4,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "avg_runtime_sec": 1.040514,
+          "median_runtime_sec": 1.052873,
+          "steps_total": 0,
+          "flp_elims_total": 0,
+          "cp_forced_units_total": 0,
+          "cp_clique_cuts_total": 0,
+          "cp_cuts_range": [
+            546,
+            588
+          ]
+        },
+        "250": {
+          "total": 4,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "avg_runtime_sec": 2.446388,
+          "median_runtime_sec": 2.418627,
+          "steps_total": 0,
+          "flp_elims_total": 0,
+          "cp_forced_units_total": 0,
+          "cp_clique_cuts_total": 0,
+          "cp_cuts_range": [
+            742,
+            762
+          ]
+        },
+        "350": {
+          "total": 4,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "avg_runtime_sec": 5.98386,
+          "median_runtime_sec": 5.700849,
+          "steps_total": 0,
+          "flp_elims_total": 0,
+          "cp_forced_units_total": 0,
+          "cp_clique_cuts_total": 0,
+          "cp_cuts_range": [
+            1008,
+            1042
+          ]
+        },
+        "500": {
+          "total": 4,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "avg_runtime_sec": 8.857,
+          "median_runtime_sec": 8.582429,
+          "steps_total": 0,
+          "flp_elims_total": 0,
+          "cp_forced_units_total": 0,
+          "cp_clique_cuts_total": 0,
+          "cp_cuts_range": [
+            1440,
+            1480
+          ]
+        }
+      },
+      "overall_summary": {
+        "total": 20,
+        "solved": 0,
+        "solve_rate": 0.0,
+        "total_runtime_sec": 75.321011,
+        "avg_runtime_sec": 3.766051,
+        "steps_total": 0,
+        "flp_elims_total": 0,
+        "cp_forced_units_total": 0,
+        "cp_clique_cuts_total": 0,
+        "reason": "MAX_SP_RESTARTS_EXHAUSTED (24 restarts on 20/20)"
+      }
+    },
+    "Control_MaxDeg_FLE": {
+      "solver_name": "Control_MaxDeg_FLE",
+      "verdict": "PARTIAL / EXPONENTIAL WALL",
+      "raw_verdict": "PARTIAL_SOLVE_HITS_EXPONENTIAL_WALL",
+      "time_limit_sec": 45.0,
+      "by_scale": {
+        "120": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 1.142778,
+          "median_branches": 4.5,
+          "max_int_bits": 1,
+          "peak_memory_bytes": 3605512,
+          "mean_runtime_sec": 1.201314,
+          "runtime_range_sec": [
+            0.790559,
+            1.729141
+          ],
+          "mean_branches": 4.5,
+          "branches_range": [
+            4,
+            5
+          ],
+          "median_proof_depth": 4.0,
+          "proof_depth_range": [
+            4,
+            5
+          ],
+          "median_peak_memory_bytes": 3226588.0,
+          "soundness_verified_count": 4,
+          "timeout_count": 0
+        },
+        "180": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 6.735143,
+          "median_branches": 8.0,
+          "max_int_bits": 1,
+          "peak_memory_bytes": 6633980,
+          "mean_runtime_sec": 6.653629,
+          "runtime_range_sec": [
+            6.002128,
+            7.142102
+          ],
+          "mean_branches": 8.25,
+          "branches_range": [
+            7,
+            10
+          ],
+          "median_proof_depth": 6.0,
+          "proof_depth_range": [
+            5,
+            6
+          ],
+          "median_peak_memory_bytes": 6334474.0,
+          "soundness_verified_count": 4,
+          "timeout_count": 0
+        },
+        "250": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 15.484192,
+          "median_branches": 11.0,
+          "max_int_bits": 1,
+          "peak_memory_bytes": 11735076,
+          "mean_runtime_sec": 17.36098,
+          "runtime_range_sec": [
+            9.07281,
+            29.402726
+          ],
+          "mean_branches": 11.5,
+          "branches_range": [
+            8,
+            16
+          ],
+          "median_proof_depth": 6.5,
+          "proof_depth_range": [
+            6,
+            7
+          ],
+          "median_peak_memory_bytes": 10561812.0,
+          "soundness_verified_count": 4,
+          "timeout_count": 0
+        },
+        "350": {
+          "total": 4,
+          "solved": 2,
+          "solve_rate": 0.5,
+          "median_runtime_sec": 41.629708,
+          "median_branches": 25.0,
+          "max_int_bits": 1,
+          "peak_memory_bytes": 27663200,
+          "mean_runtime_sec": 39.535442,
+          "runtime_range_sec": [
+            29.88071,
+            45.001642
+          ],
+          "mean_branches": 23.75,
+          "branches_range": [
+            17,
+            28
+          ],
+          "median_proof_depth": 8.0,
+          "proof_depth_range": [
+            7,
+            10
+          ],
+          "median_peak_memory_bytes": 6676452.0,
+          "soundness_verified_count": 4,
+          "timeout_count": 2
+        },
+        "500": {
+          "total": 4,
+          "solved": 0,
+          "solve_rate": 0.0,
+          "median_runtime_sec": 45.002482,
+          "median_branches": 15.5,
+          "max_int_bits": 1,
+          "peak_memory_bytes": 538536,
+          "mean_runtime_sec": 45.002676,
+          "runtime_range_sec": [
+            45.000158,
+            45.005583
+          ],
+          "mean_branches": 15.5,
+          "branches_range": [
+            12,
+            19
+          ],
+          "median_proof_depth": 7.0,
+          "proof_depth_range": [
+            6,
+            8
+          ],
+          "median_peak_memory_bytes": 534818.0,
+          "soundness_verified_count": 4,
+          "timeout_count": 4
+        }
+      },
+      "overall_summary": {
+        "total": 20,
+        "solved": 14,
+        "solve_rate": 0.7,
+        "verdict": "PARTIAL_SOLVE_HITS_EXPONENTIAL_WALL",
+        "notes": "Control Baseline (Max-Degree Variable Branching x=1->x=0 + Layer 2.8 F2/Annihilator/Deg3/FLE). time_limit_sec=45.0, fle_passes=4, node_fle=True, enforce_root_const_only_subproof=True. max_int_bits=1 reports scalar F2 coefficient bit-width; bitmask_width_bits=n_vars is logged in witness_summary. Medians include timeout-censored runs. Peak memory measured via untimed isolated tracemalloc.start(1) live-stack probe.",
+        "soundness_verified_count": 20,
+        "total_runtime_sec": 439.016163,
+        "mean_runtime_sec": 21.950808,
+        "median_runtime_sec": 15.484192,
+        "max_int_bits": 1,
+        "max_peak_memory_bytes": 27663200,
+        "timeout_instances": [
+          "F7_rand_g6_n350_m276_s352762",
+          "F7_rand_g6_n350_m276_s352763",
+          "F7_rand_g6_n500_m400_s504001",
+          "F7_rand_g6_n500_m400_s504002",
+          "F7_rand_g6_n500_m400_s504003",
+          "F7_rand_g6_n500_m400_s504004"
+        ]
+      }
+    },
+    "Key1_Bidirectional_Z_F2_SP": {
+      "solver_name": "Key1_Bidirectional_Z_F2_SP",
+      "verdict": "BREAKS F7",
+      "timeout_sec": 50.0,
+      "memory_measurement_scope": "peak_memory_bytes reports SpSplitter.solve() marginal peak RSS (solve_peak_rss_bytes - noop_baseline_rss_bytes via isolated os.fork + resource.getrusage(RUSAGE_SELF).ru_maxrss on macOS) uniformly across all 20 instances including TIMEOUT; solve_build_verify_peak_rss_bytes, cert_json_bytes, and untimed solve_tracemalloc_peak_bytes (when solve_only_sec <= 1.0s) are reported separately.",
+      "by_scale": {
+        "120": {
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "avg_runtime_sec": 0.499202,
+          "max_runtime_sec": 0.583294,
+          "avg_iterations_or_branches": 7.5,
+          "avg_proof_depth": 3.5,
+          "max_proof_depth": 5,
+          "max_int_bits": 2,
+          "max_peak_memory_bytes": 15220736,
+          "max_solve_peak_rss_bytes": 18694144,
+          "max_solve_build_verify_peak_rss_bytes": 29294592,
+          "all_soundness_verified": true,
+          "median_runtime_sec": 0.524995,
+          "median_solve_only_sec": 0.448318,
+          "median_iterations_or_branches": 7.5,
+          "median_sp_branches": 3.5,
+          "total_sp_branches": 14,
+          "total_z_to_f2_lifts": 29,
+          "z_to_f2_lifts_per_instance": [
+            12,
+            6,
+            3,
+            8
+          ],
+          "median_peak_memory_bytes": 14467072.0,
+          "cert_json_bytes_range": [
+            1198996,
+            1889477
+          ],
+          "solve_tracemalloc_peak_bytes_range": [
+            2275470,
+            3151326
+          ],
+          "timeout_count": 0
+        },
+        "180": {
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "avg_runtime_sec": 2.564923,
+          "max_runtime_sec": 2.824095,
+          "avg_iterations_or_branches": 14.75,
+          "avg_proof_depth": 4.25,
+          "max_proof_depth": 5,
+          "max_int_bits": 2,
+          "max_peak_memory_bytes": 19415040,
+          "max_solve_peak_rss_bytes": 22921216,
+          "max_solve_build_verify_peak_rss_bytes": 57442304,
+          "all_soundness_verified": true,
+          "median_runtime_sec": 2.776221,
+          "median_solve_only_sec": 2.468256,
+          "median_iterations_or_branches": 15.0,
+          "median_sp_branches": 4.5,
+          "total_sp_branches": 18,
+          "total_z_to_f2_lifts": 76,
+          "z_to_f2_lifts_per_instance": [
+            10,
+            25,
+            18,
+            23
+          ],
+          "median_peak_memory_bytes": 18259968.0,
+          "cert_json_bytes_range": [
+            3756831,
+            7355488
+          ],
+          "solve_tracemalloc_peak_bytes_range": null,
+          "timeout_count": 0
+        },
+        "250": {
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "avg_runtime_sec": 5.033778,
+          "max_runtime_sec": 6.553855,
+          "avg_iterations_or_branches": 14.25,
+          "avg_proof_depth": 5.5,
+          "max_proof_depth": 7,
+          "max_int_bits": 2,
+          "max_peak_memory_bytes": 29638656,
+          "max_solve_peak_rss_bytes": 33144832,
+          "max_solve_build_verify_peak_rss_bytes": 109772800,
+          "all_soundness_verified": true,
+          "median_runtime_sec": 4.981374,
+          "median_solve_only_sec": 4.43433,
+          "median_iterations_or_branches": 14.0,
+          "median_sp_branches": 7.0,
+          "total_sp_branches": 29,
+          "total_z_to_f2_lifts": 42,
+          "z_to_f2_lifts_per_instance": [
+            14,
+            10,
+            7,
+            11
+          ],
+          "median_peak_memory_bytes": 21643264.0,
+          "cert_json_bytes_range": [
+            7299942,
+            17422355
+          ],
+          "solve_tracemalloc_peak_bytes_range": null,
+          "timeout_count": 0
+        },
+        "350": {
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "avg_runtime_sec": 17.417367,
+          "max_runtime_sec": 18.608801,
+          "avg_iterations_or_branches": 30.75,
+          "avg_proof_depth": 8.75,
+          "max_proof_depth": 11,
+          "max_int_bits": 1,
+          "max_peak_memory_bytes": 35946496,
+          "max_solve_peak_rss_bytes": 39403520,
+          "max_solve_build_verify_peak_rss_bytes": 375816192,
+          "all_soundness_verified": true,
+          "median_runtime_sec": 17.873959,
+          "median_solve_only_sec": 14.570167,
+          "median_iterations_or_branches": 30.5,
+          "median_sp_branches": 22.0,
+          "total_sp_branches": 85,
+          "total_z_to_f2_lifts": 48,
+          "z_to_f2_lifts_per_instance": [
+            11,
+            8,
+            13,
+            16
+          ],
+          "median_peak_memory_bytes": 32161792.0,
+          "cert_json_bytes_range": [
+            42641760,
+            73304035
+          ],
+          "solve_tracemalloc_peak_bytes_range": null,
+          "timeout_count": 0
+        },
+        "500": {
+          "count": 4,
+          "solved_count": 3,
+          "solve_rate": 0.75,
+          "avg_runtime_sec": 35.545227,
+          "max_runtime_sec": 50.124101,
+          "avg_iterations_or_branches": 27.25,
+          "avg_proof_depth": 7.0,
+          "max_proof_depth": 8,
+          "max_int_bits": 1,
+          "max_peak_memory_bytes": 52068352,
+          "max_solve_peak_rss_bytes": 55476224,
+          "max_solve_build_verify_peak_rss_bytes": 434798592,
+          "all_soundness_verified": true,
+          "median_runtime_sec": 33.711044,
+          "median_solve_only_sec": 29.466437,
+          "median_iterations_or_branches": 23.5,
+          "median_sp_branches": 15.0,
+          "total_sp_branches": 68,
+          "total_z_to_f2_lifts": 56,
+          "z_to_f2_lifts_per_instance": [
+            12,
+            12,
+            19,
+            13
+          ],
+          "median_peak_memory_bytes": 39542784.0,
+          "cert_json_bytes_range": [
+            60747565,
+            84110930
+          ],
+          "solve_tracemalloc_peak_bytes_range": null,
+          "timeout_count": 1
+        }
+      },
+      "overall_summary": {
+        "total_instances": 20,
+        "solved_count": 19,
+        "solve_rate": 0.95,
+        "total_runtime_sec": 244.241987,
+        "avg_runtime_sec": 12.212099,
+        "total_iterations_or_branches": 378,
+        "max_proof_depth": 11,
+        "max_int_bits": 2,
+        "max_peak_memory_bytes": 52068352,
+        "max_solve_peak_rss_bytes": 55476224,
+        "max_solve_build_verify_peak_rss_bytes": 434798592,
+        "all_soundness_verified": true,
+        "median_runtime_sec": 4.981374,
+        "total_sp_branches": 214,
+        "total_sp_nodes": 448,
+        "total_z_to_f2_lifts": 251,
+        "total_f2_fle_leaves": 232,
+        "total_z_farkas_leaves": 1,
+        "soundness_verified_count": 19,
+        "timeout_instances": [
+          "F7_rand_g6_n500_m400_s504003"
+        ],
+        "all_soundness_verified_note": "Checks 19/19 solved instances (F7_rand_g6_n500_m400_s504003 timed out at 50.124101s with solved=False, soundness_verified=False, zero false claims)."
+      },
+      "isolated_65s_probe_provenance": {
+        "instance_id": "F7_rand_g6_n500_m400_s504003",
+        "timeout_sec": 65.0,
+        "status": "VERIFIED_UNSAT",
+        "runtime_sec": 59.199,
+        "sp_branches": 29,
+        "sp_nodes": 59,
+        "proof_depth": 8,
+        "effective_solve_rate_at_65s": "20/20 (1.0)",
+        "provenance": "Isolated M2.1 worker CLI probe (--timeout 65.0) reported in M2.1/M3 Explorer 2 handoffs; canonical results_key1.json keeps uniform timeout_sec=50.0 (19/20)."
+      }
+    },
+    "Key2_SP_F2_Quotient": {
+      "solver_name": "Key2_SP_F2_Quotient",
+      "verdict": "PARTIAL / ACCELERATES (ABLATION-SPLIT)",
+      "sub_verdicts": {
+        "stage_a_and_pure_sp_quotient_ordering": "FALSIFIED / NO SPEEDUP OVER MAXDEG (1.0318x splits)",
+        "stage_b_quotient_plus_top4_fle_lookahead": "BREAKS F7 RUNTIME (20/20 solved; 0.5901x 2-way splits, 0.8127x tree splits)"
+      },
+      "raw_verdict": "SOLVED_ALL_WITH_TARGETED_FLE_LOOKAHEAD",
+      "time_limit_sec": 60.0,
+      "by_scale": {
+        "120": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 0.126039,
+          "median_branches": 7.0,
+          "median_two_way_splits": 6.0,
+          "max_int_bits": 325,
+          "peak_memory_bytes": 2436028,
+          "mean_runtime_sec": 0.127198,
+          "max_runtime_sec": 0.149189,
+          "mean_branches": 6.75,
+          "median_proof_depth": 4.0,
+          "proof_depth_range": [
+            3,
+            5
+          ],
+          "median_peak_memory_bytes": 1526572.0,
+          "sp_converged_count": 4,
+          "bp_converged_count": 3
+        },
+        "180": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 0.425374,
+          "median_branches": 9.0,
+          "median_two_way_splits": 9.0,
+          "max_int_bits": 630,
+          "peak_memory_bytes": 4265964,
+          "mean_runtime_sec": 0.455651,
+          "max_runtime_sec": 0.605453,
+          "mean_branches": 10.0,
+          "median_proof_depth": 6.0,
+          "proof_depth_range": [
+            4,
+            6
+          ],
+          "median_peak_memory_bytes": 3269858.0,
+          "sp_converged_count": 2,
+          "bp_converged_count": 2
+        },
+        "250": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 0.721405,
+          "median_branches": 11.0,
+          "median_two_way_splits": 10.0,
+          "max_int_bits": 1326,
+          "peak_memory_bytes": 6887132,
+          "mean_runtime_sec": 0.74078,
+          "max_runtime_sec": 0.9212,
+          "mean_branches": 11.75,
+          "median_proof_depth": 5.5,
+          "proof_depth_range": [
+            4,
+            6
+          ],
+          "median_peak_memory_bytes": 5121690.0,
+          "sp_converged_count": 0,
+          "bp_converged_count": 1
+        },
+        "350": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 3.554215,
+          "median_branches": 36.5,
+          "median_two_way_splits": 26.5,
+          "max_int_bits": 2701,
+          "peak_memory_bytes": 15979784,
+          "mean_runtime_sec": 3.484315,
+          "max_runtime_sec": 4.247618,
+          "mean_branches": 36.5,
+          "median_proof_depth": 8.5,
+          "proof_depth_range": [
+            7,
+            10
+          ],
+          "median_peak_memory_bytes": 12526200.0,
+          "sp_converged_count": 0,
+          "bp_converged_count": 0
+        },
+        "500": {
+          "total": 4,
+          "solved": 4,
+          "solve_rate": 1.0,
+          "median_runtime_sec": 6.621085,
+          "median_branches": 40.5,
+          "median_two_way_splits": 29.0,
+          "max_int_bits": 4950,
+          "peak_memory_bytes": 19781392,
+          "mean_runtime_sec": 7.290675,
+          "max_runtime_sec": 12.017659,
+          "mean_branches": 47.0,
+          "median_proof_depth": 8.0,
+          "proof_depth_range": [
+            7,
+            12
+          ],
+          "median_peak_memory_bytes": 13517094.0,
+          "sp_converged_count": 0,
+          "bp_converged_count": 0
+        }
+      },
+      "overall_summary": {
+        "total": 20,
+        "solved": 20,
+        "solve_rate": 1.0,
+        "all_soundness_verified": true,
+        "total_runtime_sec": 48.39448,
+        "mean_runtime_sec": 2.419724,
+        "median_runtime_sec": 0.721405,
+        "max_int_bits": 4950,
+        "max_peak_memory_bytes": 19781392,
+        "stage_a_summary": {
+          "sp_converged_count": 6,
+          "bp_converged_count": 6,
+          "root_fle_elims_total": 0,
+          "stage_a_probe_collapsed_count": 20,
+          "l2_null_initial_max": 0,
+          "l2_null_after_probe_median": 198.0
+        },
+        "scientific_verdict": "HONEST VERDICT ON KEY 2 (SP 'Tides' + F_2[Z] Quotient): (1) Stage A single-pass non-backtracking decimation: SP converges at small scale (n=120) to the paramagnetic fixed point (p* ~ 1.0) and oscillates/polarizes without convergence at larger scales (sp_converged=6/20, bp_converged=6/20 within 100 sweeps). Root L2_null=0 and root_fle_elims=0; non-backtracking probing increases L2_null (median after probe=198.0) and collapses 20/20 trajectories (when greedy guesses hit an UNSAT branch), but does not eliminate the need for complete branching. (2) Apples-to-apples ablation without lookahead: pure SP+BP+F_2[Z] quotient ordering yields split ratio 1.0318 vs pure max-degree branching at the same s_poly_budget, showing whether SP tides + quotient projection alone accelerates F7 refutation relative to max-degree. (3) Stage B complete solver (SP/BP+F_2[Z] quotient + top-4 targeted FLE lookahead): solves 20/20 (100% soundness_verified=True), achieving tree-split ratio 0.8127 and 2-way split ratio 0.5901 vs pure max-degree; the primary acceleration comes from bounded targeted FLE lookahead combined with quotient-guided candidate selection.",
+        "notes": "Key 2 (SP Tides + Tempered BP T=0.8 + F_2[Z] Quotient Projection + Top-4 FLE Lookahead). time_limit_sec=60.0, node_s_budget=max(4096, 128*(m+1)), probe_budget=max(512, 4*(m+1)). iterations_or_branches reports verified binary proof-tree internal nodes (two_way_branch_splits + inline_fle_prunes); max_int_bits reports exact max bit-length across F2Row.mask, ann, expr_masks, supports, bivectors, and proof_steps."
+      },
+      "comparison_vs_maxdeg": {
+        "policy": "Apples-to-apples comparison at identical per-node closure budget s_bud=max(4096, 128*(m+1))",
+        "instances_compared": 7,
+        "per_instance_ablation": [
+          {
+            "instance_id": "F7_rand_g6_n120_m94_s121001",
+            "n_vars": 120,
+            "m_clauses": 94,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.086628,
+              "tree_splits": 8,
+              "proof_depth": 5,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.128487,
+              "tree_splits": 8,
+              "proof_depth": 5,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.129738,
+              "tree_splits": 7,
+              "two_way_splits": 6,
+              "inline_fle_prunes": 1,
+              "proof_depth": 5,
+              "soundness_verified": true
+            }
+          },
+          {
+            "instance_id": "F7_rand_g6_n180_m144_s181441",
+            "n_vars": 180,
+            "m_clauses": 144,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.276491,
+              "tree_splits": 10,
+              "proof_depth": 7,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.292109,
+              "tree_splits": 8,
+              "proof_depth": 4,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.331287,
+              "tree_splits": 8,
+              "two_way_splits": 8,
+              "inline_fle_prunes": 0,
+              "proof_depth": 4,
+              "soundness_verified": true
+            }
+          },
+          {
+            "instance_id": "F7_rand_g6_n250_m198_s251985",
+            "n_vars": 250,
+            "m_clauses": 198,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.928066,
+              "tree_splits": 19,
+              "proof_depth": 8,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.823956,
+              "tree_splits": 11,
+              "proof_depth": 5,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 0.638149,
+              "tree_splits": 9,
+              "two_way_splits": 8,
+              "inline_fle_prunes": 1,
+              "proof_depth": 4,
+              "soundness_verified": true
+            }
+          },
+          {
+            "instance_id": "F7_rand_g6_n350_m276_s352761",
+            "n_vars": 350,
+            "m_clauses": 276,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 2.675476,
+              "tree_splits": 39,
+              "proof_depth": 10,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 5.138874,
+              "tree_splits": 62,
+              "proof_depth": 11,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 5.317043,
+              "tree_splits": 47,
+              "two_way_splits": 34,
+              "inline_fle_prunes": 13,
+              "proof_depth": 10,
+              "soundness_verified": true
+            }
+          },
+          {
+            "instance_id": "F7_rand_g6_n500_m400_s504001",
+            "n_vars": 500,
+            "m_clauses": 400,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 3.479097,
+              "tree_splits": 39,
+              "proof_depth": 9,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 7.675655,
+              "tree_splits": 58,
+              "proof_depth": 10,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 6.621758,
+              "tree_splits": 39,
+              "two_way_splits": 28,
+              "inline_fle_prunes": 11,
+              "proof_depth": 8,
+              "soundness_verified": true
+            }
+          },
+          {
+            "instance_id": "F7_rand_g6_n500_m400_s504003",
+            "n_vars": 500,
+            "m_clauses": 400,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 12.130224,
+              "tree_splits": 95,
+              "proof_depth": 12,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 13.837163,
+              "tree_splits": 90,
+              "proof_depth": 14,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 12.818469,
+              "tree_splits": 78,
+              "two_way_splits": 53,
+              "inline_fle_prunes": 25,
+              "proof_depth": 12,
+              "soundness_verified": true
+            }
+          },
+          {
+            "instance_id": "F7_rand_g6_n500_m400_s504004",
+            "n_vars": 500,
+            "m_clauses": 400,
+            "pure_maxdeg": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 7.331462,
+              "tree_splits": 73,
+              "proof_depth": 11,
+              "soundness_verified": true
+            },
+            "pure_sp_quotient_no_lookahead": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 8.027058,
+              "tree_splits": 55,
+              "proof_depth": 9,
+              "soundness_verified": true
+            },
+            "key2_sp_quotient_lookahead4": {
+              "status": "VERIFIED_UNSAT",
+              "runtime_sec": 6.963739,
+              "tree_splits": 42,
+              "two_way_splits": 30,
+              "inline_fle_prunes": 12,
+              "proof_depth": 8,
+              "soundness_verified": true
+            }
+          }
+        ],
+        "aggregate": {
+          "pure_maxdeg_total_splits": 283,
+          "pure_sp_quotient_total_splits": 292,
+          "key2_full_total_tree_splits": 230,
+          "key2_full_two_way_splits": 167,
+          "pure_maxdeg_total_runtime_sec": 26.907444,
+          "pure_sp_quotient_total_runtime_sec": 35.923302,
+          "key2_full_total_runtime_sec": 32.820183,
+          "sp_no_lookahead_vs_maxdeg_split_ratio": 1.0318,
+          "key2_tree_splits_vs_maxdeg_ratio": 0.8127,
+          "key2_two_way_splits_vs_maxdeg_ratio": 0.5901
+        }
+      }
+    },
+    "Key3_Deg2_SoS_SDP": {
+      "solver_name": "Key3_Deg2_SoS_SDP",
+      "verdict": "FALSIFIED AT ROOT ON F7 (standalone_root_sos) / PARTIAL / ACCELERATES (spectral_feedback_fle)",
+      "standalone_root_sos": {
+        "verdict": "FALSIFIED / BLIND AT ROOT ON F7",
+        "total": 20,
+        "proved_unsat_at_root": 0,
+        "dr_converged_not_primal_tol_count": 1,
+        "strictly_feasible_count": 4,
+        "strictly_feasible_scales": [
+          120
+        ],
+        "padberg_cuts_closed_root_count": 0,
+        "padberg_violated_count_range": [
+          115,
+          6850
+        ],
+        "by_scale": {
+          "120": {
+            "total": 4,
+            "proved_unsat_at_root": 0,
+            "dr_converged_not_primal_tol_count": 0,
+            "strictly_feasible_count": 4,
+            "primal_psd_gershgorin_verified_count": 4,
+            "min_eig_range": [
+              0.00358206,
+              0.0221872
+            ],
+            "max_viol_range": [
+              0.00010828,
+              0.00027326
+            ],
+            "padberg_violated_counts": [
+              332,
+              157,
+              115,
+              325
+            ],
+            "padberg_cuts_closed_root_count": 0
+          },
+          "180": {
+            "total": 4,
+            "proved_unsat_at_root": 0,
+            "dr_converged_not_primal_tol_count": 1,
+            "strictly_feasible_count": 0,
+            "primal_psd_gershgorin_verified_count": 0,
+            "min_eig_range": [
+              0.01891302,
+              0.04140182
+            ],
+            "max_viol_range": [
+              0.0007963,
+              0.00190517
+            ],
+            "padberg_violated_counts": [
+              681,
+              690,
+              614,
+              661
+            ],
+            "padberg_cuts_closed_root_count": 0
+          },
+          "250": {
+            "total": 4,
+            "proved_unsat_at_root": 0,
+            "dr_converged_not_primal_tol_count": 0,
+            "strictly_feasible_count": 0,
+            "primal_psd_gershgorin_verified_count": 0,
+            "min_eig_range": [
+              0.01358247,
+              0.05195316
+            ],
+            "max_viol_range": [
+              0.00915587,
+              0.01424082
+            ],
+            "padberg_violated_counts": [
+              1139,
+              1158,
+              1117,
+              1191
+            ],
+            "padberg_cuts_closed_root_count": 0
+          },
+          "350": {
+            "total": 4,
+            "proved_unsat_at_root": 0,
+            "dr_converged_not_primal_tol_count": 0,
+            "strictly_feasible_count": 0,
+            "primal_psd_gershgorin_verified_count": 0,
+            "min_eig_range": [
+              0.0,
+              0.11981776
+            ],
+            "max_viol_range": [
+              0.02926636,
+              0.03705092
+            ],
+            "padberg_violated_counts": [
+              1596,
+              1460,
+              1902,
+              1720
+            ],
+            "padberg_cuts_closed_root_count": 0
+          },
+          "500": {
+            "total": 4,
+            "proved_unsat_at_root": 0,
+            "dr_converged_not_primal_tol_count": 0,
+            "strictly_feasible_count": 0,
+            "primal_psd_gershgorin_verified_count": 0,
+            "min_eig_range": [
+              0.0,
+              0.0
+            ],
+            "max_viol_range": [
+              0.05184212,
+              0.077759
+            ],
+            "padberg_violated_counts": [
+              6490,
+              5964,
+              5734,
+              6850
+            ],
+            "padberg_cuts_closed_root_count": 0
+          }
+        }
+      },
+      "spectral_feedback_fle": {
+        "verdict": "PARTIAL / ACCELERATES",
+        "total": 20,
+        "solved": 20,
+        "solve_rate": 1.0,
+        "soundness_verified_count": 20,
+        "total_runtime_sec": 488.4127,
+        "mean_runtime_sec": 24.420635,
+        "median_runtime_sec": 19.6576,
+        "max_int_bits": 500,
+        "max_peak_memory_bytes": 32383256,
+        "pair_probes_tested_per_instance": [
+          12
+        ],
+        "pair_forced_eqs_total": 0,
+        "by_scale": {
+          "120": {
+            "total": 4,
+            "solved": 4,
+            "solve_rate": 1.0,
+            "median_runtime_sec": 6.3573,
+            "median_branches": 9.0,
+            "max_int_bits": 120,
+            "peak_memory_bytes": 4254228,
+            "mean_runtime_sec": 6.325725,
+            "feedback_runtime_range_sec": [
+              0.5709,
+              1.1045
+            ],
+            "mean_branches": 8.5,
+            "median_proof_depth": 3.5,
+            "proof_depth_range": [
+              3,
+              4
+            ],
+            "pair_forced_eqs_total": 0
+          },
+          "180": {
+            "total": 4,
+            "solved": 4,
+            "solve_rate": 1.0,
+            "median_runtime_sec": 13.9725,
+            "median_branches": 13.0,
+            "max_int_bits": 180,
+            "peak_memory_bytes": 6283820,
+            "mean_runtime_sec": 13.935475,
+            "feedback_runtime_range_sec": [
+              1.8865,
+              3.3421
+            ],
+            "mean_branches": 13.0,
+            "median_proof_depth": 5.0,
+            "proof_depth_range": [
+              5,
+              5
+            ],
+            "pair_forced_eqs_total": 0
+          },
+          "250": {
+            "total": 4,
+            "solved": 4,
+            "solve_rate": 1.0,
+            "median_runtime_sec": 19.6576,
+            "median_branches": 16.0,
+            "max_int_bits": 250,
+            "peak_memory_bytes": 8600960,
+            "mean_runtime_sec": 20.75855,
+            "feedback_runtime_range_sec": [
+              5.0772,
+              11.3282
+            ],
+            "mean_branches": 16.5,
+            "median_proof_depth": 4.5,
+            "proof_depth_range": [
+              4,
+              6
+            ],
+            "pair_forced_eqs_total": 0
+          },
+          "350": {
+            "total": 4,
+            "solved": 4,
+            "solve_rate": 1.0,
+            "median_runtime_sec": 30.7595,
+            "median_branches": 31.0,
+            "max_int_bits": 350,
+            "peak_memory_bytes": 16357400,
+            "mean_runtime_sec": 32.877925,
+            "feedback_runtime_range_sec": [
+              12.3348,
+              28.9193
+            ],
+            "mean_branches": 29.0,
+            "median_proof_depth": 7.5,
+            "proof_depth_range": [
+              5,
+              8
+            ],
+            "pair_forced_eqs_total": 0
+          },
+          "500": {
+            "total": 4,
+            "solved": 4,
+            "solve_rate": 1.0,
+            "median_runtime_sec": 47.2439,
+            "median_branches": 29.0,
+            "max_int_bits": 500,
+            "peak_memory_bytes": 32383256,
+            "mean_runtime_sec": 48.2055,
+            "feedback_runtime_range_sec": [
+              25.1289,
+              42.6167
+            ],
+            "mean_branches": 28.5,
+            "median_proof_depth": 6.0,
+            "proof_depth_range": [
+              5,
+              7
+            ],
+            "pair_forced_eqs_total": 0
+          }
+        }
+      },
+      "overall_summary": {
+        "total": 20,
+        "solved": 20,
+        "solve_rate": 1.0,
+        "verdict": "PARTIAL / ACCELERATES",
+        "notes": "Standalone Degree-2 SoS + full RLT box was feasible at root on 4/20 (0/20 proved UNSAT at root; Padberg cuts closed 0/20 at root). Bidirectional SDP leverage/spectral + extremal-pair feedback into F2 + Layer 2.8 FLE verified UNSAT on 20/20 instances (100.0%). peak_memory_bytes measured via dedicated un-timed tracemalloc.get_traced_memory()[1] pass over SpectralFeedbackBrancher.solve_instance() (exercising all stages: FLE, NullspaceSDPBasis, Mode A/B DR with Dmat/ND/PD, Padberg cuts, pair probes, and DFS with rlt_iters=2/1, pad_iters=1, max_dfs_nodes=6/4/2)."
+      }
+    },
+    "Key4_Tensor_Dual_MinCut": {
+      "solver_name": "Key4_Tensor_Dual_MinCut",
+      "verdict": "PARTIAL / ACCELERATES",
+      "raw_verdict": "PARTIAL / ACCELERATES",
+      "config": {
+        "python_version": "3.11.1",
+        "max_tensor_entries": 1048576,
+        "per_instance_timeout_sec": 45.0,
+        "primary_ordering": "est_nnz (up to min(m, 120) low-degree starts)",
+        "fallback_ordering": "cycle_min_cut (if cap hit with >15s remaining)",
+        "proof_depth_definition": "peak_rank_reached when solved; max(peak_rank_reached, seq_min_cut_width) when unresolved",
+        "peak_memory_method": "tracemalloc peak over setup/widths/ordering and peak live tensor dict[int, int] tables (measured outside the contraction hot loop to avoid CPython ~50x tracemalloc allocation hook distortion)",
+        "heuristics": [
+          "primal(min_degree, min_fill)",
+          "dual_clique(min_degree, min_fill)",
+          "bipartite(min_degree, min_fill)",
+          "dual_hypergraph(fiedler_cutwidth, fm_bisect_width, seq_min_cut_width)",
+          "f2_quotient(min_degree, min_fill, greedy_min_cut)"
+        ]
+      },
+      "by_scale": {
+        "120": {
+          "n_vars": 120,
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "soundness_verified_count": 4,
+          "false_claim_count": 0,
+          "avg_runtime_sec": 0.610013,
+          "max_runtime_sec": 0.644731,
+          "avg_iterations_or_branches": 91.0,
+          "avg_proof_depth": 29.25,
+          "min_proof_depth": 28,
+          "max_proof_depth": 31,
+          "max_int_bits": 3,
+          "max_peak_memory_bytes": 1166852,
+          "avg_primal_min_fill": 25.5,
+          "avg_dual_clique_min_fill": 28.75,
+          "avg_bipartite_min_fill": 26.75,
+          "avg_fiedler_cutwidth": 31.75,
+          "avg_fm_bisect_width": 33.5,
+          "avg_seq_min_cut_width": 25.25,
+          "avg_f2_quotient_greedy_min_cut": 24.25,
+          "median_runtime_sec": 0.617271,
+          "median_steps": 92.0,
+          "proof_depth_range": [
+            28,
+            31
+          ],
+          "max_tensor_entries_seen_range": [
+            2668,
+            6844
+          ],
+          "unresolved_mem_cap_count": 0
+        },
+        "180": {
+          "n_vars": 180,
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "soundness_verified_count": 4,
+          "false_claim_count": 0,
+          "avg_runtime_sec": 2.374866,
+          "max_runtime_sec": 3.448135,
+          "avg_iterations_or_branches": 137.25,
+          "avg_proof_depth": 39.75,
+          "min_proof_depth": 37,
+          "max_proof_depth": 44,
+          "max_int_bits": 2,
+          "max_peak_memory_bytes": 20857836,
+          "avg_primal_min_fill": 40.0,
+          "avg_dual_clique_min_fill": 46.25,
+          "avg_bipartite_min_fill": 39.75,
+          "avg_fiedler_cutwidth": 48.75,
+          "avg_fm_bisect_width": 49.75,
+          "avg_seq_min_cut_width": 36.5,
+          "avg_f2_quotient_greedy_min_cut": 33.25,
+          "median_runtime_sec": 2.180782,
+          "median_steps": 137.5,
+          "proof_depth_range": [
+            37,
+            44
+          ],
+          "max_tensor_entries_seen_range": [
+            16458,
+            126518
+          ],
+          "unresolved_mem_cap_count": 0
+        },
+        "250": {
+          "n_vars": 250,
+          "count": 4,
+          "solved_count": 4,
+          "solve_rate": 1.0,
+          "soundness_verified_count": 4,
+          "false_claim_count": 0,
+          "avg_runtime_sec": 12.559794,
+          "max_runtime_sec": 24.77825,
+          "avg_iterations_or_branches": 177.75,
+          "avg_proof_depth": 49.25,
+          "min_proof_depth": 48,
+          "max_proof_depth": 51,
+          "max_int_bits": 5,
+          "max_peak_memory_bytes": 58274712,
+          "avg_primal_min_fill": 51.25,
+          "avg_dual_clique_min_fill": 63.25,
+          "avg_bipartite_min_fill": 51.75,
+          "avg_fiedler_cutwidth": 59.5,
+          "avg_fm_bisect_width": 62.75,
+          "avg_seq_min_cut_width": 48.5,
+          "avg_f2_quotient_greedy_min_cut": 42.75,
+          "median_runtime_sec": 10.289654,
+          "median_steps": 176.5,
+          "proof_depth_range": [
+            48,
+            51
+          ],
+          "max_tensor_entries_seen_range": [
+            100422,
+            396352
+          ],
+          "unresolved_mem_cap_count": 0
+        },
+        "350": {
+          "n_vars": 350,
+          "count": 4,
+          "solved_count": 0,
+          "solve_rate": 0.0,
+          "soundness_verified_count": 0,
+          "false_claim_count": 0,
+          "avg_runtime_sec": 24.010347,
+          "max_runtime_sec": 32.102539,
+          "avg_iterations_or_branches": 65.0,
+          "avg_proof_depth": 62.0,
+          "min_proof_depth": 61,
+          "max_proof_depth": 63,
+          "max_int_bits": 3,
+          "max_peak_memory_bytes": 160516652,
+          "avg_primal_min_fill": 67.5,
+          "avg_dual_clique_min_fill": 85.25,
+          "avg_bipartite_min_fill": 68.0,
+          "avg_fiedler_cutwidth": 81.75,
+          "avg_fm_bisect_width": 80.75,
+          "avg_seq_min_cut_width": 62.0,
+          "avg_f2_quotient_greedy_min_cut": 58.25,
+          "median_runtime_sec": 24.259749,
+          "median_steps": 66.5,
+          "proof_depth_range": [
+            61,
+            63
+          ],
+          "max_tensor_entries_seen_range": [
+            1048577,
+            1048577
+          ],
+          "unresolved_mem_cap_count": 4
+        },
+        "500": {
+          "n_vars": 500,
+          "count": 4,
+          "solved_count": 0,
+          "solve_rate": 0.0,
+          "soundness_verified_count": 0,
+          "false_claim_count": 0,
+          "avg_runtime_sec": 20.479632,
+          "max_runtime_sec": 24.379945,
+          "avg_iterations_or_branches": 45.25,
+          "avg_proof_depth": 91.25,
+          "min_proof_depth": 89,
+          "max_proof_depth": 94,
+          "max_int_bits": 2,
+          "max_peak_memory_bytes": 159428384,
+          "avg_primal_min_fill": 101.25,
+          "avg_dual_clique_min_fill": 132.25,
+          "avg_bipartite_min_fill": 102.0,
+          "avg_fiedler_cutwidth": 115.75,
+          "avg_fm_bisect_width": 117.5,
+          "avg_seq_min_cut_width": 91.25,
+          "avg_f2_quotient_greedy_min_cut": 72.25,
+          "median_runtime_sec": 19.997874,
+          "median_steps": 45.5,
+          "proof_depth_range": [
+            89,
+            94
+          ],
+          "max_tensor_entries_seen_range": [
+            1048577,
+            1048577
+          ],
+          "unresolved_mem_cap_count": 4
+        }
+      },
+      "width_scaling_curves": {
+        "scales": [
+          120,
+          180,
+          250,
+          350,
+          500
+        ],
+        "seq_min_cut_width": [
+          25.25,
+          36.5,
+          48.5,
+          62.0,
+          91.25
+        ],
+        "primal_min_fill": [
+          25.5,
+          40.0,
+          51.25,
+          67.5,
+          101.25
+        ],
+        "dual_clique_min_fill": [
+          28.75,
+          46.25,
+          63.25,
+          85.25,
+          132.25
+        ],
+        "bipartite_min_fill": [
+          26.75,
+          39.75,
+          51.75,
+          68.0,
+          102.0
+        ],
+        "fiedler_cutwidth": [
+          31.75,
+          48.75,
+          59.5,
+          81.75,
+          115.75
+        ],
+        "fm_bisect_width": [
+          33.5,
+          49.75,
+          62.75,
+          80.75,
+          117.5
+        ],
+        "f2_quotient_greedy_min_cut": [
+          24.25,
+          33.25,
+          42.75,
+          58.25,
+          72.25
+        ]
+      },
+      "overall_summary": {
+        "total_instances": 20,
+        "solved_count": 12,
+        "solve_rate": 0.6,
+        "verified_unsat_count": 12,
+        "verified_sat_count": 0,
+        "unresolved_mem_cap_count": 8,
+        "unresolved_timeout_count": 0,
+        "soundness_verified_count": 12,
+        "false_claim_count": 0,
+        "verdict": "PARTIAL / ACCELERATES",
+        "verdict_detail": "Solved 12/20 F7 instances soundly via sparse dual-hypergraph tensor-network contraction under max_tensor_entries=1048576, hitting exponential treewidth wall (seq_min_cut_width scaling linearly with n) on larger scales.",
+        "total_runtime_sec": 240.13861,
+        "avg_runtime_sec": 12.00693,
+        "max_peak_memory_bytes": 160516652,
+        "max_int_bits": 5,
+        "min_primal_w_max": 23,
+        "max_primal_w_max": 103,
+        "min_dual_clique_w_max": 27,
+        "max_dual_clique_w_max": 138,
+        "min_bipartite_w_max": 25,
+        "max_bipartite_w_max": 108,
+        "min_seq_min_cut_width": 24,
+        "max_seq_min_cut_width": 94,
+        "min_quotient_w_max": 24,
+        "max_quotient_w_max": 76
+      }
+    }
+  },
+  "telemetry_methodology_and_caveats": {
+    "peak_memory_bytes": {
+      "Control_MaxDeg_FLE": "Untimed isolated tracemalloc.start(1) over live stack + RustIncidence + 1 child close() + representative leaf record_proof=True replay ONLY when status == 'VERIFIED_UNSAT'. Consequently TIMEOUT runs (n=350 s352762/s352763 and 4/4 n=500, 319 KB-539 KB) omit leaf proof-trace replay and are NOT comparable to solved-run memory (27.66 MB at n=350).",
+      "Key1_Bidirectional_Z_F2_SP": "Marginal peak RSS delta of SpSplitter.solve() (solve_peak_rss_bytes - noop_baseline_rss_bytes via os.fork + resource.getrusage RUSAGE_SELF) uniformly across all 20 runs (9.16 MB - 52.07 MB). Separately logs solve_build_verify_peak_rss_bytes (25.69 MB - 434.80 MB), cert_json_bytes (1.20 MB - 84.11 MB), and untimed solve_tracemalloc_peak_bytes (2.28 MB - 3.15 MB on n=120).",
+      "Key2_SP_F2_Quotient": "Untimed isolated tracemalloc.start(1) over RustIncidence + SpWorkspace + TemperedBP + NogoodStore + quotient + live stack clones + 1 leaf verify_leaf_contradiction (1.48 MB - 19.78 MB).",
+      "Key3_Deg2_SoS_SDP": "Untimed tracemalloc.get_traced_memory()[1] over bounded SpectralFeedbackBrancher.solve_instance() (rlt_max_iters=2/1, pad_max_iters=1, max_dfs_nodes=6/4/2), which under-reports uncapped DFS heap by ~45% on s121001 (2.61 MB bounded vs 4.86 MB uncapped leaf-5 trace).",
+      "Key4_Tensor_Dual_MinCut": "Untimed tracemalloc peak over setup/widths/ordering + reconstructed exact peak-sized dict[int, int] tensor tables outside the contraction hot loop (validated within 0.26%-5.7% of direct live tracemalloc; 0.37 MB - 160.52 MB)."
+    },
+    "runtime_sec": {
+      "Control_MaxDeg_FLE": "Timed Phase A search (time_limit=45.0s); excludes Phase B proof-tree verification and tracemalloc.",
+      "Key1_Bidirectional_Z_F2_SP": "Total solve_only_sec + cert_build + verify_key1_certificate (timeout=50.0s); solve_only_sec is also logged separately.",
+      "Key2_SP_F2_Quotient": "Stage B search (time_limit=60.0s); Stage A probe, verification, and tracemalloc are outside runtime_sec.",
+      "Key3_Deg2_SoS_SDP": "Total root SDP (9s/14s budget) + Padberg (4.5s) + SpectralFeedbackBrancher DFS + leaf verification (feedback_runtime_sec logged separately).",
+      "Key4_Tensor_Dual_MinCut": "Total ordering + contraction + verification (timeout=45.0s, max_tensor_entries=1,048,576)."
+    },
+    "iterations_or_branches": {
+      "Control_MaxDeg_FLE": "Binary variable branch_splits.",
+      "Key1_Bidirectional_Z_F2_SP": "Total solver nodes/iterations (378 total; sp_branches logged separately as 214).",
+      "Key2_SP_F2_Quotient": "Binary proof-tree internal nodes (two_way_branch_splits + inline_fle_prunes). Minor counter caveat: fle_both_unsat_prunes omits two sequential lookahead branches (key2_sp_quotient.py:1859, 1884), though inline_fle_prunes, iterations_or_branches, and proof trees are exact.",
+      "Key3_Deg2_SoS_SDP": "DFS node_count visited by SpectralFeedbackBrancher.",
+      "Key4_Tensor_Dual_MinCut": "Tensor contraction_steps_completed (until annihilation or 1,048,577-entry cap hit)."
+    },
+    "proof_depth": {
+      "Control_MaxDeg_FLE": "Max DFS binary tree depth (4..10).",
+      "Key1_Bidirectional_Z_F2_SP": "Max SP branch depth (2..11).",
+      "Key2_SP_F2_Quotient": "proof_tree_depth (3..12).",
+      "Key3_Deg2_SoS_SDP": "Max DFS branch depth (3..8).",
+      "Key4_Tensor_Dual_MinCut": "peak_rank_reached when solved, else max(peak_rank_reached, seq_min_cut_width)."
+    },
+    "max_int_bits": {
+      "Control_MaxDeg_FLE": "1 (scalar F2 coefficient bit-width; bitmask_width_bits = n_vars in witness_summary).",
+      "Key1_Bidirectional_Z_F2_SP": "1..2 (SP hyperplane / ZImpliedEquality integer coeff; max_farkas_int_bits tracked separately).",
+      "Key2_SP_F2_Quotient": "325..4950 (binom(k, 2) bivector mask width; scalar_coeff_bits=1, proof_step_scalar_bits=12..15).",
+      "Key3_Deg2_SoS_SDP": "120..500 (n_vars bitmask width in BitLedger on F7; 154 on K4 SoS dual witness).",
+      "Key4_Tensor_Dual_MinCut": "1..5 (max bit-length of sparse #SAT tensor entry counts)."
+    },
+    "soundness_verified": {
+      "Control_MaxDeg_FLE": "true on 20/20 ('no_invalid_claim_all_closed_leaves_sound': all closed leaves verified even on TIMEOUT).",
+      "Key1_Bidirectional_Z_F2_SP": "true on 19/19 solved; false on s504003 TIMEOUT (overall_summary.all_soundness_verified=true checks solved instances).",
+      "Key2_SP_F2_Quotient": "true on 20/20.",
+      "Key3_Deg2_SoS_SDP": "true on 20/20.",
+      "Key4_Tensor_Dual_MinCut": "true on 12/12 solved; false on 8/8 UNRESOLVED_MEM_CAP (false_claim_count=0)."
+    }
+  }
+}

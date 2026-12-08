@@ -1,0 +1,1508 @@
+{
+  "solver_name": "Key4_Tensor_Dual_MinCut",
+  "suite": "F7",
+  "manifest_path": "benchmarks/f7/manifest.csv",
+  "generated_at_utc": "2026-11-27T06:19:42Z",
+  "config": {
+    "python_version": "3.11.1",
+    "max_tensor_entries": 1048576,
+    "per_instance_timeout_sec": 45.0,
+    "primary_ordering": "est_nnz (up to min(m, 120) low-degree starts)",
+    "fallback_ordering": "cycle_min_cut (if cap hit with >15s remaining)",
+    "proof_depth_definition": "peak_rank_reached when solved; max(peak_rank_reached, seq_min_cut_width) when unresolved",
+    "peak_memory_method": "tracemalloc peak over setup/widths/ordering and peak live tensor dict[int, int] tables (measured outside the contraction hot loop to avoid CPython ~50x tracemalloc allocation hook distortion)",
+    "heuristics": [
+      "primal(min_degree, min_fill)",
+      "dual_clique(min_degree, min_fill)",
+      "bipartite(min_degree, min_fill)",
+      "dual_hypergraph(fiedler_cutwidth, fm_bisect_width, seq_min_cut_width)",
+      "f2_quotient(min_degree, min_fill, greedy_min_cut)"
+    ]
+  },
+  "overall_summary": {
+    "total_instances": 20,
+    "solved_count": 12,
+    "solve_rate": 0.6,
+    "verified_unsat_count": 12,
+    "verified_sat_count": 0,
+    "unresolved_mem_cap_count": 8,
+    "unresolved_timeout_count": 0,
+    "soundness_verified_count": 12,
+    "false_claim_count": 0,
+    "verdict": "PARTIAL / ACCELERATES",
+    "verdict_detail": "Solved 12/20 F7 instances soundly via sparse dual-hypergraph tensor-network contraction under max_tensor_entries=1048576, hitting exponential treewidth wall (seq_min_cut_width scaling linearly with n) on larger scales.",
+    "total_runtime_sec": 240.13861,
+    "avg_runtime_sec": 12.00693,
+    "max_peak_memory_bytes": 160516652,
+    "max_int_bits": 5,
+    "min_primal_w_max": 23,
+    "max_primal_w_max": 103,
+    "min_dual_clique_w_max": 27,
+    "max_dual_clique_w_max": 138,
+    "min_bipartite_w_max": 25,
+    "max_bipartite_w_max": 108,
+    "min_seq_min_cut_width": 24,
+    "max_seq_min_cut_width": 94,
+    "min_quotient_w_max": 24,
+    "max_quotient_w_max": 76
+  },
+  "by_scale": {
+    "120": {
+      "n_vars": 120,
+      "count": 4,
+      "solved_count": 4,
+      "solve_rate": 1.0,
+      "soundness_verified_count": 4,
+      "false_claim_count": 0,
+      "avg_runtime_sec": 0.610013,
+      "max_runtime_sec": 0.644731,
+      "avg_iterations_or_branches": 91.0,
+      "avg_proof_depth": 29.25,
+      "min_proof_depth": 28,
+      "max_proof_depth": 31,
+      "max_int_bits": 3,
+      "max_peak_memory_bytes": 1166852,
+      "avg_primal_min_fill": 25.5,
+      "avg_dual_clique_min_fill": 28.75,
+      "avg_bipartite_min_fill": 26.75,
+      "avg_fiedler_cutwidth": 31.75,
+      "avg_fm_bisect_width": 33.5,
+      "avg_seq_min_cut_width": 25.25,
+      "avg_f2_quotient_greedy_min_cut": 24.25
+    },
+    "180": {
+      "n_vars": 180,
+      "count": 4,
+      "solved_count": 4,
+      "solve_rate": 1.0,
+      "soundness_verified_count": 4,
+      "false_claim_count": 0,
+      "avg_runtime_sec": 2.374866,
+      "max_runtime_sec": 3.448135,
+      "avg_iterations_or_branches": 137.25,
+      "avg_proof_depth": 39.75,
+      "min_proof_depth": 37,
+      "max_proof_depth": 44,
+      "max_int_bits": 2,
+      "max_peak_memory_bytes": 20857836,
+      "avg_primal_min_fill": 40.0,
+      "avg_dual_clique_min_fill": 46.25,
+      "avg_bipartite_min_fill": 39.75,
+      "avg_fiedler_cutwidth": 48.75,
+      "avg_fm_bisect_width": 49.75,
+      "avg_seq_min_cut_width": 36.5,
+      "avg_f2_quotient_greedy_min_cut": 33.25
+    },
+    "250": {
+      "n_vars": 250,
+      "count": 4,
+      "solved_count": 4,
+      "solve_rate": 1.0,
+      "soundness_verified_count": 4,
+      "false_claim_count": 0,
+      "avg_runtime_sec": 12.559794,
+      "max_runtime_sec": 24.77825,
+      "avg_iterations_or_branches": 177.75,
+      "avg_proof_depth": 49.25,
+      "min_proof_depth": 48,
+      "max_proof_depth": 51,
+      "max_int_bits": 5,
+      "max_peak_memory_bytes": 58274712,
+      "avg_primal_min_fill": 51.25,
+      "avg_dual_clique_min_fill": 63.25,
+      "avg_bipartite_min_fill": 51.75,
+      "avg_fiedler_cutwidth": 59.5,
+      "avg_fm_bisect_width": 62.75,
+      "avg_seq_min_cut_width": 48.5,
+      "avg_f2_quotient_greedy_min_cut": 42.75
+    },
+    "350": {
+      "n_vars": 350,
+      "count": 4,
+      "solved_count": 0,
+      "solve_rate": 0.0,
+      "soundness_verified_count": 0,
+      "false_claim_count": 0,
+      "avg_runtime_sec": 24.010347,
+      "max_runtime_sec": 32.102539,
+      "avg_iterations_or_branches": 65.0,
+      "avg_proof_depth": 62.0,
+      "min_proof_depth": 61,
+      "max_proof_depth": 63,
+      "max_int_bits": 3,
+      "max_peak_memory_bytes": 160516652,
+      "avg_primal_min_fill": 67.5,
+      "avg_dual_clique_min_fill": 85.25,
+      "avg_bipartite_min_fill": 68.0,
+      "avg_fiedler_cutwidth": 81.75,
+      "avg_fm_bisect_width": 80.75,
+      "avg_seq_min_cut_width": 62.0,
+      "avg_f2_quotient_greedy_min_cut": 58.25
+    },
+    "500": {
+      "n_vars": 500,
+      "count": 4,
+      "solved_count": 0,
+      "solve_rate": 0.0,
+      "soundness_verified_count": 0,
+      "false_claim_count": 0,
+      "avg_runtime_sec": 20.479632,
+      "max_runtime_sec": 24.379945,
+      "avg_iterations_or_branches": 45.25,
+      "avg_proof_depth": 91.25,
+      "min_proof_depth": 89,
+      "max_proof_depth": 94,
+      "max_int_bits": 2,
+      "max_peak_memory_bytes": 159428384,
+      "avg_primal_min_fill": 101.25,
+      "avg_dual_clique_min_fill": 132.25,
+      "avg_bipartite_min_fill": 102.0,
+      "avg_fiedler_cutwidth": 115.75,
+      "avg_fm_bisect_width": 117.5,
+      "avg_seq_min_cut_width": 91.25,
+      "avg_f2_quotient_greedy_min_cut": 72.25
+    }
+  },
+  "per_instance": [
+    {
+      "instance_id": "F7_rand_g6_n120_m94_s121001",
+      "family": "F7-rand",
+      "target_n": 120,
+      "n_vars": 120,
+      "m_clauses": 94,
+      "alpha": 0.783333,
+      "g_hyp": 6,
+      "f2_nullity": 26,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 0.622911,
+      "iterations_or_branches": 94,
+      "proof_depth": 30,
+      "max_int_bits": 3,
+      "peak_memory_bytes": 1166852,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 30,
+        "planned_max_w": 30,
+        "contraction_steps_completed": 94,
+        "contraction_steps_total": 94,
+        "max_tensor_entries_seen": 6844,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 120,
+        "n_deg0_vars": 0,
+        "n_deg1_vars": 12,
+        "max_var_deg": 5,
+        "primal_widths": {
+          "min_degree": 26,
+          "min_fill": 27
+        },
+        "dual_clique_widths": {
+          "min_degree": 30,
+          "min_fill": 30
+        },
+        "bipartite_widths": {
+          "min_degree": 27,
+          "min_fill": 25
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 31,
+          "fm_bisect_width": 33,
+          "seq_min_cut_width": 25
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 94,
+        "f2_nullity": 26,
+        "dense_rref_free_avg_wt": 9.734,
+        "dense_rref_free_max_wt": 18,
+        "markowitz_f2_avg_wt": 8.5213,
+        "markowitz_f2_max_wt": 17,
+        "f2_quotient_widths": {
+          "min_degree": 24,
+          "min_fill": 24,
+          "greedy_min_cut": 25
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n120_m94_s121064",
+      "family": "F7-rand",
+      "target_n": 120,
+      "n_vars": 120,
+      "m_clauses": 94,
+      "alpha": 0.783333,
+      "g_hyp": 6,
+      "f2_nullity": 26,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 0.611632,
+      "iterations_or_branches": 92,
+      "proof_depth": 28,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 635396,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 28,
+        "planned_max_w": 28,
+        "contraction_steps_completed": 92,
+        "contraction_steps_total": 94,
+        "max_tensor_entries_seen": 4488,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 120,
+        "n_deg0_vars": 0,
+        "n_deg1_vars": 15,
+        "max_var_deg": 5,
+        "primal_widths": {
+          "min_degree": 27,
+          "min_fill": 23
+        },
+        "dual_clique_widths": {
+          "min_degree": 31,
+          "min_fill": 27
+        },
+        "bipartite_widths": {
+          "min_degree": 29,
+          "min_fill": 28
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 31,
+          "fm_bisect_width": 32,
+          "seq_min_cut_width": 24
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 94,
+        "f2_nullity": 26,
+        "dense_rref_free_avg_wt": 9.8191,
+        "dense_rref_free_max_wt": 17,
+        "markowitz_f2_avg_wt": 8.5426,
+        "markowitz_f2_max_wt": 16,
+        "f2_quotient_widths": {
+          "min_degree": 23,
+          "min_fill": 23,
+          "greedy_min_cut": 24
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n120_m94_s121111",
+      "family": "F7-rand",
+      "target_n": 120,
+      "n_vars": 120,
+      "m_clauses": 94,
+      "alpha": 0.783333,
+      "g_hyp": 6,
+      "f2_nullity": 26,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 0.644731,
+      "iterations_or_branches": 86,
+      "proof_depth": 28,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 598808,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 28,
+        "planned_max_w": 28,
+        "contraction_steps_completed": 86,
+        "contraction_steps_total": 94,
+        "max_tensor_entries_seen": 3392,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 120,
+        "n_deg0_vars": 0,
+        "n_deg1_vars": 16,
+        "max_var_deg": 4,
+        "primal_widths": {
+          "min_degree": 28,
+          "min_fill": 28
+        },
+        "dual_clique_widths": {
+          "min_degree": 32,
+          "min_fill": 29
+        },
+        "bipartite_widths": {
+          "min_degree": 31,
+          "min_fill": 27
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 30,
+          "fm_bisect_width": 32,
+          "seq_min_cut_width": 25
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 94,
+        "f2_nullity": 26,
+        "dense_rref_free_avg_wt": 9.5957,
+        "dense_rref_free_max_wt": 18,
+        "markowitz_f2_avg_wt": 8.9894,
+        "markowitz_f2_max_wt": 17,
+        "f2_quotient_widths": {
+          "min_degree": 23,
+          "min_fill": 23,
+          "greedy_min_cut": 24
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n120_m94_s121140",
+      "family": "F7-rand",
+      "target_n": 120,
+      "n_vars": 120,
+      "m_clauses": 94,
+      "alpha": 0.783333,
+      "g_hyp": 6,
+      "f2_nullity": 26,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 0.560779,
+      "iterations_or_branches": 92,
+      "proof_depth": 31,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 365216,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 31,
+        "planned_max_w": 31,
+        "contraction_steps_completed": 92,
+        "contraction_steps_total": 94,
+        "max_tensor_entries_seen": 2668,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 120,
+        "n_deg0_vars": 0,
+        "n_deg1_vars": 19,
+        "max_var_deg": 5,
+        "primal_widths": {
+          "min_degree": 28,
+          "min_fill": 24
+        },
+        "dual_clique_widths": {
+          "min_degree": 34,
+          "min_fill": 29
+        },
+        "bipartite_widths": {
+          "min_degree": 26,
+          "min_fill": 27
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 35,
+          "fm_bisect_width": 37,
+          "seq_min_cut_width": 27
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 94,
+        "f2_nullity": 26,
+        "dense_rref_free_avg_wt": 8.8298,
+        "dense_rref_free_max_wt": 19,
+        "markowitz_f2_avg_wt": 8.8298,
+        "markowitz_f2_max_wt": 19,
+        "f2_quotient_widths": {
+          "min_degree": 23,
+          "min_fill": 23,
+          "greedy_min_cut": 24
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n180_m144_s181441",
+      "family": "F7-rand",
+      "target_n": 180,
+      "n_vars": 180,
+      "m_clauses": 144,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 36,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 2.164592,
+      "iterations_or_branches": 132,
+      "proof_depth": 37,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 5584700,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 37,
+        "planned_max_w": 37,
+        "contraction_steps_completed": 132,
+        "contraction_steps_total": 144,
+        "max_tensor_entries_seen": 43830,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 179,
+        "n_deg0_vars": 1,
+        "n_deg1_vars": 28,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 43,
+          "min_fill": 40
+        },
+        "dual_clique_widths": {
+          "min_degree": 49,
+          "min_fill": 46
+        },
+        "bipartite_widths": {
+          "min_degree": 41,
+          "min_fill": 40
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 45,
+          "fm_bisect_width": 50,
+          "seq_min_cut_width": 36
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 144,
+        "f2_nullity": 36,
+        "dense_rref_free_avg_wt": 12.1736,
+        "dense_rref_free_max_wt": 23,
+        "markowitz_f2_avg_wt": 11.0417,
+        "markowitz_f2_max_wt": 23,
+        "f2_quotient_widths": {
+          "min_degree": 32,
+          "min_fill": 32,
+          "greedy_min_cut": 33
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n180_m144_s181446",
+      "family": "F7-rand",
+      "target_n": 180,
+      "n_vars": 180,
+      "m_clauses": 144,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 36,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 3.448135,
+      "iterations_or_branches": 140,
+      "proof_depth": 44,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 20857836,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 44,
+        "planned_max_w": 44,
+        "contraction_steps_completed": 140,
+        "contraction_steps_total": 144,
+        "max_tensor_entries_seen": 126518,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 179,
+        "n_deg0_vars": 1,
+        "n_deg1_vars": 21,
+        "max_var_deg": 7,
+        "primal_widths": {
+          "min_degree": 40,
+          "min_fill": 41
+        },
+        "dual_clique_widths": {
+          "min_degree": 49,
+          "min_fill": 47
+        },
+        "bipartite_widths": {
+          "min_degree": 44,
+          "min_fill": 38
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 53,
+          "fm_bisect_width": 51,
+          "seq_min_cut_width": 37
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 144,
+        "f2_nullity": 36,
+        "dense_rref_free_avg_wt": 14.1319,
+        "dense_rref_free_max_wt": 23,
+        "markowitz_f2_avg_wt": 12.6389,
+        "markowitz_f2_max_wt": 25,
+        "f2_quotient_widths": {
+          "min_degree": 33,
+          "min_fill": 33,
+          "greedy_min_cut": 34
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n180_m144_s181447",
+      "family": "F7-rand",
+      "target_n": 180,
+      "n_vars": 180,
+      "m_clauses": 144,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 36,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 1.689764,
+      "iterations_or_branches": 135,
+      "proof_depth": 40,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 2510592,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 40,
+        "planned_max_w": 40,
+        "contraction_steps_completed": 135,
+        "contraction_steps_total": 144,
+        "max_tensor_entries_seen": 16458,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 179,
+        "n_deg0_vars": 1,
+        "n_deg1_vars": 25,
+        "max_var_deg": 5,
+        "primal_widths": {
+          "min_degree": 42,
+          "min_fill": 41
+        },
+        "dual_clique_widths": {
+          "min_degree": 48,
+          "min_fill": 46
+        },
+        "bipartite_widths": {
+          "min_degree": 42,
+          "min_fill": 41
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 48,
+          "fm_bisect_width": 48,
+          "seq_min_cut_width": 36
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 144,
+        "f2_nullity": 36,
+        "dense_rref_free_avg_wt": 12.2917,
+        "dense_rref_free_max_wt": 21,
+        "markowitz_f2_avg_wt": 10.3403,
+        "markowitz_f2_max_wt": 21,
+        "f2_quotient_widths": {
+          "min_degree": 32,
+          "min_fill": 32,
+          "greedy_min_cut": 32
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n180_m144_s181448",
+      "family": "F7-rand",
+      "target_n": 180,
+      "n_vars": 180,
+      "m_clauses": 144,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 36,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 2.196972,
+      "iterations_or_branches": 142,
+      "proof_depth": 38,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 5207612,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 38,
+        "planned_max_w": 38,
+        "contraction_steps_completed": 142,
+        "contraction_steps_total": 144,
+        "max_tensor_entries_seen": 32213,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 178,
+        "n_deg0_vars": 2,
+        "n_deg1_vars": 22,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 38,
+          "min_fill": 38
+        },
+        "dual_clique_widths": {
+          "min_degree": 50,
+          "min_fill": 46
+        },
+        "bipartite_widths": {
+          "min_degree": 41,
+          "min_fill": 40
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 49,
+          "fm_bisect_width": 50,
+          "seq_min_cut_width": 37
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 144,
+        "f2_nullity": 36,
+        "dense_rref_free_avg_wt": 15.0833,
+        "dense_rref_free_max_wt": 24,
+        "markowitz_f2_avg_wt": 12.5764,
+        "markowitz_f2_max_wt": 23,
+        "f2_quotient_widths": {
+          "min_degree": 33,
+          "min_fill": 33,
+          "greedy_min_cut": 34
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n250_m198_s251985",
+      "family": "F7-rand",
+      "target_n": 250,
+      "n_vars": 250,
+      "m_clauses": 198,
+      "alpha": 0.792,
+      "g_hyp": 6,
+      "f2_nullity": 52,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 4.881619,
+      "iterations_or_branches": 166,
+      "proof_depth": 51,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 14559904,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 51,
+        "planned_max_w": 51,
+        "contraction_steps_completed": 166,
+        "contraction_steps_total": 198,
+        "max_tensor_entries_seen": 100422,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 246,
+        "n_deg0_vars": 4,
+        "n_deg1_vars": 44,
+        "max_var_deg": 5,
+        "primal_widths": {
+          "min_degree": 58,
+          "min_fill": 54
+        },
+        "dual_clique_widths": {
+          "min_degree": 67,
+          "min_fill": 63
+        },
+        "bipartite_widths": {
+          "min_degree": 55,
+          "min_fill": 52
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 62,
+          "fm_bisect_width": 64,
+          "seq_min_cut_width": 50
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 198,
+        "f2_nullity": 52,
+        "dense_rref_free_avg_wt": 17.0354,
+        "dense_rref_free_max_wt": 31,
+        "markowitz_f2_avg_wt": 14.3182,
+        "markowitz_f2_max_wt": 26,
+        "f2_quotient_widths": {
+          "min_degree": 42,
+          "min_fill": 42,
+          "greedy_min_cut": 42
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n250_m198_s251987",
+      "family": "F7-rand",
+      "target_n": 250,
+      "n_vars": 250,
+      "m_clauses": 198,
+      "alpha": 0.792,
+      "g_hyp": 6,
+      "f2_nullity": 52,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 11.379096,
+      "iterations_or_branches": 192,
+      "proof_depth": 48,
+      "max_int_bits": 4,
+      "peak_memory_bytes": 58274712,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 48,
+        "planned_max_w": 48,
+        "contraction_steps_completed": 192,
+        "contraction_steps_total": 198,
+        "max_tensor_entries_seen": 396352,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 248,
+        "n_deg0_vars": 2,
+        "n_deg1_vars": 48,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 49,
+          "min_fill": 50
+        },
+        "dual_clique_widths": {
+          "min_degree": 67,
+          "min_fill": 60
+        },
+        "bipartite_widths": {
+          "min_degree": 54,
+          "min_fill": 52
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 57,
+          "fm_bisect_width": 63,
+          "seq_min_cut_width": 47
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 198,
+        "f2_nullity": 52,
+        "dense_rref_free_avg_wt": 14.4545,
+        "dense_rref_free_max_wt": 31,
+        "markowitz_f2_avg_wt": 14.4545,
+        "markowitz_f2_max_wt": 31,
+        "f2_quotient_widths": {
+          "min_degree": 41,
+          "min_fill": 41,
+          "greedy_min_cut": 43
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n250_m198_s251989",
+      "family": "F7-rand",
+      "target_n": 250,
+      "n_vars": 250,
+      "m_clauses": 198,
+      "alpha": 0.792,
+      "g_hyp": 6,
+      "f2_nullity": 52,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 24.77825,
+      "iterations_or_branches": 174,
+      "proof_depth": 49,
+      "max_int_bits": 5,
+      "peak_memory_bytes": 56342736,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "cycle_min_cut_fallback",
+        "fallback_attempted": true,
+        "peak_rank_reached": 49,
+        "planned_max_w": 49,
+        "contraction_steps_completed": 174,
+        "contraction_steps_total": 198,
+        "max_tensor_entries_seen": 368761,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 247,
+        "n_deg0_vars": 3,
+        "n_deg1_vars": 38,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 54,
+          "min_fill": 53
+        },
+        "dual_clique_widths": {
+          "min_degree": 68,
+          "min_fill": 65
+        },
+        "bipartite_widths": {
+          "min_degree": 57,
+          "min_fill": 53
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 55,
+          "fm_bisect_width": 60,
+          "seq_min_cut_width": 49
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 198,
+        "f2_nullity": 52,
+        "dense_rref_free_avg_wt": 15.3232,
+        "dense_rref_free_max_wt": 30,
+        "markowitz_f2_avg_wt": 13.7626,
+        "markowitz_f2_max_wt": 27,
+        "f2_quotient_widths": {
+          "min_degree": 41,
+          "min_fill": 41,
+          "greedy_min_cut": 44
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n250_m198_s251990",
+      "family": "F7-rand",
+      "target_n": 250,
+      "n_vars": 250,
+      "m_clauses": 198,
+      "alpha": 0.792,
+      "g_hyp": 6,
+      "f2_nullity": 52,
+      "ground_truth": "UNSAT",
+      "status": "VERIFIED_UNSAT",
+      "solve_rate": 1.0,
+      "runtime_sec": 9.200212,
+      "iterations_or_branches": 179,
+      "proof_depth": 49,
+      "max_int_bits": 4,
+      "peak_memory_bytes": 43711696,
+      "soundness_verified": true,
+      "false_claim": false,
+      "reason": "TENSOR_CONTRACTION_ANNIHILATED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": false,
+        "peak_rank_reached": 49,
+        "planned_max_w": 49,
+        "contraction_steps_completed": 179,
+        "contraction_steps_total": 198,
+        "max_tensor_entries_seen": 309173,
+        "cap_hit": false,
+        "timeout_hit": false,
+        "scalar_sat_count": 0,
+        "witness_verified": false,
+        "n_active_vars": 247,
+        "n_deg0_vars": 3,
+        "n_deg1_vars": 45,
+        "max_var_deg": 7,
+        "primal_widths": {
+          "min_degree": 53,
+          "min_fill": 48
+        },
+        "dual_clique_widths": {
+          "min_degree": 66,
+          "min_fill": 65
+        },
+        "bipartite_widths": {
+          "min_degree": 56,
+          "min_fill": 50
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 64,
+          "fm_bisect_width": 64,
+          "seq_min_cut_width": 48
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 198,
+        "f2_nullity": 52,
+        "dense_rref_free_avg_wt": 15.0556,
+        "dense_rref_free_max_wt": 27,
+        "markowitz_f2_avg_wt": 11.9949,
+        "markowitz_f2_max_wt": 30,
+        "f2_quotient_widths": {
+          "min_degree": 40,
+          "min_fill": 40,
+          "greedy_min_cut": 42
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n350_m276_s352761",
+      "family": "F7-rand",
+      "target_n": 350,
+      "n_vars": 350,
+      "m_clauses": 276,
+      "alpha": 0.788571,
+      "g_hyp": 6,
+      "f2_nullity": 74,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 32.102539,
+      "iterations_or_branches": 70,
+      "proof_depth": 61,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 160516652,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 52,
+        "planned_max_w": 71,
+        "contraction_steps_completed": 70,
+        "contraction_steps_total": 276,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 345,
+        "n_deg0_vars": 5,
+        "n_deg1_vars": 73,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 69,
+          "min_fill": 66
+        },
+        "dual_clique_widths": {
+          "min_degree": 88,
+          "min_fill": 88
+        },
+        "bipartite_widths": {
+          "min_degree": 66,
+          "min_fill": 65
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 79,
+          "fm_bisect_width": 82,
+          "seq_min_cut_width": 61
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 276,
+        "f2_nullity": 74,
+        "dense_rref_free_avg_wt": 18.6413,
+        "dense_rref_free_max_wt": 40,
+        "markowitz_f2_avg_wt": 18.6413,
+        "markowitz_f2_max_wt": 40,
+        "f2_quotient_widths": {
+          "min_degree": 60,
+          "min_fill": 60,
+          "greedy_min_cut": 62
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n350_m276_s352762",
+      "family": "F7-rand",
+      "target_n": 350,
+      "n_vars": 350,
+      "m_clauses": 276,
+      "alpha": 0.788571,
+      "g_hyp": 6,
+      "f2_nullity": 74,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 15.419351,
+      "iterations_or_branches": 57,
+      "proof_depth": 62,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 131297436,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 50,
+        "planned_max_w": 67,
+        "contraction_steps_completed": 57,
+        "contraction_steps_total": 276,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 343,
+        "n_deg0_vars": 7,
+        "n_deg1_vars": 69,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 71,
+          "min_fill": 69
+        },
+        "dual_clique_widths": {
+          "min_degree": 89,
+          "min_fill": 82
+        },
+        "bipartite_widths": {
+          "min_degree": 78,
+          "min_fill": 70
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 81,
+          "fm_bisect_width": 79,
+          "seq_min_cut_width": 62
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 276,
+        "f2_nullity": 74,
+        "dense_rref_free_avg_wt": 22.2283,
+        "dense_rref_free_max_wt": 40,
+        "markowitz_f2_avg_wt": 17.058,
+        "markowitz_f2_max_wt": 36,
+        "f2_quotient_widths": {
+          "min_degree": 54,
+          "min_fill": 54,
+          "greedy_min_cut": 57
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n350_m276_s352763",
+      "family": "F7-rand",
+      "target_n": 350,
+      "n_vars": 350,
+      "m_clauses": 276,
+      "alpha": 0.788571,
+      "g_hyp": 6,
+      "f2_nullity": 74,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 21.206208,
+      "iterations_or_branches": 66,
+      "proof_depth": 62,
+      "max_int_bits": 3,
+      "peak_memory_bytes": 155389432,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 46,
+        "planned_max_w": 63,
+        "contraction_steps_completed": 66,
+        "contraction_steps_total": 276,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 342,
+        "n_deg0_vars": 8,
+        "n_deg1_vars": 72,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 71,
+          "min_fill": 66
+        },
+        "dual_clique_widths": {
+          "min_degree": 94,
+          "min_fill": 87
+        },
+        "bipartite_widths": {
+          "min_degree": 75,
+          "min_fill": 66
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 89,
+          "fm_bisect_width": 79,
+          "seq_min_cut_width": 62
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 276,
+        "f2_nullity": 74,
+        "dense_rref_free_avg_wt": 20.0906,
+        "dense_rref_free_max_wt": 36,
+        "markowitz_f2_avg_wt": 15.7645,
+        "markowitz_f2_max_wt": 33,
+        "f2_quotient_widths": {
+          "min_degree": 52,
+          "min_fill": 52,
+          "greedy_min_cut": 52
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n350_m276_s352764",
+      "family": "F7-rand",
+      "target_n": 350,
+      "n_vars": 350,
+      "m_clauses": 276,
+      "alpha": 0.788571,
+      "g_hyp": 6,
+      "f2_nullity": 74,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 27.313291,
+      "iterations_or_branches": 67,
+      "proof_depth": 63,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 158976900,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 49,
+        "planned_max_w": 70,
+        "contraction_steps_completed": 67,
+        "contraction_steps_total": 276,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 342,
+        "n_deg0_vars": 8,
+        "n_deg1_vars": 73,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 72,
+          "min_fill": 69
+        },
+        "dual_clique_widths": {
+          "min_degree": 94,
+          "min_fill": 84
+        },
+        "bipartite_widths": {
+          "min_degree": 72,
+          "min_fill": 71
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 78,
+          "fm_bisect_width": 83,
+          "seq_min_cut_width": 63
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 276,
+        "f2_nullity": 74,
+        "dense_rref_free_avg_wt": 22.9094,
+        "dense_rref_free_max_wt": 42,
+        "markowitz_f2_avg_wt": 20.1558,
+        "markowitz_f2_max_wt": 37,
+        "f2_quotient_widths": {
+          "min_degree": 59,
+          "min_fill": 59,
+          "greedy_min_cut": 62
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n500_m400_s504001",
+      "family": "F7-rand",
+      "target_n": 500,
+      "n_vars": 500,
+      "m_clauses": 400,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 100,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 24.379945,
+      "iterations_or_branches": 49,
+      "proof_depth": 89,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 159428384,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 44,
+        "planned_max_w": 94,
+        "contraction_steps_completed": 49,
+        "contraction_steps_total": 400,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 482,
+        "n_deg0_vars": 18,
+        "n_deg1_vars": 97,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 102,
+          "min_fill": 99
+        },
+        "dual_clique_widths": {
+          "min_degree": 146,
+          "min_fill": 138
+        },
+        "bipartite_widths": {
+          "min_degree": 109,
+          "min_fill": 97
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 123,
+          "fm_bisect_width": 116,
+          "seq_min_cut_width": 89
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 400,
+        "f2_nullity": 100,
+        "dense_rref_free_avg_wt": 27.155,
+        "dense_rref_free_max_wt": 46,
+        "markowitz_f2_avg_wt": 22.355,
+        "markowitz_f2_max_wt": 43,
+        "f2_quotient_widths": {
+          "min_degree": 65,
+          "min_fill": 65,
+          "greedy_min_cut": 70
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n500_m400_s504002",
+      "family": "F7-rand",
+      "target_n": 500,
+      "n_vars": 500,
+      "m_clauses": 400,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 100,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 17.542835,
+      "iterations_or_branches": 41,
+      "proof_depth": 92,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 133607972,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 40,
+        "planned_max_w": 99,
+        "contraction_steps_completed": 41,
+        "contraction_steps_total": 400,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 488,
+        "n_deg0_vars": 12,
+        "n_deg1_vars": 93,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 109,
+          "min_fill": 102
+        },
+        "dual_clique_widths": {
+          "min_degree": 139,
+          "min_fill": 126
+        },
+        "bipartite_widths": {
+          "min_degree": 111,
+          "min_fill": 107
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 121,
+          "fm_bisect_width": 116,
+          "seq_min_cut_width": 92
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 400,
+        "f2_nullity": 100,
+        "dense_rref_free_avg_wt": 29.525,
+        "dense_rref_free_max_wt": 45,
+        "markowitz_f2_avg_wt": 22.1175,
+        "markowitz_f2_max_wt": 46,
+        "f2_quotient_widths": {
+          "min_degree": 70,
+          "min_fill": 70,
+          "greedy_min_cut": 73
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n500_m400_s504003",
+      "family": "F7-rand",
+      "target_n": 500,
+      "n_vars": 500,
+      "m_clauses": 400,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 100,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 20.543091,
+      "iterations_or_branches": 42,
+      "proof_depth": 90,
+      "max_int_bits": 1,
+      "peak_memory_bytes": 133583912,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 38,
+        "planned_max_w": 99,
+        "contraction_steps_completed": 42,
+        "contraction_steps_total": 400,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 485,
+        "n_deg0_vars": 15,
+        "n_deg1_vars": 93,
+        "max_var_deg": 7,
+        "primal_widths": {
+          "min_degree": 100,
+          "min_fill": 101
+        },
+        "dual_clique_widths": {
+          "min_degree": 138,
+          "min_fill": 132
+        },
+        "bipartite_widths": {
+          "min_degree": 106,
+          "min_fill": 96
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 111,
+          "fm_bisect_width": 116,
+          "seq_min_cut_width": 90
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 400,
+        "f2_nullity": 100,
+        "dense_rref_free_avg_wt": 29.21,
+        "dense_rref_free_max_wt": 49,
+        "markowitz_f2_avg_wt": 24.4475,
+        "markowitz_f2_max_wt": 50,
+        "f2_quotient_widths": {
+          "min_degree": 75,
+          "min_fill": 75,
+          "greedy_min_cut": 76
+        }
+      }
+    },
+    {
+      "instance_id": "F7_rand_g6_n500_m400_s504004",
+      "family": "F7-rand",
+      "target_n": 500,
+      "n_vars": 500,
+      "m_clauses": 400,
+      "alpha": 0.8,
+      "g_hyp": 6,
+      "f2_nullity": 100,
+      "ground_truth": "UNSAT",
+      "status": "UNRESOLVED_MEM_CAP",
+      "solve_rate": 0.0,
+      "runtime_sec": 19.452657,
+      "iterations_or_branches": 49,
+      "proof_depth": 94,
+      "max_int_bits": 2,
+      "peak_memory_bytes": 132462748,
+      "soundness_verified": false,
+      "false_claim": false,
+      "reason": "TENSOR_ENTRY_CAP_EXCEEDED",
+      "key4_metrics": {
+        "order_used": "est_nnz",
+        "fallback_attempted": true,
+        "peak_rank_reached": 44,
+        "planned_max_w": 106,
+        "contraction_steps_completed": 49,
+        "contraction_steps_total": 400,
+        "max_tensor_entries_seen": 1048577,
+        "cap_hit": true,
+        "timeout_hit": false,
+        "scalar_sat_count": null,
+        "witness_verified": false,
+        "n_active_vars": 478,
+        "n_deg0_vars": 22,
+        "n_deg1_vars": 91,
+        "max_var_deg": 6,
+        "primal_widths": {
+          "min_degree": 108,
+          "min_fill": 103
+        },
+        "dual_clique_widths": {
+          "min_degree": 145,
+          "min_fill": 133
+        },
+        "bipartite_widths": {
+          "min_degree": 112,
+          "min_fill": 108
+        },
+        "dual_hypergraph_widths": {
+          "fiedler_cutwidth": 108,
+          "fm_bisect_width": 122,
+          "seq_min_cut_width": 94
+        },
+        "f2_inconsistent": false,
+        "f2_rank": 400,
+        "f2_nullity": 100,
+        "dense_rref_free_avg_wt": 27.36,
+        "dense_rref_free_max_wt": 46,
+        "markowitz_f2_avg_wt": 23.235,
+        "markowitz_f2_max_wt": 45,
+        "f2_quotient_widths": {
+          "min_degree": 69,
+          "min_fill": 69,
+          "greedy_min_cut": 70
+        }
+      }
+    }
+  ]
+}

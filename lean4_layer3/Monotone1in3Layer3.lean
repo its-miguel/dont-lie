@@ -4,3 +4,6 @@ import Monotone1in3Layer3.CuttingPlanes
 import Monotone1in3Layer3.Certificate
 import Monotone1in3Layer3.Examples
 import Monotone1in3Layer3.GeneratedCerts.VerifyBridge
+import Monotone1in3Layer3.BlindnessLemmas
+import Monotone1in3Layer3.DualPhiImmunity
+import Monotone1in3Layer3.Lambda2Obstruction

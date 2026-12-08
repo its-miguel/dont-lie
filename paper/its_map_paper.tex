@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!70!black,
+  citecolor=blue!70!black,
+  urlcolor=blue!70!black
+}
+
+\let\oldunderscore\_
+\renewcommand{\_}{\oldunderscore\penalty0\hspace{0pt}}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{intuition}[1]{
+  colback=blue!4,
+  colframe=blue!55!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.7pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+\newtcolorbox{openproblembox}[1]{
+  colback=orange!5,
+  colframe=orange!65!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.7pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=10pt,after skip=10pt
+}
+
+\newtcolorbox{falsificationbox}[1]{
+  colback=red!4,
+  colframe=red!60!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  arc=3pt,
+  boxrule=0.7pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+% Status Badges (exact 6 tags matching VERIFICATION_SUMMARY.md & brief)
+\newcommand{\badgeproved}{\textnormal{\textcolor{teal!70!black}{\texttt{\textbf{[PROVED]}}}}}
+\newcommand{\badgelean}{\textnormal{\textcolor{blue!65!black}{\texttt{\textbf{[VERIFIED IN LEAN 4]}}}}}
+\newcommand{\badgepy}{\textnormal{\textcolor{cyan!60!black}{\texttt{\textbf{[VERIFIED IN PYTHON]}}}}}
+\newcommand{\badgerust}{\textnormal{\textcolor{violet!70!black}{\texttt{\textbf{[VERIFIED IN RUST]}}}}}
+\newcommand{\badgefalsified}{\textnormal{\textcolor{red!70!black}{\texttt{\textbf{[FALSIFIED]}}}}}
+\newcommand{\badgeopen}{\textnormal{\textcolor{orange!75!black}{\texttt{\textbf{[OPEN OBSTRUCTION]}}}}}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PiDL}{\Pi_{\mathrm{DL}}}
+\newcommand{\ghyp}{g_{\mathrm{hyp}}}
+\newcommand{\gbip}{g_{\mathrm{bip}}}
+\newcommand{\dodd}{\partial_{\mathrm{odd}}}
+\newcommand{\Gexcl}{G_{\mathrm{excl}}}
+\newcommand{\aff}{\mathrm{aff}_{\F}}
+
+\title{\textbf{\LARGE Its Map}\\[5pt]
+{\large Formalized Algebraic--Integer Blindness Barriers for Monotone 1-in-3 SAT in Pure Lean~4}\\[4pt]
+{\normalsize\itshape Paper~II of the Trilogy: The Wall $\longrightarrow$ Its Map $\longrightarrow$ The Door}}
+\author{Miguel Gutierrez\\
+\small Independent Researcher \textbar\ \texttt{miguelgutierrezbarcelo@gmail.com}\\
+\small Code \& Lean~4 Artifacts: \url{https://github.com/its-miguel/dont-lie}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In Paper~I (\emph{Don't Lie}, \emph{The Wall}), we built a zero-backtracking Rust solver combining $\F$ parity algebra, local gadget peeling, $\Z$ cutting planes, and depth-1 Failed-Literal Elimination (FLE), leaving three unresolved $n \ge 600$ unsatisfiable frontier instances and posing an explicit Open Problem: characterize the exact proof-complexity barriers of the unified unidirectional system $\PiDL(d, R)$ on high-girth expanding Monotone 1-in-3 SAT formulas. In this sequel (\textbf{Paper~II: \emph{Its Map}}), we chart that boundary systematically through proof complexity, adversarial falsification, and machine-checked formalization in pure Lean~\texttt{4.36.0} (zero Mathlib, zero \texttt{sorry}, zero \texttt{Float}, zero custom axioms).
+
+First, we give an exact 5-module formalization of $\PiDL(d, R)$ mirroring \texttt{verifier.rs} (\texttt{25} \texttt{UnifiedProofStep} constructors) and prove Module~1 $\subseteq \mathrm{PC}_3(\F)$ \badgeproved. Second, we map \textbf{Algebraic Blindness}: we verify the Hypertree Affine Hull Theorem (Lemma~A) in Lean~4, characterize $\mathrm{PC}_2(\F)$ via the $\Lambda^2$ Odd-Boundary Non-Isotropy equivalence (\texttt{Lambda2Obstruction.lean}), \emph{falsify} naive global expansion sufficiency using an explicit $g=6$ self-dual $[A \mid A^\top]$ family, measure the $\mathrm{PC}_3(\F)$ matched-density $g=6$ wall ($8/8$ blind vs.\ $3/3$ refuted at $\alpha = 0.850$), and prove a sharp solver-vs-model separation between \texttt{algebra.rs} and \texttt{verifier.rs} FLE at $g=5$ ($0/200$ vs.\ $4/200$ on \texttt{g5\_dense\_n200\_m130}) and on \texttt{F4-600}. Third, we map \textbf{Geometric Blindness}: we formalize $d=2$ clique-cut inertness (Lemma~D1), falsify naive single-coordinate protection, naive $L_\infty$ level-set bounds, and global-only expansion, establish the Dual-$\phi$ IFF, Hall-Flow bound ($G \ge 1/8$), and sharp D2(a) empirical phase boundary across $45$ grid cells and $1{,}617$ witnesses ($0/9$ separating at $\beta \ge 1.76$), and prove constructive \textbf{Rainbow 3-Coloring Local Rank-$\infty$ Cutting Planes Immunity} (\texttt{expansion18\_rank\_inf\_immunity} in \texttt{DualPhiImmunity.lean} Section~11, $6{,}596$ lines) for all cyclic $\ghyp \ge 3$, $(9/5)$-expanding sub-hypergraphs and every rank $R \in \mathbb{N}$. Fourth, we report that causal diagnosis of \texttt{verifier.rs} FLE lifted \textbf{Rust Layer~2.8 to $72/72$ ($100.0\%$)} on the high-scale benchmark ($7.898\,\text{s}$), and we seal the end-to-end Rust $\to$ Lean~4 \texttt{Certificate.lean} bridge ($1{,}488$ lines), kernel-verifying \texttt{f4\_300\_s4511\_unsat} (\texttt{by decide}, $956$ Lean steps, $6.03\,\text{s}$ user) and compiling/\texttt{\#eval}-checking \texttt{F4600s9736Cert} ($4{,}662$ Lean steps, $75.29\times$ pruning) across \textbf{$22{,}568$ Lean~4 lines} ($32/32$ \texttt{lake build} jobs). Finally, we isolate the two remaining open obstructions---Global Rank-$R$ D2(b) and the dense MQ/Fr\"oberg wall---pointing directly toward Paper~III (\emph{The Door}).
+\end{abstract}
+
+% =============================================================================
+\section{Introduction and Trilogy Context: \texorpdfstring{\emph{The Wall} $\to$ \emph{Its Map}}{The Wall -> Its Map}}
+\label{sec:intro}
+
+\subsection{From Paper~I's Empirical Frontier to Paper~II's Structural Map}
+In Paper~I (\emph{Don't Lie: Fast, Zero-Backtracking Constraint Solving with Machine-Checked Proofs in Lean~4}~\cite{gutierrez2026wall}, repo: \texttt{paper/dont\_lie\_paper.tex}, hereafter \textbf{Paper~I / \emph{The Wall}}), we constructed a zero-backtracking Rust solver for Monotone 1-in-3 SAT ($x_a + x_b + x_c = 1$) by iterating through four falsification-driven lenses: (1) local gadget peeling and bit-packed $\F$ RREF with quadratic annihilators, (2) divisor-2 Gomory--Chv\'atal cutting planes over $\Z$, (3) depth-1 Failed-Literal Elimination (FLE), and (4) 9-state Survey Propagation~\cite{mezard2002} with nogoods and WalkSAT polish. While that baseline resolved $140/140$ parity instances and $69/72$ ($95.8\%$) high-scale benchmarks in its original snapshot, three unsatisfiable $n \ge 600$ instances resisted it completely: a critical random instance \texttt{F1-600 (s0565)} ($n=600, m=376$) and two high-girth Schaefer-reduced 3-SAT instances \texttt{F4-600 (s8727)} and \texttt{F4-600 (s9736)} ($n=610, m=441$).
+
+\begin{openproblembox}{The Open Problem Posed in Paper~I (\emph{The Wall})}
+Prove unconditional super-polynomial size (or $\Omega(n)$ width/rank) lower bounds for the \emph{unified proof system} $\PiDL(d, R)$ combining bounded-degree $\F$ Polynomial Calculus with local gadget projection, bounded-rank Gomory--Chv\'atal Cutting Planes over $\Z$, and depth-1 Failed-Literal Elimination on high-girth random Monotone 1-in-3 SAT formulas near the critical threshold $\alpha_c \approx 0.6263$.
+\end{openproblembox}
+
+Paper~II (\emph{\textbf{Its Map}}) answers that challenge rigorously. Rather than assuming an overarching lower bound holds blindly, we subjected every piece of the conjectured barrier to adversarial falsification (via Z3 MILP, sparse $\F$ algebra, Rust trace dissection, and pure Lean~4 proof mechanization). That discipline yielded a dual payoff:
+\begin{enumerate}
+  \item \textbf{It falsified oversimplified conjectures and drew the exact theoretical map.} Naive single-coordinate Cutting Planes protection~\cite{buresh2006}, naive $L_\infty$ level-set bounds, global-only expansion criteria, and global $\mathrm{PC}_2(\F)$ sufficiency from expansion + girth alone were all cleanly \badgefalsified\ with concrete counterexamples. In their place stand sharp iff characterizations and machine-checked Lean~4 theorems: Hypertree Affine Hull (Lemma~A), $\Lambda^2$ Odd-Boundary Non-Isotropy IFF (\texttt{Lambda2Obstruction.lean}), Dual-$\phi$ IFF, and \textbf{Rainbow 3-Coloring Local Rank-$\infty$ Cutting Planes Immunity} (\texttt{DualPhiImmunity.lean} Section~11) across cyclic $\ghyp \ge 3$, $(9/5)$-expanding sub-hypergraphs.
+  \item \textbf{It broke the empirical Paper~I frontier.} Auditing \texttt{verifier.rs} against \texttt{algebra.rs} revealed that \emph{model} blindness for \texttt{verifier.rs} depth-1 FLE was itself \badgefalsified\ at $g=5$ and on \texttt{F4-600} via fixed-zero \texttt{F2Xor} $\to$ \texttt{SubstAnnihilator} $\to$ \texttt{Deg3TransitivityAnnihilator} chains plus an escalated probe budget. Incorporating those exact rules promoted \textbf{Rust Layer~2.8 to $72/72$ ($100.0\%$)} on the high-scale benchmark ($49$~SAT, $23$~UNSAT, $0$~unresolved in $7.898\,\text{s}$), and closing the Milestone~2 \texttt{Certificate.lean} bridge brought all $24$ Rust \texttt{ProofStep} rules inside pure Lean~4.
+\end{enumerate}
+
+\subsection{The Pocket Mental Model: Two Ghosts That Never Collide}
+Why can an unsatisfiable Monotone 1-in-3 SAT formula blind both $\F$ parity algebra and $\Z$ integer cutting planes simultaneously? Because each lens admits its own consistent ``ghost'' assignment:
+\begin{itemize}
+  \item \textbf{The $\F$ Ghost (Underdetermined Parity Space):} Near $\alpha_c \approx 0.6263 < 1$ (and even on \texttt{F4} at $\alpha \approx 0.723 < 1$), there are fewer clauses than variables ($m < n$). The raw linear system $x_a \oplus x_b \oplus x_c = 1$ has full row rank $m$ and nullity $k = n - m > 0$ (e.g., $k = 224$ on \texttt{F1-600} and $k = 169$ on \texttt{F4-600}). Thus $2^{n-m}$ assignments satisfy all linear parities; the contradiction lives solely in the forbidden $(1,1,1)$ state encoded by the quadratic annihilators $x_a x_b = 0$.
+  \item \textbf{The $\Z$ Ghost (The Uniform Fractional Point $x^* = \mathbf{1}/3$):} Over $\Q$, setting $x^*_i = 1/3$ for all $i$ satisfies every clause equality ($\frac{1}{3} + \frac{1}{3} + \frac{1}{3} = 1$), every box bound ($0 \le \frac{1}{3} \le 1$), every pairwise exclusion ($x_u + x_v \le 1$, since $\frac{2}{3} \le 1$), and every triangle clique cut ($x_a + x_b + x_c \le 1$). As long as the unidirectional $\F \to \Z$ bridge exports no new constant ($x_v = c$) or useful binary equivalence, Lens~2 cannot see any contradiction unless Cutting Planes separates $x^* = \mathbf{1}/3$.
+\end{itemize}
+
+\subsection{Architecture of \emph{Its Map}: Dependency DAG and Headline Phase Boundary}
+Figure~\ref{fig:d2a_phase} previews our flagship geometric map—the sharp D2(a) $(\beta, g_{\min})$ phase boundary and the Lean~4 Local Rank-$\infty$ Immunity region proved via Rainbow 3-Coloring—while the dependency diagram below summarizes how Lemmas~A, B, C, D1, and D2 interlock to characterize $\PiDL(d, R)$.
+
+\begin{center}
+\begin{tcolorbox}[colback=gray!3,colframe=gray!55!black,title=\textbf{Structural Map of $\PiDL(d, R)$ Blindness: Four-Lemma Dependency DAG},fonttitle=\small\bfseries,arc=3pt,boxrule=0.6pt]
+\centering
+\resizebox{0.98\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=0.65cm and 0.7cm,
+  hyp/.style={rectangle, rounded corners=3pt, draw=black!75, fill=gray!8, thick, align=center, inner sep=5pt, font=\footnotesize},
+  lem/.style={rectangle, rounded corners=3pt, draw=blue!65!black, fill=blue!4, thick, align=center, inner sep=5pt, font=\footnotesize},
+  thm/.style={rectangle, rounded corners=3pt, draw=teal!75!black, fill=teal!7, thick, align=center, inner sep=5pt, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.1mm]}, thick}
+]
+  \node[hyp] (H) {\textbf{High-Girth Expanding Monotone 1-in-3 SAT $F$}\\($\ghyp > M$, local $(r,\beta)$-vertex expansion, odd-boundary non-isotropy)};
+  \node[lem, below left=0.8cm and 1.2cm of H] (LA) {\textbf{Lemma A: Local Gadget Inertness}\\Hypertree Affine Hull \badgelean};
+  \node[lem, below=0.8cm of H] (LB) {\textbf{Lemma B: $\mathrm{PC}_2 / \mathrm{PC}_3$ Blindness}\\$\Lambda^2$ Odd-Boundary IFF \badgelean; $g=6$ $[A|A^\top]$ \badgefalsified\\$\mathrm{PC}_3$ $g=6$ wall \badgepy; $d=\Omega(n)$ \badgeopen};
+  \node[lem, below right=0.8cm and 1.2cm of H] (LD1) {\textbf{Lemma D1: $d=2$ Clique Inertness}\\$\omega(\Gexcl)=3$, $x^* = \mathbf{1}/3$ \badgelean};
+  \node[lem, below=0.75cm of LB] (LC) {\textbf{Lemma C: Bridge \& Depth-1 FLE}\\Root Mod~1 ($g\ge 4$) \& \texttt{algebra.rs} ($g\ge 5$) \badgeproved\\\texttt{verifier.rs} FLE at $g=5$, \texttt{F4-600} \badgefalsified; L2.8 $72/72$ \badgerust};
+  \node[lem, below=0.75cm of LD1] (LD2) {\textbf{Lemma D2: Bounded-Rank CP Immunity}\\Dual-$\phi$ IFF, Hypertree Rank-$\infty$, Hall-Flow $G\ge 1/8$ \badgelean\\Local D2(a) $\beta=9/5, g\ge 3$ Rank-$\infty$ (M1) \badgelean\\Global $|S|>r$ \& naive $L_\infty$ \badgefalsified; Rank-$R$ D2(b) \badgeopen};
+  \node[thm, below=0.75cm of LC, xshift=1.8cm] (MAIN) {\textbf{Exact Map of $\PiDL(d, R)$ \& Pure Lean~4 TCB}\\Sealed \texttt{Certificate.lean} ($25$ rules, $22{,}568$ Lean lines) \badgelean};
+
+  \draw[arr] (H) -- (LA);
+  \draw[arr] (H) -- (LB);
+  \draw[arr] (H) -- (LD1);
+  \draw[arr] (LA) -- (LC);
+  \draw[arr] (LB) -- (LC);
+  \draw[arr] (LD1) -- (LD2);
+  \draw[arr] (LC) -- (MAIN);
+  \draw[arr] (LD2) -- (MAIN);
+\end{tikzpicture}%
+}
+\end{tcolorbox}
+\end{center}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/open_problem_figures/paper2_fig1_d2a_phase_boundary.pdf}
+\caption{Sharp Local Lemma D2(a) $(\beta, g_{\min})$ phase boundary across $45$ grid cells ($1{,}617$ Z3-verified separating witnesses) and the Lean~4 Local Rank-$\infty$ Immunity region ($\beta \ge 9/5$, $\ghyp \ge 3$) proved via constructive Rainbow 3-Coloring (\texttt{expansion18\_rank\_inf\_immunity}, Section~\ref{sec:geometry}).}
+\label{fig:d2a_phase}
+\end{figure}
+
+\begin{remark}[Baseline Continuity Across Paper~I and Paper~II]
+Paper~I (\texttt{dont\_lie\_paper.tex}, Table~1) recorded an earlier Layer~2 snapshot ($46/72 = 44\mathrm{S}/2\mathrm{U}$ in $1.631\,\text{s}$) and Layer~2.8 pre-upgrade snapshot ($69/72 = 49\mathrm{S}/20\mathrm{U}$ in $5.951\,\text{s}$). Throughout Paper~II, we report the authoritative Phase~3--4 baseline from \texttt{reports/rust\_layer28\_comparison.md}: Layer~2 at $47/72$ ($44\mathrm{S}/3\mathrm{U}/25?$ in $2.145\,\text{s}$), Layer~2.5 at $61/72$ ($49\mathrm{S}/12\mathrm{U}/11?$ in $2.420\,\text{s}$), Layer~2.75 at $67/72$ ($49\mathrm{S}/18\mathrm{U}/5?$ in $1.415\,\text{s}$), and upgraded Layer~2.8 at \textbf{$72/72$ ($49\mathrm{S}/23\mathrm{U}/0?$ in $7.898\,\text{s}$)}.
+\end{remark}
+
+% =============================================================================
+\section{Preliminaries and Exact Formalization of \texorpdfstring{$\PiDL(d, R)$}{Pi\_DL(d, R)}}
+\label{sec:prelim}
+
+\subsection{Monotone 1-in-3 SAT, Hypergraph Girth, Expansion, and Odd Boundary}
+\begin{definition}[Monotone 1-in-3 SAT and Hypergraph Parameters]
+A Monotone 1-in-3 SAT formula $F = (V, \mathcal{C})$ consists of $n = |V|$ Boolean variables $x_0, \dots, x_{n-1} \in \{0, 1\}$ and $m = |\mathcal{C}|$ ordered ternary clauses $C = (a, b, c) \in V^3$, satisfied by $x : V \to \{0, 1\}$ iff $x_a + x_b + x_c = 1$ for every $C \in \mathcal{C}$. By Schaefer's dichotomy theorem~\cite{schaefer1978}, Monotone 1-in-3 SAT is NP-complete. On random 3-uniform hypergraphs $\mathcal{H}_3(n, m)$ with $m = \lfloor \alpha n \rfloor$, satisfiability undergoes a sharp phase transition at $\alpha_c \approx 0.6263$~\cite{raymond2007} (distinct from signed 1-in-3 SAT at $1/3$~\cite{achlioptas2001}).
+\begin{enumerate}
+  \item \textbf{Hypergraph vs.\ Bipartite Girth:} A Berge $k$-cycle ($k \ge 2$) is an alternating sequence $(v_0, C_0, v_1, \allowbreak C_1, \dots, \allowbreak v_{k-1}, C_{k-1}, v_0)$ of $k$ distinct vertices and $k$ distinct clauses with $v_i, v_{i+1} \in C_i$. The \emph{hypergraph girth} $\ghyp(F)$ is the minimum length $k$ of a Berge cycle ($\ghyp = \infty$ if $F$ is a forest of hypertrees); the bipartite variable--clause incidence graph has girth $\gbip(F) = 2\ghyp(F)$. In particular, $\ghyp \ge 3$ forbids two distinct clauses from sharing $\ge 2$ variables (\texttt{NoBerge2Cycle}), and $\ghyp \ge 4$ additionally forbids 3-clause triangles (\texttt{NoBerge3Cycle}).
+  \item \textbf{Vertex Expansion:} For a clause subset $S \subseteq \mathcal{C}$, let $V(S) \subseteq V$ denote its variable support. $F$ has $(r, \beta)$-\emph{local vertex expansion} if $|V(S')| \ge \beta |S'|$ for every nonempty $S' \subseteq \mathcal{C}$ with $|S'| \le r$.
+  \item \textbf{Odd Boundary:} For $S \subseteq \mathcal{C}$ with distinct-variable clauses, the \emph{odd boundary} $\dodd(S) \subseteq V$ is the set of variables occurring an odd number of times in $S$. When $S$ is a subformula with possible repeated literals, $\dodd(S)$ is defined by the mod-2 parity of total literal occurrences across $S$.
+\end{enumerate}
+\end{definition}
+
+\subsection{Exact Mapping from \texttt{verifier.rs} to \texorpdfstring{$\PiDL(d, R)$}{Pi\_DL(d, R)}}
+To avoid proving barriers for a strawman system, we pin $\PiDL(d, R)$ directly to the implemented Rust certificate checker \texttt{rust\_layer2/src/verifier.rs} (lines 56--178) and its exact 1-to-1 Lean~4 mirror \texttt{UnifiedProofStep} (\texttt{Certificate.lean}, lines 533--567). Every proof step belongs to one of five modules (Table~\ref{tab:pidl}).
+
+\begin{table}[!ht]
+\centering
+\caption{Exact 5-module formalization of $\PiDL(d, R)$ mapping all $24$ Rust \texttt{ProofStep} rules in \texttt{verifier.rs} (plus \texttt{.f2Contradiction} in Lean~4, totaling $25$ \texttt{UnifiedProofStep} constructors) to proof-complexity primitives.}
+\label{tab:pidl}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+\textbf{Module} & \textbf{\texttt{verifier.rs} \texttt{ProofStep} / Lean~4 Constructors} & \textbf{Proof-Complexity Characterization} \\
+\midrule
+\textbf{1. Lens~1 ($\F$ Core)} &
+\texttt{ClauseF2Axiom}, \texttt{F2Xor}, \texttt{ClauseAnnihilator}, \texttt{DupLiteralZero}, \texttt{TripleLiteralContradiction}, \texttt{EquivAnnihilatorZero}, \texttt{ConstOneAnnihilator}, \texttt{ConstZeroAnnihilator}, \texttt{SubstAnnihilator}, \texttt{ClauseMulAllZero}, \texttt{Deg3TransitivityAnnihilator}, \texttt{NegEquivClauseZero}, \texttt{UnitOneForcesZero}, \texttt{UnitTwoZerosForceOne}, \texttt{UnitAllZeroContradiction}, \texttt{UnitTwoOnesContradiction} (plus \texttt{.f2Contradiction}) &
+Fragment of $\mathrm{PC}_3(\F)$ over $I(F) = \langle x_a + x_b + x_c + 1,\ x_a x_b,\ x_b x_c,\ x_a x_c \rangle$. Generalized to $\mathrm{PC}_d(\F)$ with $d = o(n)$ in the lower-bound model. \\
+\midrule
+\textbf{2. Local Gadget Projection} &
+\texttt{LocalClusterF2Axiom} (\texttt{localClusterF2}) &
+Exhaustive $\{0,1\}$ truth-table projection of a local subcluster ($\le 4$ core boundary vars, $\le 8$ auxiliary vars per subcluster, plus verified root constants) onto a core $\F$-linear equation. \\
+\midrule
+\textbf{3. Depth-1 FLE} &
+\texttt{FailedLiteralElim} (\texttt{failedLiteralElim}) &
+Strictly non-recursive (depth-1) probe: assume $x_v = 1 - b$ plus verified root constants; if Module~1 derives $1=0$ (without nested FLE, \texttt{ConstZeroAnnihilator}, \texttt{LocalClusterF2Axiom}, or \texttt{Integer*}), deduce $x_v = b$ at root. \\
+\midrule
+\textbf{4. Unidirectional Bridge ($\F \to \Z$)} &
+\texttt{IntegerConstLift}, \texttt{IntegerEquivLift} &
+Lifts verified root $\F$ constants ($x_v = c$) to $x_v \le c, -x_v \le -c$ and root binary equivalences ($x_u \oplus x_v = 0$) to $x_u - x_v \le 0, x_v - x_u \le 0$. \textbf{Zero $\Z \to \F$ return rules.} \\
+\midrule
+\textbf{5. Lens~2 ($\Z$ Cutting Planes)} &
+\texttt{IntegerClauseLift}, \texttt{IntegerBoxBound}, \texttt{IntegerCut}, \texttt{IntegerContradiction} &
+Gomory--Chv\'atal Cutting Planes~\cite{cook1987} over $\Z$: nonnegative integer combinations, exact division by $d \ge 1$, RHS flooring, terminating in $0 \le -1$; bounded rank $R = o(n)$ (or $d=2$ clique cuts). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{proposition}[Module~1 $\subseteq \mathrm{PC}_3(\F)$ \badgeproved]
+\label{prop:mod1_pc3}
+Every rule in Module~1 of \texttt{verifier.rs} is simulated in Polynomial Calculus over $\F[x_0,\dots,x_{n-1}]/\langle x_i^2 - x_i \rangle$ at polynomial degree at most $3$.
+\end{proposition}
+\begin{proof}
+\texttt{ClauseF2Axiom}, \texttt{F2Xor}, and \texttt{NegEquivClauseZero} (adding $x_a + x_b + 1$ and $x_a + x_b + x_c + 1$ to obtain $x_c$) have degree $1$. \texttt{ClauseAnnihilator} ($x_a x_b$) is a degree-$2$ axiom. \texttt{EquivAnnihilatorZero} multiplies $x_u + x_v$ by $x_u$ (using $x_u^2 = x_u$) and adds $x_u x_v$ (degree $2$). \texttt{ClauseMulAllZero} multiplies $x_a + x_b + x_c + 1$ by $x_w$ and cancels $x_w x_a, x_w x_b, x_w x_c$ (degree $2$). \texttt{Deg3TransitivityAnnihilator} derives $x_w x_z = 0$ from $x_a + x_b + x_c + 1$, $x_w x_a$, $x_w x_b$, and $x_c x_z$ via the degree-$3$ identity
+\[
+x_w x_z (x_a + x_b + x_c + 1) + x_z(x_w x_a + x_w x_b) + x_w(x_c x_z) = x_w x_z.
+\]
+All \texttt{DupLiteralZero}, \texttt{TripleLiteralContradiction}, \texttt{ConstOneAnnihilator}, \texttt{ConstZeroAnnihilator}, \texttt{SubstAnnihilator}, and \texttt{Unit*} rules likewise require degree $\le 2$.
+\end{proof}
+
+\subsection{Empirical Frontier Anatomy: \texttt{F1} vs.\ \texttt{F4} (\texttt{frontier\_metrics.json})}
+Table~\ref{tab:frontier_anatomy} summarizes the structural invariants of the five frontier benchmarks from Paper~I. Random critical \texttt{F1} ($\alpha = 0.6267$) has a Poisson-like degree profile ($\mathrm{deg}_{\max} = 7$), zero root constants, and three raw binary equivalences. Schaefer-reduced high-girth 3-SAT \texttt{F4} ($\alpha \approx 0.723$) has $\ghyp = 4$ ($\gbip = 8$) and a strongly bimodal degree distribution: $89.2\%$--$89.3\%$ of variables are degree-$\le 2$ Schaefer helpers, while core variables reach degree $17$ ($t=300$) and $33$ ($t=600$). Every \texttt{F4} instance contains exactly one degenerate repeated-variable clause $(a, a, b)$ encoding the constant-$0$ anchor; excluding that single anchor, \emph{zero} non-degenerate degree-$\le 2$ clusters produce a new $\F$ equation on any of the five instances.
+
+\begin{table}[!ht]
+\centering
+\caption{Empirical frontier anatomy from \texttt{frontier\_metrics.json} (Phase~1--2 \texttt{1x}-budget FLE baseline vs.\ Phase~3 Z3 truth and Rust Layer~2.8 \texttt{--frontier-l28}).}
+\label{tab:frontier_anatomy}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrccrccr@{}}
+\toprule
+\textbf{Instance} & $n$ & $m$ & $\alpha$ & $\ghyp$ ($\gbip$) & $\F$ \textbf{Rank/Null} & \textbf{Non-Deg.\ Clust.} & \textbf{1x Unfixed FLE} & \textbf{Max Casc.} & $\omega(\Gexcl)$ ($K_4$) & \textbf{L2.8 Time} \\
+\midrule
+\texttt{F4-300 (s4511)} & 306 & 221 & 0.7222 & 4 (8) & 221 / 85 & \textbf{0} / 69 & 16 (2.63\%) & 73.53\% & 3 (0) & 0.0131\,s \\
+\texttt{F4-300 (s5520)} & 306 & 221 & 0.7222 & 4 (8) & 221 / 85 & \textbf{0} / 69 & 15 (2.47\%) & 61.76\% & 3 (0) & 0.0138\,s \\
+\texttt{F1-600 (s0565)} & 600 & 376 & 0.6267 & 2 (4) & 376 / 224 & \textbf{0} / 244 & 0 (0.00\%) & 8.00\% & 3 (0) & 0.4159\,s \\
+\texttt{F4-600 (s8727)} & 610 & 441 & 0.7230 & 4 (8) & 441 / 169 & \textbf{0} / 137 & 0 (0.00\%) & 7.70\% & 3 (0) & 0.5589\,s \\
+\texttt{F4-600 (s9736)} & 610 & 441 & 0.7230 & 4 (8) & 441 / 169 & \textbf{0} / 137 & 0 (0.00\%) & 7.38\% & 3 (0) & 0.5630\,s \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% =============================================================================
+\section{Algebraic Blindness: Hypertrees, \texorpdfstring{$\Lambda^2$}{Lambda2} Non-Isotropy, \texorpdfstring{$\mathrm{PC}_3$}{PC3}, and FLE}
+\label{sec:algebra}
+
+\subsection{Lemma~A: Hypertree Affine Hull Theorem \texorpdfstring{\badgelean}{[VERIFIED IN LEAN 4]}}
+Because a 1-in-3 clause $(a,b,c)$ forbids $(1,1,1)$ in addition to enforcing $x_a \oplus x_b \oplus x_c = 1$, a local gadget peeler (\texttt{LocalClusterF2Axiom}) might in principle discover new linear parity equations on a subcluster's boundary variables. Lemma~A rules this out completely whenever the subcluster is acyclic.
+
+\begin{theorem}[Lemma~A — Hypertree Affine Hull Theorem \badgelean]
+\label{thm:lemmaA}
+Let $C_S$ be any acyclic 3-uniform hypergraph (a forest of hypertrees with 3 distinct variables per clause), let $S_{\mathrm{1in3}}(C_S) \subseteq \{0,1\}^{V(C_S)}$ be its set of 1-in-3 assignments, and let $S_{\F}(C_S) = \{x \in \F^{V(C_S)} : x_a \oplus x_b \oplus x_c = 1 \ \forall (a,b,c) \in C_S\}$. Then
+\[
+\aff\big(S_{\mathrm{1in3}}(C_S)\big) = S_{\F}(C_S).
+\]
+Consequently, for any boundary $B \subseteq V(C_S)$, every $\F$-linear equation valid on $\pi_B(S_{\mathrm{1in3}}(C_S))$ lies in the linear span of raw clause parities of $C_S$ (and likewise under any single-literal restriction $x_v = b$, modulo degree-$2$ unit propagation). Whenever $\ghyp(F) > M$ (maximum clause count in a single \texttt{LocalClusterF2Axiom}), every \texttt{LocalClusterF2Axiom} equation is linearly redundant.
+\end{theorem}
+\begin{proof}[Proof Sketch and Lean~4 Formalization]
+By induction on the clause count $m$ of a connected hypertree $T$: for $m=1$, $\{(1,0,0), (0,1,0), (0,0,1)\}$ has affine dimension $2 = \dim S_{\F}(C)$. For $m \ge 2$, choose a maximum-depth pendant clause $C = (u, a, b)$ where $a, b$ are degree-1 leaves and $u$ connects to $T' = T \setminus \{C\}$. A top-down greedy assignment on $T'$ guarantees a solution $y^*$ with $y^*_u = 0$, admitting both extensions $(y^*, 1, 0)$ and $(y^*, 0, 1)$ whose $\F$-difference $e_a \oplus e_b \neq 0$ lies in $\ker(\pi_{V(T')})$, while every $y \in S_{\mathrm{1in3}}(T')$ extends to at least one solution of $T$. Rank--nullity gives $\dim \aff(S_{\mathrm{1in3}}(T)) \ge \dim S_{\F}(T') + 1 = \dim S_{\F}(T)$. Formalized in \texttt{BlindnessLemmas.lean} as \texttt{hypertree\_satisfiable\_with\_value} and \texttt{hypertree\_affine\_hull}.
+\end{proof}
+
+\subsection{Restriction-to-Refutation and Exact Quotient-Ring Equivalence}
+Once \texttt{LocalClusterF2Axiom} is eliminated by Lemma~A, deriving root constants or binary equivalences in $\mathrm{PC}_d(\F)$ reduces cleanly to refutation under $|\rho| \le 2$ restrictions \badgeproved:
+\begin{itemize}
+  \item Deriving $x_u + c = 0$ from $F$ restricts via $\rho = \{x_u \mapsto 1 - c\}$ to a $\mathrm{PC}_d(\F)$ refutation of $F|_{x_u = 1-c}$.
+  \item Deriving $x_u + x_w = 0$ ($u \neq w$) restricts via $\rho = \{x_u \mapsto 1, x_w \mapsto 0\}$ to a $\mathrm{PC}_d(\F)$ refutation of $F|_{x_u = 1, x_w = 0}$ (and anti-equivalences $x_u + x_w + 1 = 0$ restrict via $\{x_u \mapsto 0, x_w \mapsto 0\}$).
+\end{itemize}
+Moreover, whenever the linear parity system $L(F|_\rho)$ is consistent with nullity $k = n - \mathrm{rank}(L(F|_\rho))$ and free coordinates $Z = \{z_1, \dots, z_k\}$ ($x_v \equiv \ell_v(Z) \pmod{L(F|_\rho)}$), $\mathrm{PC}_d(\F)$ over $\F[x]/\langle x_i^2 - x_i \rangle$ is \textbf{exact-degree equivalent} (for every $d \ge 1$) to $\mathrm{PC}_d(\F)$ over $\F[Z]/\langle z_j^2 - z_j \rangle$ modulo the $m$ rank-1 quadratic axioms $q_C(Z) = \ell_{a_C}(Z)\ell_{b_C}(Z) = 0$ \badgeproved\ + \badgepy.
+
+\subsection{\texorpdfstring{$\mathrm{PC}_2(\F)$ and the $\Lambda^2$ Odd-Boundary Non-Isotropy IFF \badgelean}{PC2(F2) and the Lambda2 Odd-Boundary Non-Isotropy IFF [VERIFIED IN LEAN 4]}}
+Let $V = \mathrm{span}_{\F}\{z_1, \dots, z_k\}$ and let $\omega_C = \bar{\ell}_{a_C} \wedge \bar{\ell}_{b_C} \in \Lambda^2(V)$ be the degree-2 leading part of $q_C(Z)$ in the exterior algebra $\Lambda^*(V)$. In \texttt{pc2\_lambda2\_rigor\_results.json}, $\mathrm{PC}_2(\F)$ derives zero new linear equations and fails to refute \textbf{if and only if} $\ker(\omega) = \ker(q)$ (distinct from $\ker(\omega) = 0$); across all $9$ \texttt{F1} and \texttt{F4} benchmark runs, \texttt{deg1\_span\_dim == l2\_nullity - q\_nullity} holds exactly, with \texttt{PC2\_ref = False} on all $9$ entries.
+
+Dualizing from $\Lambda^2(V)$ to the homogeneous parity kernel $W = \ker(L(S)) \subseteq \F^n$ yields an exact graph-theoretic criterion. On every clause $C = (a,b,c) \in S$, define $\omega_C(z, z') = (z_a \wedge z'_b) \oplus (z_b \wedge z'_a)$ and $B_S(z, z') = \bigoplus_{C \in S} \omega_C(z, z')$.
+
+\begin{theorem}[Odd-Boundary Bilinear Identity \& Non-Isotropy IFF \badgeproved\ + \badgelean]
+\label{thm:lambda2_odd_bdy}
+For every subformula $S$ and any $z, z' \in \ker(L(S))$,
+\[
+B_S(z, z') \equiv \sum_{v \in \dodd(S)} z_v z'_v \pmod 2.
+\]
+Consequently, $\sum_{C \in S} \omega_C = 0$ on a subspace $W \subseteq \ker(L(S))$ \textbf{if and only if} the projection $\Pi_{\dodd(S)}(W)$ is totally isotropic with respect to the standard dot product on $\F^{\dodd(S)}$.
+\end{theorem}
+
+Theorem~\ref{thm:lambda2_odd_bdy} is completely mechanized in \texttt{Lambda2Obstruction.lean} ($522$ lines, $0$ \texttt{sorry}, $0$ Mathlib) via \texttt{odd\_boundary\_bilinear\_identity}, \texttt{odd\_boundary\_bilinear\_identity\_mod2}, \texttt{odd\_boundary\_even\_weight}, \texttt{sumOmega\_vanishes\_iff\_totally\_isotropic}, and \texttt{mem\_oddBoundary\_of\_allDistinctVars}. Combined with \texttt{extension\_lemma\_1\_8} (\texttt{BlindnessLemmas.lean}), it governs both local and restricted regimes:
+\begin{itemize}
+  \item \textbf{Local Expanding Regime \badgeproved\ + \badgepy:} Across $2{,}877$ random expanding hypergraphs ($\beta > 1.8$, $|T| \in [3, 12]$: $668$ at $g \ge 3$, $1{,}032$ at $g \ge 4$, $1{,}177$ at $g \ge 5$), \textbf{$0/2{,}877$} have \texttt{L2\_null > 0}. Adversarial maximization subject to \texttt{L2\_null > 0} hits sharp ratio ceilings $1.7500$ ($g=3$), $1.6667$ ($g=4$, $n=10, m=6$), and $1.6000$ ($g=5$, $n=18, m=11$).
+  \item \textbf{Restriction Invariance \badgefalsified\ ($g=4$) vs.\ \badgepy\ ($g \in \{5,6\}$):} At $g=4$ (\texttt{g4\_n60}), $|\rho| \in \{1, 2\}$ breaks invariance ($3/40$ and $12/40$ with active $L_2 > 0$; $2/40$ and $10/40$ beyond local; $1$ $\mathrm{PC}_2$ refutation). In contrast, across all $8$ rows of \texttt{g5\_n75}, \texttt{g5\_n90}, \texttt{g6\_n105}, and \texttt{g6\_n120} ($40$ probes/row $= 320$ total probes: $160$ at $|\rho|=1$ and $160$ at $|\rho|=2$), active $L_2$ and $\mathrm{PC}_2$ beyond local propagation are \textbf{$0/40$ on every row}.
+\end{itemize}
+
+\begin{falsificationbox}{Falsified Conjecture: Global Expansion + Girth + Boundary Distance $\nRightarrow \mathrm{PC}_2$ Blindness}
+\badgefalsified\ An explicit $g_{\mathrm{hyp}} = 6$ \textbf{self-dual $[A \mid A^\top]$ tree-coupled family} ($n = 5t, m = 4t, k = t$ for $t \in \{13, 17, 22, 26, 29, 37, 53\}$, \texttt{root\_consts = 0}, \texttt{root\_equiv\_pairs = 0}, \texttt{L2\_null = 2}) satisfies \texttt{min\_small\_ratio} $\in [1.8333, 2.0000]$ (and Z3 exact $\min |\dodd(S)| = 5$ for $|S| \ge 6$ at $t=17$), yet has \texttt{PC2\_new\_lin\_dim = 1} on all $7$ instances and \textbf{\texttt{PC2\_refuted = True} on all $5$ odd $t \in \{13, 17, 29, 37, 53\}$} (and \texttt{False} on even $t \in \{22, 26\}$). On all $14$ \texttt{alt\_form\_checks} across the $7$ instances, $\Pi_{\dodd(S)}(W)$ has dimension $t-1$ or $t$ with \texttt{nonzero\_pairs = 0} (total isotropy). Thus \textbf{Odd-Boundary Non-Isotropy} is the exact missing global hypothesis.
+\end{falsificationbox}
+
+\subsection{\texorpdfstring{$\mathrm{PC}_3(\F)$ Girth Wall, Minimal Support, and Sparse Markowitz \texttt{F4-600} \badgepy}{PC3(F2) Girth Wall, Minimal Support, and Sparse Markowitz F4-600 [VERIFIED IN PYTHON]}}
+Raising the degree cap from $d=2$ to $d=3$ exposes an acute girth-versus-density threshold in \texttt{pc3\_girth\_and\_support\_results.json}:
+\begin{enumerate}
+  \item \textbf{Matched-Density $g=6$ Blindness vs.\ $\alpha = 0.850$ Dense 2-Core:} At matched density ($n=120, \alpha=0.800$), $\mathrm{PC}_3(\F)$ refutes $4/4$ ($g=4$) and $4/4$ ($g=5$) instances, yet goes completely blind on \textbf{$4/4$ at $g=6$} (\texttt{avg\_nL3 = 0.0}, \texttt{avg\_alpha\_2core = 0.0}). At $(n=150, \alpha=0.7867)$, it refutes $4/4$ ($g=4$), $3/4$ ($g=5$), and \textbf{$0/4$ at $g=6$}. Only when density is pushed to $\alpha = 0.850$ ($n=120, m=102$) does a dense 2-core emerge (\texttt{avg\_alpha\_2core = 0.8387}), allowing $\mathrm{PC}_3$ to refute $3/3$ at $g=5$ and \textbf{$3/3$ at $g=6$} (\texttt{avg\_nL3 = 17.67}).
+  \item \textbf{Schaefer \texttt{F4} Sweep and $g=4$ Minimal Supports:} Across $12/12$ UNSAT \texttt{F4} instances ($n \in [62, 172]$, $g_{\mathrm{na}} = 4$), \texttt{PC2\_ref = False} and \texttt{PC3\_ref = True} (with $6/6$ raw Schaefer cores giving \texttt{src\_nL3} $\in [10, 29]$). Dissecting $g=4$ UNSAT formulas ($n \in \{54, 60, 72, 78\}$) shows every minimal $\mathrm{PC}_3$ refutation support $S_{\min,\mathrm{ref}}$ requires $|V|/|S| \le 1.3871$ ($1.3571$ at $n=54, 60$; $1.3871$ at $n=72, 78$), and even a single new linear equation ($S_{\min,\mathrm{lin1}}$) requires $|V|/|S| \le 1.5882 < 1.8$ ($1.5625, 1.5385, 1.5714, 1.5882$).
+  \item \textbf{Sparse Markowitz Quotient $\mathrm{PC}_3$ on \texttt{F4-600}:} Sparse Markowitz quotient $\mathrm{PC}_3$ matches dense $\mathrm{PC}_3$ $100\%$ on \texttt{F4-150.cnf}, \texttt{F4-300.cnf}, and \texttt{F4-300.opb}, and terminates cleanly on \texttt{F4-600} without refutation: \texttt{F4-600.cnf (s8727)} (\texttt{refuted=False, nL3=0, basis=72,012}, $0.2316\,\text{s}$), \texttt{F4-600.opb (s8727)} (\texttt{refuted=False, nL3=1} anchor-only, \texttt{basis=266,830}, $0.8451\,\text{s}$), and \texttt{F4-600.opb (s9736)} (\texttt{refuted=False, nL3=1}, \texttt{basis=259,626}, $1.3819\,\text{s}$).
+\end{enumerate}
+
+\subsection{Depth-1 FLE Separation: \texttt{algebra.rs} vs.\ \texttt{verifier.rs} \texorpdfstring{\badgeproved\ + \badgefalsified}{[PROVED] + [FALSIFIED]}}
+Auditing \texttt{module1\_fle\_cascade\_results.json} and \texttt{f4\_fle\_anatomy\_results.json} uncovered one of the sharpest discoveries of our investigation: a clean three-way separation between root Module~1, the Phase~2 baseline \texttt{algebra.rs} heuristic, and the \texttt{verifier.rs} proof checker.
+
+\begin{enumerate}
+  \item \textbf{Root Module~1 ($\ghyp \ge 4$) \badgeproved:} Whenever $\ghyp \ge 4$ and clean $L(F)$ is consistent, root Module~1 derives zero linear equations beyond $L(F)$ and zero annihilators outside $E(\Gexcl)$ ($0/5$ on all five frontier instances).
+  \item \textbf{Phase~2 Baseline \texttt{algebra.rs} Depth-1 FLE ($\ghyp \ge 5$) \badgeproved:} Prior to Layer~2.8, \texttt{algebra.rs} skipped fixed $w$ in \texttt{Deg3TransitivityAnnihilator} and restricted \texttt{sig\_by\_rhs} tails to \texttt{total\_bits >= 2}, yielding a sharp $g=4$ ($3/4$ UNSAT/dense solved) vs.\ $g \ge 5$ blindness threshold (\texttt{SeqFLE = 0} at $1\times$ budget on \texttt{F4-600}, \texttt{F1-600}, and all $5/5$ $g \in \{5,6\}$ expanders).
+  \item \textbf{\texttt{verifier.rs} Depth-1 FLE Blindness at $g=5$ and \texttt{F4-600} \badgefalsified\ + \badgerust:} Unlike the Phase~2 heuristic, \texttt{verifier.rs} permits \texttt{F2Xor} of two fixed zeros ($x_{a_1} = 0 \oplus x_{a_2} = 0 \implies x_{a_1} \oplus x_{a_2} = 0$) to trigger \texttt{SubstAnnihilator} on fixed variables and \texttt{Deg3TransitivityAnnihilator} on fixed $w$. On \texttt{g5\_expander\_deg3\_fle\_gadget}, \texttt{verifier.rs} refutes $x_0 = 1$ (\texttt{Subst=280, Deg3=425}) while baseline \texttt{algebra.rs} fails. On \texttt{g5\_dense\_n200\_m130} ($6{,}529{,}173$ connected subsets with expansion $\ge 13/7 = 1.8571$), baseline \texttt{algebra.rs} gets \textbf{$0/200$} refutations whereas \texttt{verifier.rs} gets \textbf{$4/200$} ($v \in \{27, 70, 85, 123\}$); at $g=6$ (\texttt{g6\_crit\_n220\_m138}, \texttt{g6\_dense\_n260\_m165}), \texttt{Deg3} fires in $200/220$ and $231/260$ probes with $0$ refutations. Most decisively, \texttt{verifier.rs} certifies both \texttt{F4-600 (s8727)} ($2$ FLE eliminations, $192{,}158$ steps) and \texttt{F4-600 (s9736)} ($1$ FLE elimination, $191{,}668$ steps).
+\end{enumerate}
+
+Causal ablation (\texttt{f4\_fle\_anatomy\_results.json}) pinpoints the exact transition: at $1\times$ probe budget ($7{,}072$ on \texttt{F4-600}, $6{,}032$ on \texttt{F1-600}), every rule toggle yields \texttt{unsat=False}. Under \texttt{verifier.rs} rules, \texttt{F4-600} flips to UNSAT at $16\times$ ($113{,}152$) and saturates at $32\times$ ($226{,}304$), while \texttt{F1-600} flips at $8\times$ ($48{,}256$) and saturates at $16\times$ ($96{,}512$). Removing \texttt{fixed\_w\_deg3} inflates probes from $2 \to 138$ on \texttt{s8727} and $1 \to 136$ on \texttt{s9736}. Figure~\ref{fig:algebraic_blindness} synthesizes all three algebraic barriers.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/open_problem_figures/paper2_fig2_algebraic_blindness.pdf}
+\caption{Algebraic Blindness Phase Diagram: (A) $\mathrm{PC}_2(\F)$ local $0/2{,}877$ expanding instances, restriction invariance at $g \in \{5,6\}$, and $g=6$ self-dual $[A \mid A^\top]$ counterexamples; (B) $\mathrm{PC}_3(\F)$ matched-density $g=6$ wall vs.\ $\alpha = 0.85$ dense 2-core and \texttt{F4-600} Sparse Markowitz; (C) \texttt{algebra.rs} vs.\ \texttt{verifier.rs} FLE separation and $1\times$--$64\times$ probe budget transition.}
+\label{fig:algebraic_blindness}
+\end{figure}
+
+% =============================================================================
+\section{Geometric Blindness: Cutting Planes and Rainbow 3-Coloring}
+\label{sec:geometry}
+
+When Lemma~C empties the unidirectional $\F \to \Z$ bridge, Lens~2 operates solely on the raw Monotone 1-in-3 polytope $P(F) = \{x \in [0, 1]^n : x_a + x_b + x_c = 1 \ \forall (a,b,c) \in F\}$.
+
+\subsection{Lemma~D1: Inertness of \texorpdfstring{$d=2$}{d=2} Clique Cuts \texorpdfstring{\badgelean}{[VERIFIED IN LEAN 4]}}
+\begin{theorem}[Lemma~D1 — $d=2$ Clique-Cut Inertness \badgelean]
+\label{thm:lemmaD1}
+If $\ghyp(F) \ge 4$ (\texttt{NoBerge2Cycle F} and \texttt{NoBerge3Cycle F}), then every triangle in the pairwise exclusion graph $\Gexcl$ is contained in a single clause (\texttt{triangle\_contained\_in\_clause}), $\Gexcl$ is $K_4$-free (\texttt{excl\_graph\_k4\_free}), $\omega(\Gexcl) \le 3$ (\texttt{excl\_clique\_length\_le\_three}), and $x^* = \mathbf{1}/3$ satisfies every clique inequality $\sum_{v \in K} x_v \le 1$ (\texttt{scaled\_uniform\_point\_satisfies\_clique\_cut} in \texttt{BlindnessLemmas.lean}).
+\end{theorem}
+
+\subsection{Falsification Atlas of Naive Protection and Geometric Bounds \texorpdfstring{\badgefalsified}{[FALSIFIED]}}
+To extend Lemma~D1 from clique cuts to general rank-1 and rank-$R$ Gomory--Chv\'atal cuts, we tested four candidate geometric techniques and falsified every one before discovering the Dual-$\phi$ and Rainbow 3-Coloring mechanisms (summarized visually in Figure~\ref{fig:falsification_lean}A):
+\begin{enumerate}
+  \item \textbf{Naive BO06 Single-Coordinate Protection ($1/3$ Asymmetry \& Wave Cancellation) \badgefalsified:} In 3-SAT, $x^* = \mathbf{1}/2$ sits in the interior of $x_a + x_b + x_c \ge 1$. For 1-in-3 equalities, pushing one coordinate to $0$ raises $(-e_u - e_v)^\top x^* = -2/3$ only to $-1/3 < 0 = \lceil -2/3 \rceil$, failing to protect against $-x_u - x_v \le -1$. Simultaneously, equality-coupled wave perturbations $f(t) = \frac{1}{3} + \frac{2}{3}(-\frac{1}{2})^t$ alternate signs across neighbors, allowing off-coordinate cancellation. On \texttt{F1\_n75\_m50\_g4}, single-coordinate wave points fail to protect $79/80$ negative-pair objectives while $P(F)$ itself protects $79/80$.
+  \item \textbf{Naive $L_\infty$ Level-Set Bound \badgefalsified:} Exact Z3 MILP solves (\texttt{cp\_dual\_phi\_results.json}) falsify the conjectured level-set bound $\Phi(u) \ge \int_0^{1/2} |\partial_1(S_\tau)|\,d\tau$ on $5/8$ \texttt{F1} \texttt{rem=1} scaling rows (e.g., $0.4 > 4/15$ at \texttt{F1\_n21\_m16\_g3}, $0.8333 > 1/2$ at \texttt{F1\_n75\_m50\_g4}, $0.7083 > 13/24$ at \texttt{F1\_n60\_m44\_g5}, $0.8485 > 19/33$ at \texttt{F1\_n80\_m56\_g5}) plus \texttt{F1\_n50\_m35\_g4} \texttt{rem=2} ($0.4375 > 13/48$) and \texttt{F4-150\_raw\_anchor} ($0.3333 > 1/6$).
+  \item \textbf{Global-Only ($|S| > r$) Expansion \badgefalsified:} Two explicit 3-regular-expander-minus-1-vertex constructions satisfy local expansion $2.25$ on $|S| \le 4$ and global ratio $> 1.51$, yet separate $x^* = \mathbf{1}/3$ with $G = 1/6 < 2/3$: at $g=5$ ($n=38, m=25$, global ratio $1.52$) and at $g=7$ ($n=65, m=43$, global ratio $1.5116$).
+  \item \textbf{2-Scale Aggregated $L_6$ LP Bound \badgefalsified:} In \texttt{cp\_d2a\_sharp\_bound\_results.json}, 1-scale $L_6$ closes $G \ge 2/3$, whereas 2-scale aggregated $L_6$ vertex inequalities leave an open LP gap for $a_0 = 1$ ($0/8$ closed, $\min G = 7/15$; $9/18$ for $a_0 = -2$).
+\end{enumerate}
+
+\subsection{Dual-\texorpdfstring{$\phi$}{phi} IFF, Hypertree Rank-\texorpdfstring{$\infty$}{infinity}, and Hall-Flow Bound \texorpdfstring{\badgelean}{[VERIFIED IN LEAN 4]}}
+Replace naive coordinate protection with LP strong duality directly on $P(F) = \{x \in [0,1]^n : Ax = \mathbf{1}\}$. For a multiplier vector $u \in (-1/2, 1/2]^m$, set $a_i = \mathrm{round}((A^\top u)_i)$ and $r_i = (A^\top u)_i - a_i = r_i^+ - r_i^-$ ($r_i^\pm \ge 0$), and define the Dual-$\phi$ gap
+\[
+G(u, a) := \sum_{i=1}^n \left(\frac{1}{3} r_i^+ + \frac{2}{3} r_i^-\right) \ge \sum_{i=1}^n \phi\big((A^\top u)_i\big), \qquad \phi(t) := \min\!\left(\frac{1}{3}\{t\},\ \frac{2}{3}(1 - \{t\})\right).
+\]
+In \texttt{DualPhiImmunity.lean} (integer-scaled via \texttt{phiScaled D t := min (t \% D) (2 * (D - t \% D))} $= 3D\phi(t/D)$), we formalize and verify:
+\begin{itemize}
+  \item \textbf{Dual-$\phi$ Necessary Condition \& Normalization:} \texttt{rank1\_cg\_cut\_sound}, \texttt{dual\_phi\_sum\_bound}, \texttt{dual\_phi\_necessary\_condition} (a rank-1 CG cut separates $\mathbf{1}/3$ only if $\sum a_i \bmod 3 \neq 0$ and $\sum_i \phi_{\mathrm{scaled}} < 2D$, i.e., $G < \tau(\sum a_i \bmod 3)$ with $\tau(1) = 2/3, \tau(2) = 1/3$), and \texttt{rank1\_cg\_normalize} (normalizing multipliers into $(-1/2, 1/2]^m$).
+  \item \textbf{Hypertree Rank-$\infty$ Immunity:} Using the inductive arbitrary-rank Cutting Planes closure \texttt{CPDerivable} (\texttt{cpDerivable\_sound}, \texttt{rank1\_cg\_cut\_cp\_derivable}), \texttt{hypertree\_balanced\_ensemble} constructs an exact $1/3$-marginal solution ensemble on any hypertree, proving \texttt{hypertree\_rank\_inf\_immunity}, \texttt{hypertree\_no\_one\_third\_separation}, and \texttt{hypertree\_no\_zero\_le\_neg\_one}.
+  \item \textbf{Unconditional Hall-Flow Bound:} Whenever every nonempty $S' \subseteq \mathrm{supp}(u)$ satisfies $|V(S')| \ge \beta |S'|$ ($\beta > 3/2$), combining \texttt{vertex\_Mv\_phiScaled\_bound} with a fractional \texttt{HallFlowCertificate} yields \texttt{hall\_flow\_l1\_phi\_bound} and \texttt{hall\_flow\_dual\_phi\_expansion}: $G(u, a) \ge \frac{2\beta - 3}{3(2\beta - 2)}$. Specializing to $\beta = 9/5$ yields \texttt{hall\_flow\_18\_expansion\_bound}: $G(u, a) \ge 1/8$.
+\end{itemize}
+
+\subsection{Sharp D2(a) Boundary and Rainbow 3-Coloring Local Rank-\texorpdfstring{$\infty$}{infinity} Immunity (M1) \texorpdfstring{\badgelean}{[VERIFIED IN LEAN 4]}}
+To bridge the gap between $G \ge 1/8$ and the non-separation thresholds $\tau(1) = 2/3, \tau(2) = 1/3$, we first mapped the empirical $(\beta, g_{\min})$ landscape across $45$ grid cells ($15$ values $\beta \in [1.40, 1.85] \times g_{\min} \in \{2, 3, 4\}$) in \texttt{cp\_d2a\_sharp\_bound\_results.json} ($1{,}312.74\,\text{s}$, Z3~\texttt{5.4.1}):
+\begin{itemize}
+  \item Across $1{,}617$ separating witnesses ($751$ at $g=2$, $808$ at $g=3$, $58$ at $g=4$), \textbf{all $9$ grid cells at $\beta \ge 1.76$ ($\beta \in \{44/25, 9/5, 37/20\} \times g_{\min} \in \{2,3,4\}$) recorded $0$ separating witnesses and $0$ timeouts}, with $\min G = 2/3$ (\texttt{rem=1}) and $1/3$ (\texttt{rem=2}).
+  \item Tight separating gadgets establish exact sharp empirical thresholds (\texttt{beta\_star\_observed}): $7/4 = 1.75$ for $g \ge 2$ and $g \ge 3$ (\texttt{rem=1}, \texttt{g3\_4\_7\_gadget}, $G=1/3$); $11/7 \approx 1.5714$ for $g \ge 2$ (\texttt{rem=2}, confirmed by exhaustive $8{,}300$-class $m=7$ check); $10/7 \approx 1.4286$ for $g \ge 3$ (\texttt{rem=2}); and $18/11 \approx 1.6364$ for $g \ge 4$ (\texttt{rem=1}), with \texttt{Gadget}$(m_2, m_2-1)$ converging $\uparrow 5/3$ ($13/8, 18/11, 23/14, 28/17$ with $G = 1/3 \dots 1/2$, and $0$ separations observed for $g \ge 4$ at $\beta \ge 1.65$).
+\end{itemize}
+
+In \texttt{DualPhiImmunity.lean} Sections~8--11 ($6{,}596$ total lines), we closed Local Lemma~D2(a) unconditionally at $\beta = 9/5, \ghyp \ge 3$---and in Milestone~1 upgraded it from rank-$1$ to \textbf{arbitrary Chv\'atal rank $R \in \mathbb{N}$}:
+
+\begin{theorem}[Constructive Rainbow 3-Coloring \& Local Rank-$\infty$ CP Immunity (M1) \badgelean]
+\label{thm:m1_rank_inf}
+Let $S$ be a duplicate-free Monotone 1-in-3 formula with distinct variables per clause (\texttt{AllDistinctVars S}), no Berge 2-cycles (\texttt{NoBerge2Cycle S}, i.e.\ $\ghyp(S) \ge 3$), and all-subsets vertex expansion $|V(S')| \ge \frac{9}{5} |S'|$ for every nonempty $S' \subseteq S$. Then:
+\begin{enumerate}
+  \item \textbf{Rainbow 3-Colorability (\texttt{rainbow\_three\_coloring\_18}):} Via leaf/degree-2 peeling and constructive subcubic $K_4$-free 3-colorability (\texttt{subcubic\_no\_k4\_three\_colorable}), $S$ admits a coloring $\chi : \mathbb{N} \to \mathrm{Fin}\,3$ such that every clause of $S$ contains all three colors.
+  \item \textbf{Balanced 3-Solution Ensemble (\texttt{rainbow\_balanced\_ensemble}):} The three color-class indicators $\chi_k(v) := \mathbf{1}[\chi(v) = k]$ ($k \in \{0, 1, 2\}$) form a nonempty ensemble of genuine 1-in-3 satisfying assignments of $S$ whose coordinate averages equal $1/3$ identically.
+  \item \textbf{Local Rank-$\infty$ CP Immunity (\texttt{expansion18\_rank\_inf\_immunity}):} For \emph{every} Cutting Planes inequality derivable at \emph{any} Chv\'atal rank $R \in \mathbb{N}$ (\texttt{CPDerivable S n ineq}), $x^* = \mathbf{1}/3$ satisfies \texttt{ineq} (\texttt{expansion18\_no\_one\_third\_separation}), and neither $0 \le \mathrm{rhs}$ ($\mathrm{rhs} < 0$) nor $0 \le -1$ is derivable (\texttt{expansion18\_no\_integer\_contradiction}, \texttt{expansion18\_no\_zero\_le\_neg\_one}).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:m1_rank_inf} strictly generalizes \texttt{hypertree\_rank\_inf\_immunity} from acyclic formulas to cyclic $\ghyp \ge 3$, $(9/5)$-expanding sub-hypergraphs. \begin{sloppypar}All eight Section~11 theorems (\texttt{balanced\_ensemble\_rank\_inf\_immunity}, \texttt{rainbow\_balanced\_ensemble}, \texttt{rainbow\_rank\_inf\_immunity}, \texttt{expansion18\_rank\_inf\_immunity}, \texttt{expansion18\_no\_one\_third\_separation}, \texttt{expansion18\_no\_integer\_contradiction}, \texttt{expansion18\_no\_zero\_le\_neg\_one}, and the \texttt{BlindnessLemmas.\allowbreak Expansion18} bridge \texttt{expansion18\_\allowbreak pred\_rank\_inf\_immunity}) pass \texttt{\#print axioms} cleanly (\texttt{[propext,} \texttt{Classical.choice,} \texttt{Quot.sound]}, with \texttt{rainbow\_balanced\_ensemble} using only \texttt{[propext,} \texttt{Quot.sound]}), and were instantiated non-vacuously on the cyclic $g_{\mathrm{hyp}} = 3$ witness \texttt{[(0,1,2), (2,3,4), (4,5,0)]}.\end{sloppypar}
+
+% =============================================================================
+\section{Rust Layer~2.8 (\texorpdfstring{$72/72$}{72/72}) and Pure Lean~4 Verification Ledger}
+\label{sec:rust_lean}
+
+\subsection{Rust Layer~2.8 Performance \texorpdfstring{\badgerust}{[VERIFIED IN RUST]}}
+Armed with the causal diagnosis from Section~\ref{sec:algebra}, upgrading \texttt{rust\_layer2/} (\texttt{algebra.rs}: \texttt{max\_rounds = 32usize.min(n + 2)}, \texttt{sig\_by\_rhs} for \texttt{total\_bits >= 1}, \texttt{Deg3TransitivityAnnihilator} without the \texttt{fixed[w]} guard, \texttt{run\_root\_failed\_literal\_elim\_with\_budget}; \texttt{cutting\_planes.rs}: \texttt{int\_row\_offset}; \texttt{solver\_v25.rs}: escalated FLE fallback + CP rollback) closed every remaining benchmark:
+\begin{itemize}
+  \item \textbf{Unit Tests \& Parity ($140/140$):} \texttt{cargo test} passes $11/11$ ($0$ warnings); on the $140$-instance parity suite ($n \in \{15,30,60\}$, $101\mathrm{S}/39\mathrm{U}$), L2 ($0.0121\,\text{s}$), L2.5 ($0.0113\,\text{s}$), L2.75 ($0.0166\,\text{s}$), and L2.8 ($0.1438\,\text{s}$) all achieve $140/140$ with $0$ unresolved, $0$ false claims, and $0$ overflows.
+  \item \textbf{High-Scale $72$-Instance Suite ($72/72 = 100.0\%$):} Layer~2.8 resolves all $49$ SAT and $23$ UNSAT instances in $7.898\,\text{s}$ total ($0$ false claims, $0$ overflows), with mean $n=600$ runtimes of $0.0012\,\text{s}$ (\texttt{F3\_U}), $0.0082\,\text{s}$ (\texttt{F5}), $0.2181\,\text{s}$ (\texttt{F1}), $0.2331\,\text{s}$ (\texttt{F2}), $0.3810\,\text{s}$ (\texttt{F3\_S}), and $0.4088\,\text{s}$ (\texttt{F4}), alongside $18/18$ on \texttt{generate\_f6\_suite(20261125)} ($9\mathrm{S}/9\mathrm{U}/0?$) and $5/5$ \texttt{--frontier-l28} \texttt{VERIFIED\_UNSAT}.
+\end{itemize}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/open_problem_figures/paper2_fig3_layer28_and_pruning.pdf}
+\caption{Rust Layer~2.8 Progression and Backward-Cone Pruning: (A) Progression across the $72$-instance high-scale suite from Layer~2 ($47/72$) to Layer~2.8 ($72/72$, $100.0\%$) and $n=600$ family runtimes; (B) Log-scale step compression across Phase~1--2 kernel certificates (\texttt{Tseitin-610}, \texttt{PHP-637}, \texttt{Hybrid-783}) and Layer~2.8 FLE certificates ($19.6\times$--$75.29\times$).}
+\label{fig:layer28_pruning}
+\end{figure}
+
+\subsection{Backward-Cone Pruning and Sealed M2 \texttt{Certificate.lean} Bridge \texorpdfstring{\badgelean}{[VERIFIED IN LEAN 4]}}
+Raw Layer~2.8 FLE traces on $n \ge 600$ reach $136{,}223$--$413{,}421$ combined root + subproof steps. Backward-cone pruning over linear lemmas, annihilator pairs, and depth-1 subproofs (\texttt{f4\_fle\_anatomy\_results.json}) compresses them to $< 7{,}000$ steps (Figure~\ref{fig:layer28_pruning}B): \texttt{F4-600 (s8727)} drops $413{,}421 \to 6{,}833$ (\textbf{$60.5\times$}), \texttt{F4-600 (s9736)} drops $350{,}857 \to 4{,}660$ (\textbf{$75.29\times$}), and \texttt{F1-600 (s0565)} drops $136{,}223 \to 6{,}950$ (\textbf{$19.6\times$}).
+
+In Milestone~2, we closed all three logged gaps between Rust Layer~2.8 and Lean~4 in \texttt{Certificate.lean} ($1{,}488$ lines, zero Mathlib, zero \texttt{sorry}, zero custom axioms). Unlike standard CDCL solvers such as CaDiCaL~\cite{biere2024cadical}, XOR-enhanced SAT solvers such as CryptoMiniSat~\cite{soos2009}, or pseudo-Boolean cutting-planes engines~\cite{elffers2018} backed by external proof-logging checkers~\cite{gocht2022}, our pipeline checks unified $\F$-parity, depth-1 FLE, and $\Z$-cutting-planes certificates directly inside pure Lean~4:
+\begin{enumerate}
+  \item \textbf{Canonicalized Annihilator Store (\texttt{annMap}):} \texttt{VerifierState} tracks \texttt{annMap : PosMap (PosMap (Nat × Nat))} indexed by \texttt{canonPair u v}, with \texttt{hasAnn\_sound} and \texttt{All\_setAnn} maintaining \texttt{AnnihilatorHolds} inside \texttt{StateSound}.
+  \item \textbf{Complete $25$-Constructor \texttt{UnifiedProofStep} \& Depth-1 \texttt{failedLiteralElim}:} Mirrors all $24$ Rust \texttt{ProofStep} rules plus \texttt{.f2Contradiction}. Non-recursive \texttt{checkSubStep} verifies depth-1 Module-1 subproofs seeded with $\langle$\texttt{[v], !forcedVal}$\rangle$ and verified \texttt{rootConstRefs}, returning \texttt{none} on nested \texttt{failedLiteralElim}, \texttt{constZeroAnnihilator}, \texttt{localClusterF2}, and all $6$ \texttt{integer*} rules; \texttt{unified\_certificate\_sound} remains proved end-to-end. \texttt{Examples.lean} ($251$ lines) adds $3$ new \texttt{by decide} theorems (\texttt{annihilator\_rules\_unsat}, \texttt{neg\_equiv\_two\_ones\_unsat}, \texttt{fle\_rule\_unsat}) exercising all $11$ new rules.
+  \item \textbf{\texttt{PosMap.set} Fuel $20$ \& Exported \texttt{F4} Certificates (\texttt{export\_f4\_certs.py}, $616$ lines):} Raising \texttt{setAux 20} extends trie coverage to keys $< 2^{19} = 524{,}288$ (with a benign soundness-preserving no-op ceiling at $\ge 2^{19}$). \texttt{F4300s4511Cert.lean} ($1{,}211$ lines; $14{,}403$ raw root $\to 954$ pruned $\to 956$ Lean steps, $1$ FLE) is kernel-verified via \texttt{by decide} in \texttt{VerifyBridge.lean} (\texttt{f4\_300\_s4511\_unsat}, $6.03\,\text{s}$ user / $36.21\,\text{s}$ real). \texttt{F4600s9736Cert.lean} ($5{,}189$ lines; $350{,}857$ raw combined $\to 4{,}660$ pruned [$75.29\times$] $\to 4{,}662$ Lean steps, $1$ FLE on $v=262$) compiles and typechecks inside \texttt{lake build}, evaluates to \texttt{true} under Lean \texttt{\#eval verifyCertificate} in $0.32\,\text{s}$ user, and passes 1:1 OPB/JSON/AST replay; pure-kernel \texttt{by decide} reduction exceeds $120\,\text{s}$ standalone ($>180\,\text{s}$ in bridge) and is documented honestly under the Milestone~2 Kernel-Timing Fallback.
+\end{enumerate}
+
+\begin{table}[!ht]
+\centering
+\caption{Complete Pure Lean~\texttt{4.36.0} Verification Ledger (\texttt{32/32} \texttt{lake build} jobs, $0$ errors/warnings/\texttt{sorry}/Mathlib/\texttt{Float}/\texttt{native\_decide}/custom axioms). Total: \textbf{$22{,}568$ Lean~4 lines} across $15$ \texttt{.lean} files ($22{,}559$ inside \texttt{Monotone1in3Layer3/} shown in Figure~\ref{fig:falsification_lean}B plus $9$ lines in root \texttt{Monotone1in3Layer3.lean}), and $23{,}184$ lines including \texttt{export\_f4\_certs.py}.}
+\label{tab:lean_ledger}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{File} & \textbf{Role / Key Formalized Theorems} & \textbf{Lines} & \textbf{Verification / Axiom Status} \\
+\midrule
+\texttt{Monotone1in3Layer3.lean} & Root import manifest & 9 & \badgelean\ (\texttt{32/32} jobs) \\
+\texttt{Semantics.lean} & Clause $\F/\Z$ \& unit-collapse projections & 136 & \badgelean\ (zero axioms) \\
+\texttt{F2AndGadgets.lean} & \texttt{f2\_xor\_reduce\_sound}, \texttt{local\_cluster\_f2\_sound} & 113 & \badgelean\ (zero axioms) \\
+\texttt{CuttingPlanes.lean} & \texttt{gomory\_chvatal\_cut\_sound}, \texttt{integer\_contradiction\_sound} & 222 & \badgelean\ (zero axioms) \\
+\texttt{Certificate.lean} (M2) & $25$-ctor \texttt{UnifiedProofStep}, \texttt{annMap}, \texttt{unified\_certificate\_sound} & 1,488 & \badgelean\ (\texttt{\#print axioms} clean) \\
+\texttt{Examples.lean} (M2) & $6$ \texttt{by decide} unit theorems (incl.\ $11$ new M2 rules) & 251 & \badgelean\ (\texttt{by decide}) \\
+\texttt{BlindnessLemmas.lean} & Lemma~D1, Lemma~A (\texttt{hypertree\_affine\_hull}), \texttt{extension\_lemma\_1\_8} & 1,216 & \badgelean\ (\texttt{\#print axioms} clean) \\
+\texttt{Lambda2Obstruction.lean} & \texttt{odd\_boundary\_bilinear\_identity}, \texttt{sumOmega\_vanishes\_iff\_...} & 522 & \badgelean\ (\texttt{\#print axioms} clean) \\
+\texttt{DualPhiImmunity.lean} (M1) & Sec~1--11: Dual-$\phi$, Brooks, Rainbow, \texttt{expansion18\_rank\_inf\_immunity} & 6,596 & \badgelean\ (\texttt{\#print axioms} clean) \\
+\midrule
+\textbf{Core Subtotal} & \textbf{Root + 8 core modules} & \textbf{10,553} & \textbf{($10{,}544$ inside \texttt{Monotone1in3Layer3/})} \\
+\midrule
+\texttt{Tseitin610Cert.lean} & \texttt{F3-600} ($n=610, m=433$, $3{,}780 \to 626$ steps) & 1,086 & Kernel \texttt{by decide} \\
+\texttt{Pigeonhole637Cert.lean} & \texttt{PHP9\_10} ($n=637, m=556$, $9{,}936 \to 1{,}914$ steps) & 2,515 & Kernel \texttt{by decide} \\
+\texttt{HybridF2Z600Cert.lean} & \texttt{F6-600} ($n=783, m=580$, $11{,}629 \to 1{,}329$ steps) & 1,946 & Kernel \texttt{by decide} \\
+\texttt{F4300s4511Cert.lean} (M2) & \texttt{F4-300 s4511} ($n=306, m=221$, $956$ Lean steps) & 1,211 & Kernel \texttt{by decide} ($6.03\,\text{s}$ user) \\
+\texttt{F4600s9736Cert.lean} (M2) & \texttt{F4-600 s9736} ($n=610, m=441$, $4{,}662$ Lean steps) & 5,189 & \texttt{lake build} + \texttt{\#eval true} ($0.32\,\text{s}$) + replay \\
+\texttt{VerifyBridge.lean} (M2) & \texttt{tseitin\_610}, \texttt{php\_637}, \texttt{hybrid\_f2\_z\_783}, \texttt{f4\_300\_s4511} & 68 & \badgelean\ (\texttt{\#print axioms} clean) \\
+\midrule
+\textbf{GeneratedCerts Subtotal} & \textbf{6 files in \texttt{GeneratedCerts/}} & \textbf{12,015} & \textbf{Total Lean~4: $22{,}568$ ($15$ files)} \\
+\texttt{export\_f4\_certs.py} (M2) & Python F4 certificate exporter \& AST replay validator & 616 & \badgepy\ (Grand total: $23{,}184$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{../reports/open_problem_figures/paper2_fig4_falsification_and_lean.pdf}
+\caption{Dual-$\phi$ Falsification Atlas and Pure Lean~4 Verification Ledger: (A) Monotonic growth of $\min G$ across \texttt{F1} scaling rows vs.\ $5/8$ falsified naive $L_\infty$ bounds and the two global-only $g=5,7$ ($G=1/6$) counterexamples; (B) The $22{,}559$-line \texttt{Monotone1in3Layer3/} codebase ($22{,}568$ total Lean~4 lines with root manifest) compiled with zero Mathlib and zero \texttt{sorry}.}
+\label{fig:falsification_lean}
+\end{figure}
+
+% =============================================================================
+\section{Honest Open Frontiers and Preview of Paper~III (\emph{The Door})}
+\label{sec:frontiers}
+
+Rigorous proof complexity requires delineating where our barriers stop and why. Table~\ref{tab:stronger_systems} situates $\PiDL(d, R)$ against four stronger proof systems whose lower bounds remain open on constant-width random 3-CNFs or Monotone 1-in-3 SAT.
+
+\begin{table}[!ht]
+\centering
+\caption{Why $\PiDL(d, R)$ is the exact tractable frontier relative to classical open proof-complexity systems.}
+\label{tab:stronger_systems}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{6.5cm}@{}}
+\toprule
+\textbf{Stronger Proof System} & \textbf{Relaxation Beyond $\PiDL(d, R)$} & \textbf{Known Proof-Complexity Status} \\
+\midrule
+\textbf{Unbounded-Rank Cutting Planes} & Removes the $R = o(n)$ rank cap on Lens~2. & Exponential size lower bounds hold for random $\Theta(\log n)$-CNFs~\cite{hrubes2017,fleming2022}, but remain \textbf{open} for constant-width random 3-CNFs / 1-in-3 SAT. \\
+\textbf{Bidirectional $\mathrm{Res}(\mathrm{lin}_{\F})$ / $\mathrm{Res}(\mathrm{lin}_{\Z})$} & Permits arbitrary $\Z$-cuts to feed back into $\F$ equations. & Tree-like and restricted dag-like lower bounds are known~\cite{itsykson2020,part2020}; general dag-like lower bounds remain \textbf{open}. \\
+\textbf{Stabbing Planes (SP)} & Replaces depth-1 FLE with recursive integer hyperplane branching. & Introduced in~\cite{beame2018}; refutes Tseitin in quasipolynomial size; superpolynomial lower bounds remain \textbf{open}. \\
+\textbf{Recursive FLE Hierarchy $\mathcal{U}_k$} & Allows arbitrary nesting depth $k$ in FLE. & Matches Kullmann's $\mathcal{U}_k$ hierarchy~\cite{kullmann1999}; unbounded $k$ simulates tree-like Resolution~\cite{bensasson2001}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Inside $\PiDL(d, R)$ itself, two crisp mathematical gaps remain honestly marked \badgeopen:
+\begin{enumerate}
+  \item \textbf{Global Iterated Rank-$R$ D2(b) \& Tightening $\beta_*(g)$ \badgeopen:} Theorem~\ref{thm:m1_rank_inf} proves Rank-$\infty$ CP immunity for every \emph{local} $(9/5)$-expanding $\ghyp \ge 3$ sub-hypergraph. Extending this to a multi-round iterated rank-$R$ equality-polytope induction on full global formulas $F$ (for $R = \Omega(n)$) and tightening the Lean-verified threshold from $\beta = 9/5$ down toward the sharp observed gadgets $\beta_*(3) = 7/4$ and $\beta_*(4) = 5/3$ remain open.
+  \item \textbf{Dense MQ / Fr\"oberg Wall for $\mathrm{PC}_d(\F)$ at $d = \Omega(n)$ \badgeopen:} In the quotient ring $\F[Z]$, a dense 2-core above $\alpha_c$ produces $m \approx 1.676 k$ rank-1 quadratic equations; proving $\Omega(n)$ degree lower bounds here faces the semi-regularity / Fr\"oberg wall beyond non-binomial methods~\cite{bensasson1999,alekhnovich2001,razborov1998}.
+\end{enumerate}
+
+\paragraph{Preview of Paper~III (\emph{The Door}).}
+The map drawn in Paper~II is not only a catalog of barriers—it is an exact architectural blueprint for escaping them. \emph{Its Map} shows that unidirectional, shallow-probe solvers stall precisely when (a) local degree-$\le 2$ clusters are acyclic (Lemma~A), (b) $\mathrm{PC}_2$ odd boundaries are non-isotropic (Theorem~\ref{thm:lambda2_odd_bdy}), (c) depth-1 FLE lacks multi-variable coupling beyond $g \ge 6$, and (d) $\F$ exports nothing to break $x^* = \mathbf{1}/3$ (Theorem~\ref{thm:m1_rank_inf}). Crossing those thresholds requires controlled bidirectional coupling and multi-variable structural decomposition beyond $\PiDL(d, R)$—the subject of \textbf{Paper~III (\emph{The Door})}.
+
+\paragraph{Complete 1-to-1 Verification Ledger.}
+Table~\ref{tab:master_ledger} consolidates every claim, theorem, falsification, and open obstruction across the entire investigation.
+
+\begin{table}[!ht]
+\centering
+\caption{Complete 1-to-1 Status Ledger audited against \texttt{VERIFICATION\_SUMMARY.md}, \texttt{rust\_layer28\_comparison.md}, and the six verified JSON artifacts.}
+\label{tab:master_ledger}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{7.4cm}@{}}
+\toprule
+\textbf{Component / Claim} & \textbf{Status} & \textbf{Authoritative Evidence} \\
+\midrule
+Module~1 $\subseteq \mathrm{PC}_3(\F)$ & \badgeproved & Algebraic simulation of all $16$ Lens-1 rules at degree $\le 3$ (Prop.~\ref{prop:mod1_pc3}). \\
+Lemma~A (Hypertree Affine Hull) & \badgelean & \texttt{hypertree\_affine\_hull} in \texttt{BlindnessLemmas.lean} ($1{,}216$ lines). \\
+$1.8$ Extension Lemma & \badgelean & \texttt{extension\_lemma\_1\_8} in \texttt{BlindnessLemmas.lean}. \\
+Lemma~D1 ($d=2$ Clique-Cut Inertness) & \badgelean & \texttt{excl\_graph\_k4\_free}, \texttt{scaled\_uniform\_point\_satisfies\_clique\_cut}. \\
+Restriction Reduction \& $\F[x] \equiv \F[Z]$ & \badgeproved\ + \badgepy & Constants $\to$ $1$-lit, equivs $\to$ $2$-lit; exact quotient equivalence $\forall d \ge 1$. \\
+$\mathrm{PC}_2(\F)$ $\Lambda^2$ Odd-Boundary IFF & \badgeproved\ + \badgepy\ + \badgelean & \texttt{odd\_boundary\_bilinear\_identity}, \texttt{sumOmega\_vanishes\_iff\_totally\_isotropic} (\texttt{Lambda2Obstruction.lean}, $522$ lines); $0/2{,}877$ expanding \texttt{L2\_null > 0}; $0/40$ across $8$ $g\ge 5$ restriction rows. \\
+Global $\mathrm{PC}_2$ from Expansion+$g\ge 5$ Alone & \badgefalsified & $g=6$ self-dual $[A \mid A^\top]$ ($t=13..53$): $5/5$ odd $t$ refuted, $0$ nonzero alt-form pairs. \\
+$\mathrm{PC}_3(\F)$ Girth Wall \& Sparse \texttt{F4-600} & \badgepy & $0/8$ matched-density $g=6$ refuted vs.\ $3/3$ at $\alpha=0.850$; $12/12$ \texttt{F4} UNSAT; $0/3$ \texttt{F4-600} Sparse Markowitz ($<1.4\,\text{s}$). \\
+Root Mod~1 ($g\ge 4$) \& baseline \texttt{algebra.rs} ($g\ge 5$) & \badgeproved\ + \badgepy & Root Mod~1 blind for $g\ge 4$; pre-L2.8 \texttt{algebra.rs} FLE blind at $g\ge 5$ (\texttt{SeqFLE = 0}). \\
+\texttt{verifier.rs} FLE Blindness ($g=5$, \texttt{F4-600}) & \badgefalsified\ + \badgepy\ + \badgerust & \texttt{g5\_dense} $4/200$ vs.\ $0/200$; \texttt{F4-600 s8727} ($2$ elims), \texttt{s9736} ($1$ elim); Layer~2.8 $72/72$ ($7.898\,\text{s}$), $140/140$ parity, $18/18$ \texttt{F6}, $5/5$ \texttt{--frontier-l28}, $11/11$ \texttt{cargo test}. \\
+Naive BO06, $L_\infty$, Global $|S|>r$, 2-Scale $L_6$ & \badgefalsified & $79/80$ BO06 failures; $5/8$ \texttt{F1} $L_\infty$ violations; $g=5,7$ ($G=1/6$) global-only falsifiers; $0/8$ $L_6$ ($a_0=1$). \\
+Dual-$\phi$ IFF, Hypertree Rank-$\infty$, Hall-Flow & \badgelean & \texttt{DualPhiImmunity.lean} Sec~1--7 ($G \ge 1/8$ at $\beta = 9/5$, \texttt{hypertree\_rank\_inf\_immunity}). \\
+Sharp D2(a) Sweep \& Rainbow Threshold ($\beta=9/5$) & \badgepy\ + \badgelean & $45$ grid rows, $1{,}617$ witnesses, $0/9$ separating at $\beta \ge 1.76$; \texttt{rainbow\_three\_coloring\_18}, \texttt{expansion18\_exact\_threshold}. \\
+\textbf{M1:} Local Rank-$\infty$ CP Immunity ($g\ge 3, \beta=9/5$) & \badgelean & \texttt{DualPhiImmunity.lean} Sec~11 ($6{,}596$ lines): \texttt{rainbow\_balanced\_ensemble}, \texttt{expansion18\_rank\_inf\_immunity}, \texttt{expansion18\_no\_zero\_le\_neg\_one}. \\
+\textbf{M2:} Closed $25$-Rule Bridge \& \texttt{F4} Certs & \badgelean\ + \badgepy & \texttt{Certificate.lean} ($1{,}488$ lines), \texttt{Examples.lean} ($251$), \texttt{f4\_300\_s4511\_unsat} (\texttt{by decide} $6.03\,\text{s}$), \texttt{F4600s9736Cert} ($4{,}662$ Lean steps, \texttt{\#eval} $0.32\,\text{s}$, $75.29\times$ pruning); $22{,}568$ Lean lines ($32/32$ jobs). \\
+Global Rank-$R$ D2(b) \& Dense MQ/Fr\"oberg Wall & \badgeopen & Multi-round global CP induction, $\beta_*(g)$ below $9/5$, and quotient $\mathrm{PC}_{\Omega(n)}$ above $\alpha_c$. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\FloatBarrier
+% =============================================================================
+\begin{thebibliography}{21}
+\small
+\bibitem{achlioptas2001} D.~Achlioptas, A.~Chtcherba, G.~Istrate, and C.~Moore, ``The phase transition in 1-in-$k$ SAT and NAE 3-SAT,'' \emph{Proc.\ 12th ACM-SIAM SODA}, pp.~721--722, 2001.
+\bibitem{alekhnovich2001} M.~Alekhnovich and A.~A. Razborov, ``Lower bounds for polynomial calculus: Non-binomial case,'' \emph{Proc.\ 42nd IEEE FOCS}, pp.~190--199, 2001 (also \emph{Proc.\ Steklov Inst.\ Math.}, 242:18--35, 2003).
+\bibitem{beame2018} P.~Beame, N.~Fleming, R.~Impagliazzo, A.~Kolokolova, D.~Pankratov, T.~Pitassi, and R.~Robere, ``Stabbing planes,'' \emph{Proc.\ 9th ITCS}, LIPIcs 94, pp.~10:1--10:20, 2018.
+\bibitem{bensasson1999} E.~Ben-Sasson and R.~Impagliazzo, ``Random CNF's are hard for the polynomial calculus,'' \emph{Proc.\ 40th IEEE FOCS}, pp.~415--421, 1999 (also \emph{Comput.\ Complexity}, 19(4):501--519, 2010).
+\bibitem{bensasson2001} E.~Ben-Sasson and A.~Wigderson, ``Short proofs are narrow---resolution made simple,'' \emph{J.\ ACM}, 48(2):149--169, 2001.
+\bibitem{biere2024cadical} A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt, ``CaDiCaL 2.0,'' \emph{Proc.\ CAV 2024}, LNCS 14681, pp.~133--152, 2024.
+\bibitem{buresh2006} J.~Buresh-Oppenheim, N.~Galesi, S.~Hoory, A.~Magen, and T.~Pitassi, ``Rank bounds and integrality gaps for cutting planes procedures,'' \emph{Theory of Computing}, 2(4):65--90, 2006.
+\bibitem{cook1987} W.~Cook, C.~R. Coullard, and G.~Tur\'an, ``On the complexity of cutting-plane proofs,'' \emph{Discrete Appl.\ Math.}, 18(1):25--38, 1987.
+\bibitem{elffers2018} J.~Elffers and J.~Nordstr\"om, ``Divide and conquer: Towards faster pseudo-Boolean solving,'' \emph{Proc.\ IJCAI 2018}, pp.~1291--1299, 2018.
+\bibitem{fleming2022} N.~Fleming, D.~Pankratov, T.~Pitassi, and R.~Robere, ``Random $\Theta(\log n)$-CNFs are hard for cutting planes,'' \emph{J.\ ACM}, 69(3):19:1--19:32, 2022.
+\bibitem{gocht2022} S.~Gocht, R.~Martins, J.~Nordstr\"om, and A.~Oertel, ``Certified CNF translations for pseudo-Boolean solving,'' \emph{Proc.\ SAT 2022}, LIPIcs 236, 2022.
+\bibitem{gutierrez2026wall} M.~Gutierrez, ``Don't Lie: Fast, zero-backtracking constraint solving with machine-checked proofs in Lean~4,'' Repository manuscript (\emph{Paper~I: The Wall}), \url{https://github.com/its-miguel/dont-lie}, November 2026.
+\bibitem{hrubes2017} P.~Hrube\v{s} and P.~Pudl\'ak, ``Random formulas, monotone circuits, and interpolation,'' \emph{Proc.\ 58th IEEE FOCS}, pp.~121--131, 2017 (ECCC TR17-042).
+\bibitem{itsykson2020} D.~Itsykson and D.~Sokolov, ``Resolution over linear equations modulo two,'' \emph{Ann.\ Pure Appl.\ Logic}, 171(1):102722, 2020.
+\bibitem{kullmann1999} O.~Kullmann, ``Investigating a general hierarchy of polynomially decidable classes of CNF's based on short tree-like resolution proofs,'' \emph{ECCC} TR99-041, 1999.
+\bibitem{mezard2002} M.~M\'ezard, G.~Parisi, and R.~Zecchina, ``Analytic and algorithmic solution of random satisfiability problems,'' \emph{Science}, 297(5582):812--815, 2002.
+\bibitem{part2020} F.~Part and I.~Tzameret, ``Resolution with counting: Dag-like lower bounds and different moduli,'' \emph{Proc.\ 11th ITCS}, LIPIcs 151, pp.~76:1--76:37, 2020.
+\bibitem{raymond2007} J.~Raymond, A.~Sportiello, and L.~Zdeborov\'a, ``Phase diagram of the 1-in-3 satisfiability problem,'' \emph{Phys.\ Rev.\ E}, 76:011101, 2007.
+\bibitem{razborov1998} A.~A. Razborov, ``Lower bounds for the polynomial calculus,'' \emph{Comput.\ Complexity}, 7(4):291--324, 1998.
+\bibitem{schaefer1978} T.~J. Schaefer, ``The complexity of satisfiability problems,'' \emph{Proc.\ 10th ACM STOC}, pp.~216--226, 1978.
+\bibitem{soos2009} M.~Soos, K.~Nohl, and C.~Castelluccia, ``Extending SAT solvers to cryptographic problems,'' \emph{Proc.\ SAT 2009}, LNCS 5584, pp.~244--257, 2009.
+\end{thebibliography}
+
+\end{document}

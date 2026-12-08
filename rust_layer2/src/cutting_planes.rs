@@ -33,6 +33,7 @@ struct IntEquality {
 
 struct CutEngine<'a> {
     rows: Vec<IntRow>,
+    int_row_offset: usize,
     box_lo: Vec<Option<usize>>, // -x_v <= 0
     box_hi: Vec<Option<usize>>, // x_v <= 1
     alg: &'a mut AlgebraicState,
@@ -41,8 +42,23 @@ struct CutEngine<'a> {
 
 impl<'a> CutEngine<'a> {
     fn new(n: usize, alg: &'a mut AlgebraicState, ledger: &'a mut BitLedger) -> Self {
+        let int_row_offset = alg
+            .proof_steps
+            .iter()
+            .filter(|step| {
+                matches!(
+                    step,
+                    ProofStep::IntegerClauseLift { .. }
+                        | ProofStep::IntegerBoxBound { .. }
+                        | ProofStep::IntegerConstLift { .. }
+                        | ProofStep::IntegerEquivLift { .. }
+                        | ProofStep::IntegerCut { .. }
+                )
+            })
+            .count();
         Self {
             rows: Vec::new(),
+            int_row_offset,
             box_lo: vec![None; n],
             box_hi: vec![None; n],
             alg,
@@ -179,8 +195,12 @@ impl<'a> CutEngine<'a> {
         self.ledger.record_int(new_rhs);
         self.ledger.s_poly_reductions += 1;
 
+        let global_parent_rows: Vec<usize> = parent_rows
+            .into_iter()
+            .map(|rid| rid + self.int_row_offset)
+            .collect();
         self.emit_step(ProofStep::IntegerCut {
-            parent_rows,
+            parent_rows: global_parent_rows,
             multipliers,
             divisor,
             lhs: lhs_vec,
@@ -195,7 +215,9 @@ impl<'a> CutEngine<'a> {
     }
 
     fn emit_contradiction(&mut self, row_id: usize) {
-        self.emit_step(ProofStep::IntegerContradiction { row_id });
+        self.emit_step(ProofStep::IntegerContradiction {
+            row_id: row_id + self.int_row_offset,
+        });
         self.alg.inconsistent = true;
     }
 

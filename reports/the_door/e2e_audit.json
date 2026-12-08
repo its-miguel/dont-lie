@@ -1,0 +1,659 @@
+{
+  "audit_name": "Paper_III_The_Door_E2E_Soundness_Audit",
+  "generated_at_utc": "2026-11-27T14:53:09Z",
+  "python_executable": "/opt/homebrew/opt/python@3.11/bin/python3.11",
+  "python_version": "3.11.1",
+  "total_runtime_sec": 138.2445,
+  "overall_passed": true,
+  "false_claim_count": 0,
+  "gates": {
+    "f7_vault_and_blindness": {
+      "passed": true,
+      "instances_checked": 20,
+      "oracles_unsat_count": 20,
+      "l2_null_max": 0,
+      "min_g_hyp": 6,
+      "live_l28_checked": 8,
+      "f7_audit_summary_cross_check": {
+        "layer28_solved_count": 0,
+        "pc2_refuted_count": 0,
+        "pc3_refuted_count": 0,
+        "all_oracles_unsat_count": 20,
+        "round_trip_verified": true
+      },
+      "per_instance": [
+        {
+          "instance_id": "F7_rand_g6_n120_m94_s121001",
+          "n_vars": 120,
+          "m_clauses": 94,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 94,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n120_m94_s121064",
+          "n_vars": 120,
+          "m_clauses": 94,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 94,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n120_m94_s121111",
+          "n_vars": 120,
+          "m_clauses": 94,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 94,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n120_m94_s121140",
+          "n_vars": 120,
+          "m_clauses": 94,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 94,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n180_m144_s181441",
+          "n_vars": 180,
+          "m_clauses": 144,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 144,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n180_m144_s181446",
+          "n_vars": 180,
+          "m_clauses": 144,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 144,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n180_m144_s181447",
+          "n_vars": 180,
+          "m_clauses": 144,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 144,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n180_m144_s181448",
+          "n_vars": 180,
+          "m_clauses": 144,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 144,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "UNRESOLVED"
+        },
+        {
+          "instance_id": "F7_rand_g6_n250_m198_s251985",
+          "n_vars": 250,
+          "m_clauses": 198,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 198,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n250_m198_s251987",
+          "n_vars": 250,
+          "m_clauses": 198,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 198,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n250_m198_s251989",
+          "n_vars": 250,
+          "m_clauses": 198,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 198,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n250_m198_s251990",
+          "n_vars": 250,
+          "m_clauses": 198,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 198,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n350_m276_s352761",
+          "n_vars": 350,
+          "m_clauses": 276,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 276,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n350_m276_s352762",
+          "n_vars": 350,
+          "m_clauses": 276,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 276,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n350_m276_s352763",
+          "n_vars": 350,
+          "m_clauses": 276,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 276,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n350_m276_s352764",
+          "n_vars": 350,
+          "m_clauses": 276,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 276,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n500_m400_s504001",
+          "n_vars": 500,
+          "m_clauses": 400,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 400,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n500_m400_s504002",
+          "n_vars": 500,
+          "m_clauses": 400,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 400,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n500_m400_s504003",
+          "n_vars": 500,
+          "m_clauses": 400,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 400,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        },
+        {
+          "instance_id": "F7_rand_g6_n500_m400_s504004",
+          "n_vars": 500,
+          "m_clauses": 400,
+          "opb_cnf_eq": true,
+          "hygiene_ok": true,
+          "g_hyp": 6,
+          "g_bip": 12,
+          "f2_rank": 400,
+          "l2_null": 0,
+          "omega_G_excl": 3,
+          "cadical_unsat": true,
+          "z3_unsat": true,
+          "live_l28_status": "SKIPPED_REPRESENTATIVE"
+        }
+      ],
+      "errors": []
+    },
+    "solver_json_schemas_and_math": {
+      "passed": true,
+      "files_checked": 5,
+      "false_claim_count": 0,
+      "per_solver": {
+        "baseline": {
+          "solver_name": "Control_MaxDeg_FLE",
+          "instances": 20,
+          "solved": 14,
+          "status_counts": {
+            "VERIFIED_UNSAT": 14,
+            "TIMEOUT": 6
+          },
+          "false_claim_count": 0
+        },
+        "key1": {
+          "solver_name": "Key1_Bidirectional_Z_F2_SP",
+          "instances": 20,
+          "solved": 19,
+          "status_counts": {
+            "VERIFIED_UNSAT": 19,
+            "TIMEOUT": 1
+          },
+          "false_claim_count": 0
+        },
+        "key2": {
+          "solver_name": "Key2_SP_F2_Quotient",
+          "instances": 20,
+          "solved": 20,
+          "status_counts": {
+            "VERIFIED_UNSAT": 20
+          },
+          "false_claim_count": 0
+        },
+        "key3": {
+          "solver_name": "Key3_Deg2_SoS_SDP",
+          "instances": 20,
+          "solved": 20,
+          "status_counts": {
+            "VERIFIED_UNSAT": 20
+          },
+          "false_claim_count": 0
+        },
+        "key4": {
+          "solver_name": "Key4_Tensor_Dual_MinCut",
+          "instances": 20,
+          "solved": 12,
+          "status_counts": {
+            "VERIFIED_UNSAT": 12,
+            "UNRESOLVED_MEM_CAP": 8
+          },
+          "false_claim_count": 0
+        }
+      },
+      "errors": []
+    },
+    "door_metrics_consistency": {
+      "passed": true,
+      "summary": {
+        "key3_standalone_proved_unsat_at_root": 0,
+        "key3_feedback_solved": 20,
+        "key4_solved": 12,
+        "scales_verified": 5
+      },
+      "errors": []
+    },
+    "ast_and_import_hygiene": {
+      "passed": true,
+      "files_checked": 6,
+      "per_file": {
+        "layer28_mirror.py": {
+          "passed": true,
+          "imported_modules": [
+            "__future__",
+            "collections",
+            "csv",
+            "dataclasses",
+            "math",
+            "monotone_1in3.instance",
+            "monotone_1in3.verifier",
+            "pathlib",
+            "sys",
+            "time",
+            "typing"
+          ],
+          "forbidden_imports": [],
+          "forbidden_calls": []
+        },
+        "baseline_deg_branch_fle.py": {
+          "passed": true,
+          "imported_modules": [
+            "__future__",
+            "argparse",
+            "dataclasses",
+            "json",
+            "layer28_mirror",
+            "pathlib",
+            "statistics",
+            "sys",
+            "time",
+            "tracemalloc",
+            "typing"
+          ],
+          "forbidden_imports": [],
+          "forbidden_calls": []
+        },
+        "key1_bidirectional_sp.py": {
+          "passed": true,
+          "imported_modules": [
+            "__future__",
+            "argparse",
+            "collections",
+            "copy",
+            "dataclasses",
+            "datetime",
+            "fractions",
+            "json",
+            "layer28_mirror",
+            "math",
+            "os",
+            "pathlib",
+            "random",
+            "resource",
+            "sys",
+            "time",
+            "traceback",
+            "tracemalloc",
+            "typing"
+          ],
+          "forbidden_imports": [],
+          "forbidden_calls": []
+        },
+        "key2_sp_quotient.py": {
+          "passed": true,
+          "imported_modules": [
+            "__future__",
+            "argparse",
+            "dataclasses",
+            "json",
+            "layer28_mirror",
+            "math",
+            "pathlib",
+            "statistics",
+            "sys",
+            "time",
+            "tracemalloc",
+            "typing"
+          ],
+          "forbidden_imports": [],
+          "forbidden_calls": []
+        },
+        "key3_sos_sdp.py": {
+          "passed": true,
+          "imported_modules": [
+            "__future__",
+            "argparse",
+            "dataclasses",
+            "fractions",
+            "json",
+            "layer28_mirror",
+            "math",
+            "monotone_1in3.bitwidth",
+            "monotone_1in3.instance",
+            "monotone_1in3.primitives",
+            "monotone_1in3.verifier",
+            "operator",
+            "pathlib",
+            "statistics",
+            "sys",
+            "time",
+            "tracemalloc",
+            "typing"
+          ],
+          "forbidden_imports": [],
+          "forbidden_calls": []
+        },
+        "key4_tensor_dual.py": {
+          "passed": true,
+          "imported_modules": [
+            "__future__",
+            "argparse",
+            "datetime",
+            "heapq",
+            "json",
+            "layer28_mirror",
+            "math",
+            "pathlib",
+            "random",
+            "sys",
+            "time",
+            "tracemalloc",
+            "typing"
+          ],
+          "forbidden_imports": [],
+          "forbidden_calls": []
+        }
+      },
+      "errors": []
+    },
+    "live_selftests_and_spot_checks": {
+      "passed": true,
+      "selftests": {
+        "key1": {
+          "passed": true,
+          "runtime_sec": 0.7039
+        },
+        "key3": {
+          "passed": true,
+          "runtime_sec": 6.5225
+        },
+        "key4": {
+          "passed": true,
+          "runtime_sec": 0.076
+        },
+        "baseline_dry_run_n120": {
+          "passed": true,
+          "runtime_sec": 27.0671
+        },
+        "key2_dry_run_n120_n250": {
+          "passed": true,
+          "runtime_sec": 20.2183
+        }
+      },
+      "spot_checks": {
+        "key1_n120": {
+          "passed": true,
+          "runtime_sec": 0.5618,
+          "neg_indices": 0
+        },
+        "key1_n250": {
+          "passed": true,
+          "runtime_sec": 5.612,
+          "neg_indices": 0
+        },
+        "baseline_n120": {
+          "passed": true,
+          "leaves_verified": 5,
+          "runtime_sec": 4.5208,
+          "neg_indices": 0
+        },
+        "key2_n120": {
+          "passed": true,
+          "leaves_verified": 8,
+          "runtime_sec": 0.4432,
+          "neg_indices": 0
+        },
+        "key2_n250": {
+          "passed": true,
+          "leaves_verified": 10,
+          "runtime_sec": 2.7975,
+          "neg_indices": 0
+        },
+        "key3_k4_and_n120": {
+          "passed": true,
+          "k4_gate_method": "bareiss+fraction_ldlt+integer_cholesky_gershgorin",
+          "n120_status": "VERIFIED_UNSAT",
+          "runtime_sec": 6.4954
+        },
+        "key4_n120": {
+          "passed": true,
+          "status": "VERIFIED_UNSAT",
+          "runtime_sec": 0.2205
+        },
+        "key4_n250": {
+          "passed": true,
+          "status": "VERIFIED_UNSAT",
+          "runtime_sec": 2.2153
+        },
+        "key4_verify_annihilating_step": {
+          "passed": true
+        }
+      },
+      "layer28_neg_index_audit": {
+        "layer28_mirror_line": 2396,
+        "layer28_mirror_neg_index_gap_present": true,
+        "layer28_mirror_probe_msg": "",
+        "strict_nonneg_validator_rejected": true,
+        "strict_nonneg_validator_errors": [
+          "probe[4](F2Xor): negative index lhs=-1"
+        ],
+        "hardening_advisory": "layer28_mirror._verify_subproof_with_assumptions lacks `< 0` bounds checks on lemma/clause/variable indices (Rust Layer 3.0 usize & Lean 4 Fin must enforce `0 <= idx < len`).",
+        "live_solver_neg_indices_found": 0
+      },
+      "errors": []
+    },
+    "workspace_boundary_compliance": {
+      "passed": true,
+      "dot_agents_absent": true,
+      "f7_bijection_ok": true,
+      "door_files_present": [
+        "__pycache__",
+        "baseline_deg_branch_fle.py",
+        "door_discovery_report.md",
+        "door_metrics.json",
+        "e2e_audit.json",
+        "e2e_soundness_audit.py",
+        "f7_audit.json",
+        "f7_certs",
+        "f7_generator_and_audit.py",
+        "generate_paper3_figures.py",
+        "key1_bidirectional_sp.py",
+        "key2_sp_quotient.py",
+        "key3_sos_sdp.py",
+        "key4_tensor_dual.py",
+        "layer28_mirror.py",
+        "paper3_fig1_f7_locked_vault.pdf",
+        "paper3_fig1_f7_locked_vault.png",
+        "paper3_fig2_keys_head_to_head.pdf",
+        "paper3_fig2_keys_head_to_head.png",
+        "paper3_fig3_rust_layer30_performance.pdf",
+        "paper3_fig3_rust_layer30_performance.png",
+        "paper3_fig4_lean4_proof_tree_pipeline.pdf",
+        "paper3_fig4_lean4_proof_tree_pipeline.png",
+        "paper3_figures_manifest.json",
+        "results_baseline.json",
+        "results_key1.json",
+        "results_key2.json",
+        "results_key3.json",
+        "results_key4.json",
+        "rust_layer30_f7_results.json"
+      ],
+      "unexpected_door_files": [],
+      "git_status_summary": {
+        "session_b_owned": 0,
+        "session_a_parallel": 0,
+        "unexpected": 0
+      },
+      "unexpected_git_paths": [],
+      "errors": []
+    }
+  }
+}

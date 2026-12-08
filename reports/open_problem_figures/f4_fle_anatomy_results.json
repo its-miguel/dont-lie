@@ -1,0 +1,3981 @@
+{
+  "metadata": {
+    "script": "reports/open_problem_figures/f4_fle_anatomy.py",
+    "total_runtime_sec": 655.636,
+    "verifier_fidelity": "1:1 with rust_layer2/src/verifier.rs::verify_unsat_certificate & verify_subproof_with_assumptions"
+  },
+  "section1_subproof_dissection": {
+    "F4_600_s8727": {
+      "file": "F4_3sat_high_girth_t600_s20328727.opb",
+      "n_vars": 610,
+      "m_clauses": 441,
+      "raw_root_steps_count": 192158,
+      "pruned_root_steps_count": 1948,
+      "raw_sub_steps_total": 221263,
+      "pruned_sub_steps_total": 4885,
+      "raw_combined_steps": 413421,
+      "pruned_combined_steps": 6833,
+      "overall_compression_ratio": 60.5,
+      "raw_root_step_counts": {
+        "ClauseAnnihilator": 1320,
+        "ClauseF2Axiom": 441,
+        "F2Xor": 5853,
+        "DupLiteralZero": 1,
+        "FailedLiteralElim": 2,
+        "UnitOneForcesZero": 20,
+        "SubstAnnihilator": 37651,
+        "Deg3TransitivityAnnihilator": 146774,
+        "ClauseMulAllZero": 66,
+        "ConstOneAnnihilator": 28,
+        "EquivAnnihilatorZero": 2
+      },
+      "pruned_root_step_counts": {
+        "ClauseAnnihilator": 343,
+        "ClauseF2Axiom": 161,
+        "F2Xor": 530,
+        "DupLiteralZero": 1,
+        "FailedLiteralElim": 2,
+        "UnitOneForcesZero": 13,
+        "SubstAnnihilator": 192,
+        "Deg3TransitivityAnnihilator": 680,
+        "ClauseMulAllZero": 16,
+        "ConstOneAnnihilator": 8,
+        "EquivAnnihilatorZero": 2
+      },
+      "verified_raw": true,
+      "verified_pruned": true,
+      "root_mechanics": {
+        "emission_tag_counts": {
+          "init": 863,
+          "fle": 2,
+          "fle_add_const_xor": 22,
+          "fixed_zero_f2xor": 16,
+          "w1_sig_by_rhs": 1,
+          "unit_prop": 43,
+          "subst": 192,
+          "weight2_sig_by_rhs": 15,
+          "wgt2_sig_by_rhs": 7,
+          "deg3": 680,
+          "clause_mul_zero": 16,
+          "clause_mul_xor": 51,
+          "const_one_ann": 8,
+          "const_one_ann_xor": 25,
+          "equiv_ann_zero": 2,
+          "equiv_ann_zero_xor": 5
+        },
+        "emission_deg3_w_fixed": {
+          "w=0": 188,
+          "w=None": 492
+        },
+        "semantic_replay_counts": {
+          "fixed_zero_f2xor": 16,
+          "fixed_one_f2xor": 1,
+          "subst_both_fixed": 86,
+          "subst_one_fixed": 3,
+          "weight2_sig_by_rhs": 21,
+          "subst_both_free": 103,
+          "fixed_w_deg3": 188,
+          "free_w_deg3": 492,
+          "fixed_mixed_f2xor": 1
+        },
+        "semantic_deg3_w_fixed": {
+          "w=0": 188,
+          "w=free": 492
+        },
+        "semantic_subst_fixed_breakdown": {
+          "u=0,v=0,w=None": 77,
+          "u=1,v=None,w=0": 3,
+          "u=0,v=0,w=0": 7,
+          "u=None,v=None,w=None": 102,
+          "u=None,v=None,w=0": 1,
+          "u=0,v=0,w=1": 2
+        },
+        "fixed_zero_f2xor_in_pruned_cone": true,
+        "weight2_sig_by_rhs_in_pruned_cone": true,
+        "fixed_w_deg3_in_pruned_cone": true,
+        "contradiction_leaf": {
+          "kind": "F2Xor",
+          "lhs_weight": 1,
+          "rhs_weight": 1,
+          "lhs_rhs": 0,
+          "rhs_rhs": 1,
+          "contradiction_var": 14
+        },
+        "contradiction_emission_tag": [
+          "const_one_ann_xor",
+          9
+        ]
+      },
+      "fle_subproofs": [
+        {
+          "v": 380,
+          "tested_val": 1,
+          "forced_val": 0,
+          "raw_root_const_refs_count": 2,
+          "pruned_root_const_refs_count": 2,
+          "pruned_root_const_refs": [
+            [
+              101,
+              0
+            ],
+            [
+              320,
+              1
+            ]
+          ],
+          "raw_sub_steps_count": 125079,
+          "pruned_sub_steps_count": 2722,
+          "compression_ratio": 45.95,
+          "raw_sub_step_counts": {
+            "ClauseAnnihilator": 1320,
+            "ClauseF2Axiom": 441,
+            "F2Xor": 7521,
+            "DupLiteralZero": 1,
+            "UnitOneForcesZero": 165,
+            "SubstAnnihilator": 62792,
+            "Deg3TransitivityAnnihilator": 52640,
+            "ClauseMulAllZero": 89,
+            "ConstOneAnnihilator": 53,
+            "UnitTwoZerosForceOne": 57
+          },
+          "pruned_sub_step_counts": {
+            "ClauseAnnihilator": 453,
+            "ClauseF2Axiom": 182,
+            "F2Xor": 715,
+            "UnitOneForcesZero": 30,
+            "SubstAnnihilator": 157,
+            "Deg3TransitivityAnnihilator": 1134,
+            "ClauseMulAllZero": 25,
+            "ConstOneAnnihilator": 15,
+            "UnitTwoZerosForceOne": 11
+          },
+          "mechanics": {
+            "emission_tag_counts": {
+              "init": 1085,
+              "w1_sig_by_rhs": 1,
+              "fixed_zero_f2xor": 18,
+              "wgt2_sig_by_rhs": 10,
+              "unit_prop": 107,
+              "subst": 157,
+              "weight2_sig_by_rhs": 7,
+              "deg3": 1134,
+              "clause_mul_zero": 25,
+              "clause_mul_xor": 99,
+              "const_one_ann": 15,
+              "const_one_ann_xor": 64
+            },
+            "emission_deg3_w_fixed": {
+              "w=0": 227,
+              "w=None": 906,
+              "w=1": 1
+            },
+            "semantic_replay_counts": {
+              "fixed_one_f2xor": 1,
+              "fixed_zero_f2xor": 18,
+              "subst_both_fixed": 75,
+              "weight2_sig_by_rhs": 10,
+              "subst_both_free": 82,
+              "fixed_w_deg3": 228,
+              "free_w_deg3": 906,
+              "fixed_mixed_f2xor": 1
+            },
+            "semantic_deg3_w_fixed": {
+              "w=0": 227,
+              "w=free": 906,
+              "w=1": 1
+            },
+            "semantic_subst_fixed_breakdown": {
+              "u=1,v=1,w=0": 3,
+              "u=0,v=0,w=None": 52,
+              "u=None,v=None,w=None": 78,
+              "u=0,v=0,w=0": 18,
+              "u=None,v=None,w=0": 4,
+              "u=0,v=0,w=1": 2
+            },
+            "fixed_zero_f2xor_in_pruned_cone": true,
+            "weight2_sig_by_rhs_in_pruned_cone": true,
+            "fixed_w_deg3_in_pruned_cone": true,
+            "contradiction_leaf": {
+              "kind": "F2Xor",
+              "lhs_weight": 1,
+              "rhs_weight": 1,
+              "lhs_rhs": 0,
+              "rhs_rhs": 1,
+              "contradiction_var": 311
+            },
+            "contradiction_emission_tag": [
+              "unit_prop",
+              17
+            ]
+          }
+        },
+        {
+          "v": 348,
+          "tested_val": 1,
+          "forced_val": 0,
+          "raw_root_const_refs_count": 13,
+          "pruned_root_const_refs_count": 11,
+          "pruned_root_const_refs": [
+            [
+              38,
+              0
+            ],
+            [
+              70,
+              0
+            ],
+            [
+              101,
+              0
+            ],
+            [
+              118,
+              0
+            ],
+            [
+              181,
+              0
+            ],
+            [
+              282,
+              0
+            ],
+            [
+              320,
+              1
+            ],
+            [
+              343,
+              0
+            ],
+            [
+              380,
+              0
+            ],
+            [
+              547,
+              0
+            ],
+            [
+              588,
+              0
+            ]
+          ],
+          "raw_sub_steps_count": 96184,
+          "pruned_sub_steps_count": 2163,
+          "compression_ratio": 44.47,
+          "raw_sub_step_counts": {
+            "ClauseAnnihilator": 1320,
+            "ClauseF2Axiom": 441,
+            "F2Xor": 4670,
+            "DupLiteralZero": 1,
+            "UnitOneForcesZero": 18,
+            "SubstAnnihilator": 9642,
+            "Deg3TransitivityAnnihilator": 79925,
+            "ConstOneAnnihilator": 94,
+            "ClauseMulAllZero": 73
+          },
+          "pruned_sub_step_counts": {
+            "ClauseAnnihilator": 350,
+            "ClauseF2Axiom": 170,
+            "F2Xor": 550,
+            "UnitOneForcesZero": 9,
+            "SubstAnnihilator": 184,
+            "Deg3TransitivityAnnihilator": 868,
+            "ConstOneAnnihilator": 20,
+            "ClauseMulAllZero": 12
+          },
+          "mechanics": {
+            "emission_tag_counts": {
+              "init": 920,
+              "fixed_zero_f2xor": 20,
+              "w1_sig_by_rhs": 1,
+              "weight2_sig_by_rhs": 5,
+              "wgt2_sig_by_rhs": 10,
+              "unit_prop": 33,
+              "subst": 184,
+              "deg3": 868,
+              "const_one_ann": 20,
+              "const_one_ann_xor": 57,
+              "clause_mul_zero": 12,
+              "clause_mul_xor": 33
+            },
+            "emission_deg3_w_fixed": {
+              "w=0": 174,
+              "w=None": 694
+            },
+            "semantic_replay_counts": {
+              "weight2_sig_by_rhs": 9,
+              "fixed_zero_f2xor": 20,
+              "fixed_one_f2xor": 1,
+              "subst_both_fixed": 116,
+              "subst_both_free": 68,
+              "fixed_w_deg3": 174,
+              "free_w_deg3": 694,
+              "fixed_mixed_f2xor": 1
+            },
+            "semantic_deg3_w_fixed": {
+              "w=0": 174,
+              "w=free": 694
+            },
+            "semantic_subst_fixed_breakdown": {
+              "u=0,v=0,w=0": 19,
+              "u=0,v=0,w=None": 92,
+              "u=0,v=0,w=1": 3,
+              "u=1,v=1,w=0": 2,
+              "u=None,v=None,w=None": 62,
+              "u=None,v=None,w=0": 6
+            },
+            "fixed_zero_f2xor_in_pruned_cone": true,
+            "weight2_sig_by_rhs_in_pruned_cone": true,
+            "fixed_w_deg3_in_pruned_cone": true,
+            "contradiction_leaf": {
+              "kind": "F2Xor",
+              "lhs_weight": 1,
+              "rhs_weight": 1,
+              "lhs_rhs": 0,
+              "rhs_rhs": 1,
+              "contradiction_var": 236
+            },
+            "contradiction_emission_tag": [
+              "clause_mul_xor",
+              9
+            ]
+          }
+        }
+      ],
+      "any_cone_has_fixed_zero_f2xor": true,
+      "any_cone_has_weight2_sig_by_rhs": true,
+      "any_cone_has_fixed_w_deg3": true,
+      "runtime_sec": 1.2168
+    },
+    "F4_600_s9736": {
+      "file": "F4_3sat_high_girth_t600_s20329736.opb",
+      "n_vars": 610,
+      "m_clauses": 441,
+      "raw_root_steps_count": 191668,
+      "pruned_root_steps_count": 2105,
+      "raw_sub_steps_total": 159189,
+      "pruned_sub_steps_total": 2555,
+      "raw_combined_steps": 350857,
+      "pruned_combined_steps": 4660,
+      "overall_compression_ratio": 75.29,
+      "raw_root_step_counts": {
+        "ClauseAnnihilator": 1320,
+        "ClauseF2Axiom": 441,
+        "F2Xor": 5379,
+        "DupLiteralZero": 1,
+        "FailedLiteralElim": 1,
+        "UnitOneForcesZero": 22,
+        "SubstAnnihilator": 25089,
+        "Deg3TransitivityAnnihilator": 159336,
+        "ClauseMulAllZero": 28,
+        "ConstOneAnnihilator": 51
+      },
+      "pruned_root_step_counts": {
+        "ClauseAnnihilator": 386,
+        "ClauseF2Axiom": 140,
+        "F2Xor": 432,
+        "DupLiteralZero": 1,
+        "FailedLiteralElim": 1,
+        "UnitOneForcesZero": 6,
+        "SubstAnnihilator": 118,
+        "Deg3TransitivityAnnihilator": 997,
+        "ClauseMulAllZero": 17,
+        "ConstOneAnnihilator": 7
+      },
+      "verified_raw": true,
+      "verified_pruned": true,
+      "root_mechanics": {
+        "emission_tag_counts": {
+          "init": 833,
+          "fle": 1,
+          "fle_add_const_xor": 10,
+          "fixed_zero_f2xor": 6,
+          "unit_prop": 19,
+          "subst": 118,
+          "weight2_sig_by_rhs": 7,
+          "deg3": 997,
+          "clause_mul_zero": 17,
+          "clause_mul_xor": 48,
+          "wgt2_sig_by_rhs": 8,
+          "const_one_ann": 7,
+          "const_one_ann_xor": 34
+        },
+        "emission_deg3_w_fixed": {
+          "w=0": 224,
+          "w=None": 773
+        },
+        "semantic_replay_counts": {
+          "fixed_zero_f2xor": 6,
+          "subst_both_fixed": 59,
+          "weight2_sig_by_rhs": 9,
+          "subst_both_free": 59,
+          "fixed_w_deg3": 224,
+          "free_w_deg3": 773,
+          "fixed_mixed_f2xor": 1
+        },
+        "semantic_deg3_w_fixed": {
+          "w=0": 224,
+          "w=free": 773
+        },
+        "semantic_subst_fixed_breakdown": {
+          "u=0,v=0,w=None": 56,
+          "u=None,v=None,w=None": 57,
+          "u=None,v=None,w=0": 2,
+          "u=0,v=0,w=0": 2,
+          "u=0,v=0,w=1": 1
+        },
+        "fixed_zero_f2xor_in_pruned_cone": true,
+        "weight2_sig_by_rhs_in_pruned_cone": true,
+        "fixed_w_deg3_in_pruned_cone": true,
+        "contradiction_leaf": {
+          "kind": "F2Xor",
+          "lhs_weight": 1,
+          "rhs_weight": 1,
+          "lhs_rhs": 0,
+          "rhs_rhs": 1,
+          "contradiction_var": 22
+        },
+        "contradiction_emission_tag": [
+          "const_one_ann_xor",
+          21
+        ]
+      },
+      "fle_subproofs": [
+        {
+          "v": 262,
+          "tested_val": 1,
+          "forced_val": 0,
+          "raw_root_const_refs_count": 2,
+          "pruned_root_const_refs_count": 2,
+          "pruned_root_const_refs": [
+            [
+              220,
+              1
+            ],
+            [
+              397,
+              0
+            ]
+          ],
+          "raw_sub_steps_count": 159189,
+          "pruned_sub_steps_count": 2555,
+          "compression_ratio": 62.3,
+          "raw_sub_step_counts": {
+            "ClauseAnnihilator": 1320,
+            "ClauseF2Axiom": 441,
+            "F2Xor": 7735,
+            "DupLiteralZero": 1,
+            "UnitOneForcesZero": 30,
+            "SubstAnnihilator": 20461,
+            "Deg3TransitivityAnnihilator": 129052,
+            "ClauseMulAllZero": 36,
+            "ConstOneAnnihilator": 113
+          },
+          "pruned_sub_step_counts": {
+            "ClauseAnnihilator": 465,
+            "ClauseF2Axiom": 157,
+            "F2Xor": 469,
+            "UnitOneForcesZero": 11,
+            "SubstAnnihilator": 238,
+            "Deg3TransitivityAnnihilator": 1189,
+            "ClauseMulAllZero": 15,
+            "ConstOneAnnihilator": 11
+          },
+          "mechanics": {
+            "emission_tag_counts": {
+              "init": 934,
+              "w1_sig_by_rhs": 1,
+              "fixed_zero_f2xor": 21,
+              "wgt2_sig_by_rhs": 16,
+              "unit_prop": 61,
+              "subst": 238,
+              "deg3": 1189,
+              "clause_mul_zero": 15,
+              "clause_mul_xor": 38,
+              "const_one_ann": 11,
+              "const_one_ann_xor": 29,
+              "weight2_sig_by_rhs": 2
+            },
+            "emission_deg3_w_fixed": {
+              "w=0": 252,
+              "w=None": 936,
+              "w=1": 1
+            },
+            "semantic_replay_counts": {
+              "fixed_one_f2xor": 1,
+              "fixed_zero_f2xor": 21,
+              "subst_both_fixed": 105,
+              "subst_both_free": 133,
+              "fixed_w_deg3": 253,
+              "free_w_deg3": 936,
+              "weight2_sig_by_rhs": 4,
+              "fixed_mixed_f2xor": 1
+            },
+            "semantic_deg3_w_fixed": {
+              "w=0": 252,
+              "w=free": 936,
+              "w=1": 1
+            },
+            "semantic_subst_fixed_breakdown": {
+              "u=1,v=1,w=0": 3,
+              "u=0,v=0,w=None": 82,
+              "u=0,v=0,w=0": 20,
+              "u=None,v=None,w=None": 130,
+              "u=None,v=None,w=0": 3
+            },
+            "fixed_zero_f2xor_in_pruned_cone": true,
+            "weight2_sig_by_rhs_in_pruned_cone": true,
+            "fixed_w_deg3_in_pruned_cone": true,
+            "contradiction_leaf": {
+              "kind": "F2Xor",
+              "lhs_weight": 1,
+              "rhs_weight": 1,
+              "lhs_rhs": 0,
+              "rhs_rhs": 1,
+              "contradiction_var": 236
+            },
+            "contradiction_emission_tag": [
+              "const_one_ann_xor",
+              27
+            ]
+          }
+        }
+      ],
+      "any_cone_has_fixed_zero_f2xor": true,
+      "any_cone_has_weight2_sig_by_rhs": true,
+      "any_cone_has_fixed_w_deg3": true,
+      "runtime_sec": 1.1623
+    },
+    "F1_600_s0565": {
+      "file": "F1_random_crit_n600_s20310565.opb",
+      "n_vars": 600,
+      "m_clauses": 376,
+      "raw_root_steps_count": 30080,
+      "pruned_root_steps_count": 2433,
+      "raw_sub_steps_total": 106143,
+      "pruned_sub_steps_total": 4517,
+      "raw_combined_steps": 136223,
+      "pruned_combined_steps": 6950,
+      "overall_compression_ratio": 19.6,
+      "raw_root_step_counts": {
+        "ClauseAnnihilator": 1119,
+        "ClauseF2Axiom": 376,
+        "F2Xor": 8510,
+        "SubstAnnihilator": 7530,
+        "Deg3TransitivityAnnihilator": 12182,
+        "FailedLiteralElim": 2,
+        "EquivAnnihilatorZero": 2,
+        "ClauseMulAllZero": 28,
+        "ConstOneAnnihilator": 8,
+        "UnitOneForcesZero": 208,
+        "UnitTwoZerosForceOne": 114,
+        "UnitTwoOnesContradiction": 1
+      },
+      "pruned_root_step_counts": {
+        "ClauseAnnihilator": 300,
+        "ClauseF2Axiom": 236,
+        "F2Xor": 973,
+        "SubstAnnihilator": 127,
+        "Deg3TransitivityAnnihilator": 670,
+        "FailedLiteralElim": 2,
+        "EquivAnnihilatorZero": 2,
+        "ClauseMulAllZero": 21,
+        "ConstOneAnnihilator": 5,
+        "UnitOneForcesZero": 54,
+        "UnitTwoZerosForceOne": 42,
+        "UnitTwoOnesContradiction": 1
+      },
+      "verified_raw": true,
+      "verified_pruned": true,
+      "root_mechanics": {
+        "emission_tag_counts": {
+          "init": 1317,
+          "wgt2_sig_by_rhs": 10,
+          "subst": 127,
+          "deg3": 670,
+          "fle": 2,
+          "fle_add_const_xor": 17,
+          "fixed_zero_f2xor": 10,
+          "equiv_ann_zero": 2,
+          "equiv_ann_zero_xor": 23,
+          "clause_mul_zero": 21,
+          "clause_mul_xor": 105,
+          "weight2_sig_by_rhs": 3,
+          "const_one_ann": 5,
+          "const_one_ann_xor": 24,
+          "unit_prop": 97
+        },
+        "emission_deg3_w_fixed": {
+          "w=None": 631,
+          "w=0": 39
+        },
+        "semantic_replay_counts": {
+          "subst_both_free": 44,
+          "free_w_deg3": 631,
+          "fixed_zero_f2xor": 10,
+          "subst_both_fixed": 83,
+          "fixed_w_deg3": 39,
+          "weight2_sig_by_rhs": 3
+        },
+        "semantic_deg3_w_fixed": {
+          "w=free": 631,
+          "w=0": 39
+        },
+        "semantic_subst_fixed_breakdown": {
+          "u=None,v=None,w=None": 44,
+          "u=0,v=0,w=None": 81,
+          "u=0,v=0,w=0": 1,
+          "u=0,v=0,w=1": 1
+        },
+        "fixed_zero_f2xor_in_pruned_cone": true,
+        "weight2_sig_by_rhs_in_pruned_cone": true,
+        "fixed_w_deg3_in_pruned_cone": true,
+        "contradiction_leaf": {
+          "kind": "UnitTwoOnesContradiction",
+          "c_idx": 329,
+          "clause": [
+            234,
+            361,
+            471
+          ]
+        },
+        "contradiction_emission_tag": [
+          "unit_prop",
+          26
+        ]
+      },
+      "fle_subproofs": [
+        {
+          "v": 279,
+          "tested_val": 1,
+          "forced_val": 0,
+          "raw_root_const_refs_count": 0,
+          "pruned_root_const_refs_count": 0,
+          "pruned_root_const_refs": [],
+          "raw_sub_steps_count": 54218,
+          "pruned_sub_steps_count": 2383,
+          "compression_ratio": 22.75,
+          "raw_sub_step_counts": {
+            "ClauseAnnihilator": 1119,
+            "ClauseF2Axiom": 376,
+            "F2Xor": 7939,
+            "UnitOneForcesZero": 14,
+            "SubstAnnihilator": 4271,
+            "Deg3TransitivityAnnihilator": 40378,
+            "ConstOneAnnihilator": 71,
+            "ClauseMulAllZero": 50
+          },
+          "pruned_sub_step_counts": {
+            "ClauseAnnihilator": 277,
+            "ClauseF2Axiom": 241,
+            "F2Xor": 1138,
+            "UnitOneForcesZero": 7,
+            "SubstAnnihilator": 164,
+            "Deg3TransitivityAnnihilator": 520,
+            "ConstOneAnnihilator": 25,
+            "ClauseMulAllZero": 11
+          },
+          "mechanics": {
+            "emission_tag_counts": {
+              "init": 1332,
+              "wgt2_sig_by_rhs": 14,
+              "unit_prop": 86,
+              "subst": 164,
+              "fixed_zero_f2xor": 18,
+              "deg3": 520,
+              "const_one_ann": 25,
+              "const_one_ann_xor": 141,
+              "clause_mul_zero": 11,
+              "clause_mul_xor": 72
+            },
+            "emission_deg3_w_fixed": {
+              "w=0": 129,
+              "w=None": 374,
+              "w=1": 17
+            },
+            "semantic_replay_counts": {
+              "subst_both_free": 34,
+              "subst_both_fixed": 130,
+              "fixed_zero_f2xor": 18,
+              "fixed_w_deg3": 146,
+              "free_w_deg3": 374,
+              "fixed_mixed_f2xor": 1
+            },
+            "semantic_deg3_w_fixed": {
+              "w=0": 129,
+              "w=free": 374,
+              "w=1": 17
+            },
+            "semantic_subst_fixed_breakdown": {
+              "u=None,v=None,w=None": 34,
+              "u=0,v=0,w=None": 105,
+              "u=0,v=0,w=0": 23,
+              "u=0,v=0,w=1": 2
+            },
+            "fixed_zero_f2xor_in_pruned_cone": true,
+            "weight2_sig_by_rhs_in_pruned_cone": false,
+            "fixed_w_deg3_in_pruned_cone": true,
+            "contradiction_leaf": {
+              "kind": "F2Xor",
+              "lhs_weight": 1,
+              "rhs_weight": 1,
+              "lhs_rhs": 0,
+              "rhs_rhs": 1,
+              "contradiction_var": 534
+            },
+            "contradiction_emission_tag": [
+              "clause_mul_xor",
+              11
+            ]
+          }
+        },
+        {
+          "v": 102,
+          "tested_val": 1,
+          "forced_val": 0,
+          "raw_root_const_refs_count": 1,
+          "pruned_root_const_refs_count": 1,
+          "pruned_root_const_refs": [
+            [
+              279,
+              0
+            ]
+          ],
+          "raw_sub_steps_count": 51925,
+          "pruned_sub_steps_count": 2134,
+          "compression_ratio": 24.33,
+          "raw_sub_step_counts": {
+            "ClauseAnnihilator": 1119,
+            "ClauseF2Axiom": 376,
+            "F2Xor": 8328,
+            "UnitOneForcesZero": 57,
+            "UnitTwoZerosForceOne": 10,
+            "SubstAnnihilator": 19411,
+            "Deg3TransitivityAnnihilator": 22538,
+            "ConstOneAnnihilator": 29,
+            "ClauseMulAllZero": 56,
+            "UnitTwoOnesContradiction": 1
+          },
+          "pruned_sub_step_counts": {
+            "ClauseAnnihilator": 203,
+            "ClauseF2Axiom": 244,
+            "F2Xor": 1198,
+            "UnitOneForcesZero": 14,
+            "UnitTwoZerosForceOne": 3,
+            "SubstAnnihilator": 133,
+            "Deg3TransitivityAnnihilator": 306,
+            "ConstOneAnnihilator": 17,
+            "ClauseMulAllZero": 15,
+            "UnitTwoOnesContradiction": 1
+          },
+          "mechanics": {
+            "emission_tag_counts": {
+              "init": 1230,
+              "wgt2_sig_by_rhs": 17,
+              "unit_prop": 144,
+              "subst": 133,
+              "fixed_zero_f2xor": 19,
+              "deg3": 306,
+              "const_one_ann": 17,
+              "const_one_ann_xor": 167,
+              "clause_mul_zero": 15,
+              "clause_mul_xor": 79,
+              "weight2_sig_by_rhs": 7
+            },
+            "emission_deg3_w_fixed": {
+              "w=0": 91,
+              "w=None": 215
+            },
+            "semantic_replay_counts": {
+              "subst_both_free": 39,
+              "subst_both_fixed": 93,
+              "fixed_zero_f2xor": 19,
+              "fixed_w_deg3": 91,
+              "free_w_deg3": 215,
+              "weight2_sig_by_rhs": 8,
+              "subst_one_fixed": 1
+            },
+            "semantic_deg3_w_fixed": {
+              "w=0": 91,
+              "w=free": 215
+            },
+            "semantic_subst_fixed_breakdown": {
+              "u=None,v=None,w=None": 37,
+              "u=0,v=0,w=None": 72,
+              "u=0,v=0,w=0": 18,
+              "u=None,v=None,w=0": 2,
+              "u=0,v=0,w=1": 3,
+              "u=None,v=0,w=None": 1
+            },
+            "fixed_zero_f2xor_in_pruned_cone": true,
+            "weight2_sig_by_rhs_in_pruned_cone": true,
+            "fixed_w_deg3_in_pruned_cone": true,
+            "contradiction_leaf": {
+              "kind": "UnitTwoOnesContradiction",
+              "c_idx": 248,
+              "clause": [
+                282,
+                355,
+                390
+              ]
+            },
+            "contradiction_emission_tag": [
+              "unit_prop",
+              10
+            ]
+          }
+        }
+      ],
+      "any_cone_has_fixed_zero_f2xor": true,
+      "any_cone_has_weight2_sig_by_rhs": true,
+      "any_cone_has_fixed_w_deg3": true,
+      "runtime_sec": 0.4458
+    }
+  },
+  "section2_causal_ablation": {
+    "F4_600_s8727": {
+      "file": "F4_3sat_high_girth_t600_s20328727.opb",
+      "z3_ground_truth": {
+        "status": "UNSAT",
+        "runtime_sec": 0.0697
+      },
+      "budget_1x": 7072,
+      "budget_full": 4320992,
+      "baseline_plus_single": {
+        "baseline_algebra_rs": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 1.9987
+        },
+        "plus_fixed_zero_f2xor": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 2.8715
+        },
+        "plus_weight2_sig_by_rhs": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 2.31
+        },
+        "plus_fixed_w_deg3": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 2.0148
+        },
+        "plus_full_budget": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 5,
+          "probes_run": 1235,
+          "runtime_sec": 5.2932
+        },
+        "plus_max_rounds_32": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 32,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 2.0534
+        }
+      },
+      "full_minus_single": {
+        "full_verifier_rs": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.7648
+        },
+        "minus_fixed_zero_f2xor": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.6708
+        },
+        "minus_weight2_sig_by_rhs": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 1.0045
+        },
+        "minus_fixed_w_deg3": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 138,
+          "runtime_sec": 2.1575
+        },
+        "minus_full_budget_to_1x": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 32,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 3.2005
+        },
+        "minus_max_rounds_to_16": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 1,
+          "probes_run": 5,
+          "runtime_sec": 0.7827
+        }
+      },
+      "budget_multiplier_sweep": {
+        "verifier_rs_rules": [
+          {
+            "multiplier": "1",
+            "probe_budget": 7072,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 3.1401
+          },
+          {
+            "multiplier": "2",
+            "probe_budget": 14144,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 4.5003
+          },
+          {
+            "multiplier": "4",
+            "probe_budget": 28288,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 10.0377
+          },
+          {
+            "multiplier": "8",
+            "probe_budget": 56576,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 36.8215
+          },
+          {
+            "multiplier": "16",
+            "probe_budget": 113152,
+            "unsat": true,
+            "num_elims": 1,
+            "probes_run": 6,
+            "runtime_sec": 0.8384
+          },
+          {
+            "multiplier": "32",
+            "probe_budget": 226304,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.7414
+          },
+          {
+            "multiplier": "64",
+            "probe_budget": 452608,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.7469
+          },
+          {
+            "multiplier": "128",
+            "probe_budget": 905216,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.7445
+          },
+          {
+            "multiplier": "full",
+            "probe_budget": 4320992,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.7467
+          }
+        ],
+        "algebra_rs_rules": [
+          {
+            "multiplier": "1",
+            "probe_budget": 7072,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 2.0011
+          },
+          {
+            "multiplier": "2",
+            "probe_budget": 14144,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 2.8932
+          },
+          {
+            "multiplier": "4",
+            "probe_budget": 28288,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 3.5347
+          },
+          {
+            "multiplier": "8",
+            "probe_budget": 56576,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 3.683
+          },
+          {
+            "multiplier": "16",
+            "probe_budget": 113152,
+            "unsat": true,
+            "num_elims": 24,
+            "probes_run": 1514,
+            "runtime_sec": 8.3703
+          },
+          {
+            "multiplier": "32",
+            "probe_budget": 226304,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 1235,
+            "runtime_sec": 5.173
+          },
+          {
+            "multiplier": "64",
+            "probe_budget": 452608,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 1235,
+            "runtime_sec": 5.1447
+          },
+          {
+            "multiplier": "128",
+            "probe_budget": 905216,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 1235,
+            "runtime_sec": 5.1461
+          },
+          {
+            "multiplier": "full",
+            "probe_budget": 4320992,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 1235,
+            "runtime_sec": 5.1925
+          }
+        ]
+      },
+      "all_32_unsat_count": 16,
+      "minimal_sufficient_for_unsat": [
+        {
+          "features": [
+            "full_budget"
+          ],
+          "num_elims": 5,
+          "probes_run": 1235
+        }
+      ],
+      "minimal_sufficient_for_fast_2elim_2probe": [
+        {
+          "features": [
+            "fixed_w_deg3",
+            "full_budget",
+            "max_rounds_32"
+          ],
+          "num_elims": 2,
+          "probes_run": 2
+        }
+      ],
+      "full_budget_16_combos": [
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 5,
+          "probes_run": 1235,
+          "runtime_sec": 5.3263
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 8,
+          "probes_run": 224,
+          "runtime_sec": 2.0813
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 16,
+          "runtime_sec": 2.3872
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.871
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 18,
+          "probes_run": 188,
+          "runtime_sec": 3.2036
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 16,
+          "probes_run": 160,
+          "runtime_sec": 3.0301
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 6,
+          "runtime_sec": 1.0304
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.6578
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 138,
+          "runtime_sec": 2.1116
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 138,
+          "runtime_sec": 2.1079
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 6,
+          "runtime_sec": 0.9197
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.984
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 138,
+          "runtime_sec": 2.0845
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 138,
+          "runtime_sec": 2.0935
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 1,
+          "probes_run": 5,
+          "runtime_sec": 0.7587
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.7447
+        }
+      ]
+    },
+    "F4_600_s9736": {
+      "file": "F4_3sat_high_girth_t600_s20329736.opb",
+      "z3_ground_truth": {
+        "status": "UNSAT",
+        "runtime_sec": 0.0691
+      },
+      "budget_1x": 7072,
+      "budget_full": 4320992,
+      "baseline_plus_single": {
+        "baseline_algebra_rs": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 1.9901
+        },
+        "plus_fixed_zero_f2xor": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 2.8214
+        },
+        "plus_weight2_sig_by_rhs": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 2.268
+        },
+        "plus_fixed_w_deg3": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 1.9899
+        },
+        "plus_full_budget": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 19,
+          "probes_run": 497,
+          "runtime_sec": 3.7647
+        },
+        "plus_max_rounds_32": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 32,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 1.9851
+        }
+      },
+      "full_minus_single": {
+        "full_verifier_rs": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 1,
+          "probes_run": 1,
+          "runtime_sec": 0.7121
+        },
+        "minus_fixed_zero_f2xor": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.693
+        },
+        "minus_weight2_sig_by_rhs": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 1,
+          "probes_run": 1,
+          "runtime_sec": 0.6222
+        },
+        "minus_fixed_w_deg3": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 136,
+          "runtime_sec": 1.866
+        },
+        "minus_full_budget_to_1x": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 7072,
+          "max_rounds": 32,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1216,
+          "runtime_sec": 3.0794
+        },
+        "minus_max_rounds_to_16": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 4,
+          "runtime_sec": 0.9082
+        }
+      },
+      "budget_multiplier_sweep": {
+        "verifier_rs_rules": [
+          {
+            "multiplier": "1",
+            "probe_budget": 7072,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 3.0829
+          },
+          {
+            "multiplier": "2",
+            "probe_budget": 14144,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 4.3991
+          },
+          {
+            "multiplier": "4",
+            "probe_budget": 28288,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 10.1703
+          },
+          {
+            "multiplier": "8",
+            "probe_budget": 56576,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 36.5301
+          },
+          {
+            "multiplier": "16",
+            "probe_budget": 113152,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 4,
+            "runtime_sec": 0.9488
+          },
+          {
+            "multiplier": "32",
+            "probe_budget": 226304,
+            "unsat": true,
+            "num_elims": 1,
+            "probes_run": 1,
+            "runtime_sec": 0.6656
+          },
+          {
+            "multiplier": "64",
+            "probe_budget": 452608,
+            "unsat": true,
+            "num_elims": 1,
+            "probes_run": 1,
+            "runtime_sec": 0.727
+          },
+          {
+            "multiplier": "128",
+            "probe_budget": 905216,
+            "unsat": true,
+            "num_elims": 1,
+            "probes_run": 1,
+            "runtime_sec": 0.7262
+          },
+          {
+            "multiplier": "full",
+            "probe_budget": 4320992,
+            "unsat": true,
+            "num_elims": 1,
+            "probes_run": 1,
+            "runtime_sec": 0.7249
+          }
+        ],
+        "algebra_rs_rules": [
+          {
+            "multiplier": "1",
+            "probe_budget": 7072,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 2.0357
+          },
+          {
+            "multiplier": "2",
+            "probe_budget": 14144,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 2.9742
+          },
+          {
+            "multiplier": "4",
+            "probe_budget": 28288,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 3.5953
+          },
+          {
+            "multiplier": "8",
+            "probe_budget": 56576,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1216,
+            "runtime_sec": 3.7157
+          },
+          {
+            "multiplier": "16",
+            "probe_budget": 113152,
+            "unsat": false,
+            "num_elims": 1,
+            "probes_run": 2429,
+            "runtime_sec": 8.3715
+          },
+          {
+            "multiplier": "32",
+            "probe_budget": 226304,
+            "unsat": true,
+            "num_elims": 19,
+            "probes_run": 497,
+            "runtime_sec": 3.7505
+          },
+          {
+            "multiplier": "64",
+            "probe_budget": 452608,
+            "unsat": true,
+            "num_elims": 19,
+            "probes_run": 497,
+            "runtime_sec": 3.8236
+          },
+          {
+            "multiplier": "128",
+            "probe_budget": 905216,
+            "unsat": true,
+            "num_elims": 19,
+            "probes_run": 497,
+            "runtime_sec": 3.7852
+          },
+          {
+            "multiplier": "full",
+            "probe_budget": 4320992,
+            "unsat": true,
+            "num_elims": 19,
+            "probes_run": 497,
+            "runtime_sec": 3.7566
+          }
+        ]
+      },
+      "all_32_unsat_count": 16,
+      "minimal_sufficient_for_unsat": [
+        {
+          "features": [
+            "full_budget"
+          ],
+          "num_elims": 19,
+          "probes_run": 497
+        }
+      ],
+      "minimal_sufficient_for_fast_2elim_2probe": [
+        {
+          "features": [
+            "fixed_w_deg3",
+            "full_budget",
+            "max_rounds_32"
+          ],
+          "num_elims": 2,
+          "probes_run": 2
+        }
+      ],
+      "full_budget_16_combos": [
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 19,
+          "probes_run": 497,
+          "runtime_sec": 3.7154
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 11,
+          "probes_run": 271,
+          "runtime_sec": 2.8222
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 4,
+          "runtime_sec": 0.9619
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.903
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 7,
+          "probes_run": 191,
+          "runtime_sec": 2.1845
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 10,
+          "probes_run": 164,
+          "runtime_sec": 2.4363
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 4,
+          "runtime_sec": 0.8358
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.6925
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 5,
+          "probes_run": 145,
+          "runtime_sec": 2.4809
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 136,
+          "runtime_sec": 2.1457
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 9,
+          "runtime_sec": 1.6811
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 1,
+          "probes_run": 1,
+          "runtime_sec": 0.6174
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 144,
+          "runtime_sec": 2.1492
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 136,
+          "runtime_sec": 1.8582
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 4,
+          "runtime_sec": 0.9127
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 4320992,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 1,
+          "probes_run": 1,
+          "runtime_sec": 0.7062
+        }
+      ]
+    },
+    "F1_600_s0565": {
+      "file": "F1_random_crit_n600_s20310565.opb",
+      "z3_ground_truth": {
+        "status": "UNSAT",
+        "runtime_sec": 0.0876
+      },
+      "budget_1x": 6032,
+      "budget_full": 3625232,
+      "baseline_plus_single": {
+        "baseline_algebra_rs": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 6032,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1200,
+          "runtime_sec": 1.0762
+        },
+        "plus_fixed_zero_f2xor": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 6032,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1200,
+          "runtime_sec": 1.1779
+        },
+        "plus_weight2_sig_by_rhs": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 6032,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1200,
+          "runtime_sec": 1.2021
+        },
+        "plus_fixed_w_deg3": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 6032,
+          "max_rounds": 16,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1200,
+          "runtime_sec": 1.0655
+        },
+        "plus_full_budget": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 5,
+          "probes_run": 21,
+          "runtime_sec": 0.589
+        },
+        "plus_max_rounds_32": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 6032,
+          "max_rounds": 32,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1200,
+          "runtime_sec": 1.0722
+        }
+      },
+      "full_minus_single": {
+        "full_verifier_rs": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.2196
+        },
+        "minus_fixed_zero_f2xor": {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.4421
+        },
+        "minus_weight2_sig_by_rhs": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.3654
+        },
+        "minus_fixed_w_deg3": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.3187
+        },
+        "minus_full_budget_to_1x": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "1x",
+          "probe_budget_val": 6032,
+          "max_rounds": 32,
+          "unsat": false,
+          "num_elims": 0,
+          "probes_run": 1200,
+          "runtime_sec": 1.3064
+        },
+        "minus_max_rounds_to_16": {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.3175
+        }
+      },
+      "budget_multiplier_sweep": {
+        "verifier_rs_rules": [
+          {
+            "multiplier": "1",
+            "probe_budget": 6032,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1200,
+            "runtime_sec": 1.3186
+          },
+          {
+            "multiplier": "2",
+            "probe_budget": 12064,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1200,
+            "runtime_sec": 1.7537
+          },
+          {
+            "multiplier": "4",
+            "probe_budget": 24128,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1200,
+            "runtime_sec": 4.7943
+          },
+          {
+            "multiplier": "8",
+            "probe_budget": 48256,
+            "unsat": true,
+            "num_elims": 3,
+            "probes_run": 24,
+            "runtime_sec": 0.674
+          },
+          {
+            "multiplier": "16",
+            "probe_budget": 96512,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.2251
+          },
+          {
+            "multiplier": "32",
+            "probe_budget": 193024,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.2265
+          },
+          {
+            "multiplier": "64",
+            "probe_budget": 386048,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.2264
+          },
+          {
+            "multiplier": "128",
+            "probe_budget": 772096,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.2343
+          },
+          {
+            "multiplier": "full",
+            "probe_budget": 3625232,
+            "unsat": true,
+            "num_elims": 2,
+            "probes_run": 2,
+            "runtime_sec": 0.243
+          }
+        ],
+        "algebra_rs_rules": [
+          {
+            "multiplier": "1",
+            "probe_budget": 6032,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1200,
+            "runtime_sec": 1.0991
+          },
+          {
+            "multiplier": "2",
+            "probe_budget": 12064,
+            "unsat": false,
+            "num_elims": 0,
+            "probes_run": 1200,
+            "runtime_sec": 1.5465
+          },
+          {
+            "multiplier": "4",
+            "probe_budget": 24128,
+            "unsat": false,
+            "num_elims": 1,
+            "probes_run": 2397,
+            "runtime_sec": 4.1307
+          },
+          {
+            "multiplier": "8",
+            "probe_budget": 48256,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 28,
+            "runtime_sec": 0.3811
+          },
+          {
+            "multiplier": "16",
+            "probe_budget": 96512,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 21,
+            "runtime_sec": 0.4673
+          },
+          {
+            "multiplier": "32",
+            "probe_budget": 193024,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 21,
+            "runtime_sec": 0.6036
+          },
+          {
+            "multiplier": "64",
+            "probe_budget": 386048,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 21,
+            "runtime_sec": 0.6022
+          },
+          {
+            "multiplier": "128",
+            "probe_budget": 772096,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 21,
+            "runtime_sec": 0.6062
+          },
+          {
+            "multiplier": "full",
+            "probe_budget": 3625232,
+            "unsat": true,
+            "num_elims": 5,
+            "probes_run": 21,
+            "runtime_sec": 0.6055
+          }
+        ]
+      },
+      "all_32_unsat_count": 16,
+      "minimal_sufficient_for_unsat": [
+        {
+          "features": [
+            "full_budget"
+          ],
+          "num_elims": 5,
+          "probes_run": 21
+        }
+      ],
+      "minimal_sufficient_for_fast_2elim_2probe": [
+        {
+          "features": [
+            "fixed_zero_f2xor",
+            "full_budget",
+            "max_rounds_32"
+          ],
+          "num_elims": 2,
+          "probes_run": 2
+        }
+      ],
+      "full_budget_16_combos": [
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 5,
+          "probes_run": 21,
+          "runtime_sec": 0.5889
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 8,
+          "probes_run": 18,
+          "runtime_sec": 0.4672
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 8,
+          "probes_run": 8,
+          "runtime_sec": 0.7335
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 8,
+          "probes_run": 8,
+          "runtime_sec": 0.7345
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 7,
+          "probes_run": 7,
+          "runtime_sec": 0.6572
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 6,
+          "probes_run": 6,
+          "runtime_sec": 0.4978
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 4,
+          "probes_run": 4,
+          "runtime_sec": 0.5329
+        },
+        {
+          "fixed_zero_f2xor": false,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.4415
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.398
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.3137
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.4621
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": false,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.365
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.4062
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": false,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.3195
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 16,
+          "unsat": true,
+          "num_elims": 3,
+          "probes_run": 3,
+          "runtime_sec": 0.3183
+        },
+        {
+          "fixed_zero_f2xor": true,
+          "weight2_sig_by_rhs": true,
+          "fixed_w_deg3": true,
+          "probe_budget_mode": "full",
+          "probe_budget_val": 3625232,
+          "max_rounds": 32,
+          "unsat": true,
+          "num_elims": 2,
+          "probes_run": 2,
+          "runtime_sec": 0.2253
+        }
+      ]
+    }
+  },
+  "section3_structural_diagnosis": {
+    "F4_600_s8727": {
+      "n_vars": 610,
+      "m_clauses": 441,
+      "n_base_3sat_vars": 32,
+      "m_base_3sat_clauses": 136,
+      "const_0_var": 101,
+      "const_1_var": 320,
+      "full_g_hyp": 1,
+      "full_g_hyp_non_degen": 4,
+      "full_degree_histogram": {
+        "1": 273,
+        "2": 272,
+        "4": 2,
+        "5": 6,
+        "6": 12,
+        "7": 10,
+        "8": 19,
+        "9": 11,
+        "10": 3,
+        "11": 1,
+        "34": 1
+      },
+      "role_degree_summary": {
+        "aux_c": {
+          "count": 136,
+          "min_deg": 2,
+          "max_deg": 2,
+          "mean_deg": 2.0
+        },
+        "aux_a": {
+          "count": 136,
+          "min_deg": 1,
+          "max_deg": 1,
+          "mean_deg": 1.0
+        },
+        "aux_d": {
+          "count": 136,
+          "min_deg": 1,
+          "max_deg": 1,
+          "mean_deg": 1.0
+        },
+        "aux_b": {
+          "count": 136,
+          "min_deg": 2,
+          "max_deg": 2,
+          "mean_deg": 2.0
+        },
+        "base_var": {
+          "count": 32,
+          "min_deg": 5,
+          "max_deg": 10,
+          "mean_deg": 7.38
+        },
+        "neg_var": {
+          "count": 32,
+          "min_deg": 4,
+          "max_deg": 11,
+          "mean_deg": 7.38
+        },
+        "const_0": {
+          "count": 1,
+          "min_deg": 34,
+          "max_deg": 34,
+          "mean_deg": 34.0
+        },
+        "const_1": {
+          "count": 1,
+          "min_deg": 1,
+          "max_deg": 1,
+          "mean_deg": 1.0
+        }
+      },
+      "pruned_root_profile": {
+        "cone_vars_count": 429,
+        "cone_clauses_count": 298,
+        "cone_var_roles": {
+          "aux_c": 96,
+          "aux_d": 90,
+          "aux_b": 92,
+          "aux_a": 85,
+          "base_var": 32,
+          "neg_var": 32,
+          "const_0": 1,
+          "const_1": 1
+        },
+        "cone_clause_types": {
+          "negation_gate": 32,
+          "3or_seg1": 85,
+          "3or_seg3": 90,
+          "3or_seg2": 90,
+          "const_gadget": 1
+        },
+        "touched_3sat_clauses_count": 97,
+        "total_3sat_clauses": 136,
+        "cone_g_hyp": 1,
+        "cone_g_hyp_non_degen": 4,
+        "deg3_clause_types": {
+          "negation_gate": 257,
+          "3or_seg1": 38,
+          "3or_seg2": 304,
+          "3or_seg3": 81
+        },
+        "deg3_fixed_w_clause_types": {
+          "negation_gate": 64,
+          "3or_seg1": 16,
+          "3or_seg2": 48,
+          "3or_seg3": 60
+        },
+        "deg3_fixed_w_roles": {
+          "aux_c": 23,
+          "const_0": 109,
+          "neg_var": 35,
+          "aux_d": 16,
+          "aux_b": 5
+        },
+        "deg3_on_2clause_with_fixed_zero": 357,
+        "deg3_crossing_neg_gate_with_fixed_w0": 64
+      },
+      "pruned_fle_subproof_profiles": [
+        {
+          "cone_vars_count": 555,
+          "cone_clauses_count": 395,
+          "cone_var_roles": {
+            "aux_c": 123,
+            "aux_d": 121,
+            "aux_b": 125,
+            "aux_a": 120,
+            "base_var": 32,
+            "neg_var": 32,
+            "const_0": 1,
+            "const_1": 1
+          },
+          "cone_clause_types": {
+            "negation_gate": 32,
+            "3or_seg1": 120,
+            "3or_seg3": 121,
+            "3or_seg2": 122
+          },
+          "touched_3sat_clauses_count": 125,
+          "total_3sat_clauses": 136,
+          "cone_g_hyp": 4,
+          "cone_g_hyp_non_degen": 4,
+          "deg3_clause_types": {
+            "negation_gate": 389,
+            "3or_seg1": 108,
+            "3or_seg2": 564,
+            "3or_seg3": 73
+          },
+          "deg3_fixed_w_clause_types": {
+            "negation_gate": 98,
+            "3or_seg1": 41,
+            "3or_seg2": 44,
+            "3or_seg3": 45
+          },
+          "deg3_fixed_w_roles": {
+            "base_var": 34,
+            "const_0": 122,
+            "aux_b": 41,
+            "aux_c": 30,
+            "const_1": 1
+          },
+          "deg3_on_2clause_with_fixed_zero": 460,
+          "deg3_crossing_neg_gate_with_fixed_w0": 98,
+          "probed_var": 380,
+          "probed_var_role": [
+            "neg_var",
+            28
+          ],
+          "probed_var_degree": 11
+        },
+        {
+          "cone_vars_count": 485,
+          "cone_clauses_count": 339,
+          "cone_var_roles": {
+            "aux_c": 109,
+            "aux_a": 98,
+            "aux_d": 102,
+            "aux_b": 110,
+            "base_var": 32,
+            "neg_var": 32,
+            "const_0": 1,
+            "const_1": 1
+          },
+          "cone_clause_types": {
+            "negation_gate": 31,
+            "3or_seg1": 98,
+            "3or_seg3": 102,
+            "3or_seg2": 108
+          },
+          "touched_3sat_clauses_count": 111,
+          "total_3sat_clauses": 136,
+          "cone_g_hyp": 4,
+          "cone_g_hyp_non_degen": 4,
+          "deg3_clause_types": {
+            "negation_gate": 313,
+            "3or_seg1": 49,
+            "3or_seg2": 440,
+            "3or_seg3": 66
+          },
+          "deg3_fixed_w_clause_types": {
+            "negation_gate": 64,
+            "3or_seg1": 18,
+            "3or_seg2": 55,
+            "3or_seg3": 37
+          },
+          "deg3_fixed_w_roles": {
+            "aux_b": 34,
+            "aux_c": 38,
+            "const_0": 88,
+            "aux_d": 12,
+            "base_var": 2
+          },
+          "deg3_on_2clause_with_fixed_zero": 412,
+          "deg3_crossing_neg_gate_with_fixed_w0": 64,
+          "probed_var": 348,
+          "probed_var_role": [
+            "neg_var",
+            27
+          ],
+          "probed_var_degree": 10
+        }
+      ]
+    },
+    "F4_600_s9736": {
+      "n_vars": 610,
+      "m_clauses": 441,
+      "n_base_3sat_vars": 32,
+      "m_base_3sat_clauses": 136,
+      "const_0_var": 397,
+      "const_1_var": 220,
+      "full_g_hyp": 1,
+      "full_g_hyp_non_degen": 4,
+      "full_degree_histogram": {
+        "1": 273,
+        "2": 272,
+        "3": 1,
+        "4": 3,
+        "5": 9,
+        "6": 8,
+        "7": 13,
+        "8": 8,
+        "9": 12,
+        "10": 9,
+        "11": 1,
+        "34": 1
+      },
+      "role_degree_summary": {
+        "aux_c": {
+          "count": 136,
+          "min_deg": 2,
+          "max_deg": 2,
+          "mean_deg": 2.0
+        },
+        "neg_var": {
+          "count": 32,
+          "min_deg": 4,
+          "max_deg": 11,
+          "mean_deg": 6.69
+        },
+        "aux_a": {
+          "count": 136,
+          "min_deg": 1,
+          "max_deg": 1,
+          "mean_deg": 1.0
+        },
+        "aux_b": {
+          "count": 136,
+          "min_deg": 2,
+          "max_deg": 2,
+          "mean_deg": 2.0
+        },
+        "aux_d": {
+          "count": 136,
+          "min_deg": 1,
+          "max_deg": 1,
+          "mean_deg": 1.0
+        },
+        "base_var": {
+          "count": 32,
+          "min_deg": 3,
+          "max_deg": 10,
+          "mean_deg": 8.06
+        },
+        "const_1": {
+          "count": 1,
+          "min_deg": 1,
+          "max_deg": 1,
+          "mean_deg": 1.0
+        },
+        "const_0": {
+          "count": 1,
+          "min_deg": 34,
+          "max_deg": 34,
+          "mean_deg": 34.0
+        }
+      },
+      "pruned_root_profile": {
+        "cone_vars_count": 470,
+        "cone_clauses_count": 331,
+        "cone_var_roles": {
+          "aux_c": 105,
+          "neg_var": 32,
+          "aux_a": 97,
+          "aux_b": 103,
+          "aux_d": 99,
+          "base_var": 32,
+          "const_1": 1,
+          "const_0": 1
+        },
+        "cone_clause_types": {
+          "3or_seg3": 99,
+          "3or_seg1": 97,
+          "3or_seg2": 102,
+          "negation_gate": 32,
+          "const_gadget": 1
+        },
+        "touched_3sat_clauses_count": 106,
+        "total_3sat_clauses": 136,
+        "cone_g_hyp": 1,
+        "cone_g_hyp_non_degen": 4,
+        "deg3_clause_types": {
+          "negation_gate": 325,
+          "3or_seg1": 125,
+          "3or_seg2": 511,
+          "3or_seg3": 36
+        },
+        "deg3_fixed_w_clause_types": {
+          "negation_gate": 85,
+          "3or_seg1": 84,
+          "3or_seg2": 33,
+          "3or_seg3": 22
+        },
+        "deg3_fixed_w_roles": {
+          "neg_var": 88,
+          "const_0": 121,
+          "aux_c": 15
+        },
+        "deg3_on_2clause_with_fixed_zero": 391,
+        "deg3_crossing_neg_gate_with_fixed_w0": 85
+      },
+      "pruned_fle_subproof_profiles": [
+        {
+          "cone_vars_count": 549,
+          "cone_clauses_count": 389,
+          "cone_var_roles": {
+            "aux_c": 124,
+            "neg_var": 32,
+            "aux_a": 115,
+            "aux_b": 123,
+            "aux_d": 121,
+            "base_var": 32,
+            "const_1": 1,
+            "const_0": 1
+          },
+          "cone_clause_types": {
+            "3or_seg3": 121,
+            "3or_seg1": 115,
+            "3or_seg2": 121,
+            "negation_gate": 32
+          },
+          "touched_3sat_clauses_count": 126,
+          "total_3sat_clauses": 136,
+          "cone_g_hyp": 4,
+          "cone_g_hyp_non_degen": 4,
+          "deg3_clause_types": {
+            "3or_seg3": 69,
+            "negation_gate": 368,
+            "3or_seg1": 66,
+            "3or_seg2": 686
+          },
+          "deg3_fixed_w_clause_types": {
+            "3or_seg3": 31,
+            "negation_gate": 91,
+            "3or_seg1": 35,
+            "3or_seg2": 96
+          },
+          "deg3_fixed_w_roles": {
+            "const_0": 131,
+            "aux_b": 81,
+            "aux_c": 36,
+            "aux_a": 2,
+            "aux_d": 2,
+            "base_var": 1
+          },
+          "deg3_on_2clause_with_fixed_zero": 523,
+          "deg3_crossing_neg_gate_with_fixed_w0": 91,
+          "probed_var": 262,
+          "probed_var_role": [
+            "neg_var",
+            28
+          ],
+          "probed_var_degree": 11
+        }
+      ]
+    }
+  },
+  "section4_cross_family_sweep": {
+    "summary_by_family": {
+      "F1_random_crit": {
+        "total": 18,
+        "gt_unsat": 4,
+        "gt_sat": 14,
+        "refuted_root": 3,
+        "refuted_fle": 1,
+        "unresolved_full_scan": 5,
+        "timed_out_probe_scan": 9
+      },
+      "F2_planted_hard": {
+        "total": 15,
+        "gt_unsat": 0,
+        "gt_sat": 15,
+        "refuted_root": 0,
+        "refuted_fle": 0,
+        "unresolved_full_scan": 10,
+        "timed_out_probe_scan": 5
+      },
+      "F4_3sat_high_girth": {
+        "total": 15,
+        "gt_unsat": 4,
+        "gt_sat": 11,
+        "refuted_root": 0,
+        "refuted_fle": 4,
+        "unresolved_full_scan": 5,
+        "timed_out_probe_scan": 6
+      },
+      "F6_hybrid_f2_z_unsat": {
+        "total": 3,
+        "gt_unsat": 3,
+        "gt_sat": 0,
+        "refuted_root": 0,
+        "refuted_fle": 1,
+        "unresolved_full_scan": 0,
+        "timed_out_probe_scan": 2
+      },
+      "synthetic_g5": {
+        "total": 3,
+        "gt_unsat": 1,
+        "gt_sat": 2,
+        "refuted_root": 0,
+        "refuted_fle": 1,
+        "unresolved_full_scan": 1,
+        "timed_out_probe_scan": 1
+      },
+      "synthetic_g6": {
+        "total": 2,
+        "gt_unsat": 0,
+        "gt_sat": 2,
+        "refuted_root": 0,
+        "refuted_fle": 0,
+        "unresolved_full_scan": 2,
+        "timed_out_probe_scan": 0
+      }
+    },
+    "instances": [
+      {
+        "label": "F1_random_crit_n150_s20262133.opb",
+        "family": "F1_random_crit",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 292,
+        "timed_out": false,
+        "raw_root_steps": 1868,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 2.0
+      },
+      {
+        "label": "F1_random_crit_n150_s20263142.opb",
+        "family": "F1_random_crit",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 248,
+        "timed_out": false,
+        "raw_root_steps": 5137,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.9486
+      },
+      {
+        "label": "F1_random_crit_n150_s20264151.opb",
+        "family": "F1_random_crit",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 262,
+        "timed_out": false,
+        "raw_root_steps": 4900,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 2.0649
+      },
+      {
+        "label": "F1_random_crit_n150_s20265160.opb",
+        "family": "F1_random_crit",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 294,
+        "timed_out": false,
+        "raw_root_steps": 2060,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.7955
+      },
+      {
+        "label": "F1_random_crit_n150_s20266169.opb",
+        "family": "F1_random_crit",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 300,
+        "timed_out": false,
+        "raw_root_steps": 848,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.9336
+      },
+      {
+        "label": "F1_random_crit_n150_s20267178.opb",
+        "family": "F1_random_crit",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_ROOT",
+        "unsat": true,
+        "num_elims": 0,
+        "probes_run": 0,
+        "timed_out": false,
+        "raw_root_steps": 2800,
+        "pruned_root_steps": 392,
+        "pruned_combined_steps": 392,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 48,
+          "ClauseF2Axiom": 59,
+          "F2Xor": 228,
+          "SubstAnnihilator": 7,
+          "Deg3TransitivityAnnihilator": 39,
+          "ClauseMulAllZero": 9,
+          "UnitOneForcesZero": 2
+        },
+        "runtime_sec": 0.0028
+      },
+      {
+        "label": "F1_random_crit_n300_s20286349.opb",
+        "family": "F1_random_crit",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 2,
+        "probes_run": 85,
+        "timed_out": true,
+        "raw_root_steps": 17970,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0212
+      },
+      {
+        "label": "F1_random_crit_n300_s20287358.opb",
+        "family": "F1_random_crit",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 3,
+        "probes_run": 68,
+        "timed_out": true,
+        "raw_root_steps": 6743,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0909
+      },
+      {
+        "label": "F1_random_crit_n300_s20288367.opb",
+        "family": "F1_random_crit",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_ROOT",
+        "unsat": true,
+        "num_elims": 0,
+        "probes_run": 0,
+        "timed_out": false,
+        "raw_root_steps": 11758,
+        "pruned_root_steps": 1157,
+        "pruned_combined_steps": 1157,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 139,
+          "ClauseF2Axiom": 123,
+          "F2Xor": 531,
+          "Deg3TransitivityAnnihilator": 294,
+          "ClauseMulAllZero": 20,
+          "SubstAnnihilator": 26,
+          "UnitOneForcesZero": 13,
+          "ConstOneAnnihilator": 6,
+          "UnitTwoZerosForceOne": 5
+        },
+        "runtime_sec": 0.015
+      },
+      {
+        "label": "F1_random_crit_n300_s20289376.opb",
+        "family": "F1_random_crit",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 128,
+        "timed_out": true,
+        "raw_root_steps": 28852,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0123
+      },
+      {
+        "label": "F1_random_crit_n300_s20290385.opb",
+        "family": "F1_random_crit",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 4,
+        "probes_run": 79,
+        "timed_out": true,
+        "raw_root_steps": 24575,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0323
+      },
+      {
+        "label": "F1_random_crit_n300_s20291394.opb",
+        "family": "F1_random_crit",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 125,
+        "timed_out": true,
+        "raw_root_steps": 28153,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0096
+      },
+      {
+        "label": "F1_random_crit_n600_s20310565.opb",
+        "family": "F1_random_crit",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 2,
+        "probes_run": 2,
+        "timed_out": false,
+        "raw_root_steps": 30080,
+        "pruned_root_steps": 2433,
+        "pruned_combined_steps": 6950,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 300,
+          "ClauseF2Axiom": 236,
+          "F2Xor": 973,
+          "SubstAnnihilator": 127,
+          "Deg3TransitivityAnnihilator": 670,
+          "FailedLiteralElim": 2,
+          "EquivAnnihilatorZero": 2,
+          "ClauseMulAllZero": 21,
+          "ConstOneAnnihilator": 5,
+          "UnitOneForcesZero": 54,
+          "UnitTwoZerosForceOne": 42,
+          "UnitTwoOnesContradiction": 1
+        },
+        "runtime_sec": 0.4185
+      },
+      {
+        "label": "F1_random_crit_n600_s20311574.opb",
+        "family": "F1_random_crit",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_ROOT",
+        "unsat": true,
+        "num_elims": 0,
+        "probes_run": 0,
+        "timed_out": false,
+        "raw_root_steps": 46696,
+        "pruned_root_steps": 2101,
+        "pruned_combined_steps": 2101,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 288,
+          "ClauseF2Axiom": 229,
+          "F2Xor": 809,
+          "SubstAnnihilator": 42,
+          "Deg3TransitivityAnnihilator": 706,
+          "ClauseMulAllZero": 25,
+          "EquivAnnihilatorZero": 2
+        },
+        "runtime_sec": 0.0691
+      },
+      {
+        "label": "F1_random_crit_n600_s20312583.opb",
+        "family": "F1_random_crit",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 8,
+        "probes_run": 16,
+        "timed_out": true,
+        "raw_root_steps": 15718,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.1706
+      },
+      {
+        "label": "F1_random_crit_n600_s20313592.opb",
+        "family": "F1_random_crit",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 389,
+        "timed_out": true,
+        "raw_root_steps": 3175,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0086
+      },
+      {
+        "label": "F1_random_crit_n600_s20314601.opb",
+        "family": "F1_random_crit",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 13,
+        "timed_out": true,
+        "raw_root_steps": 71165,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0156
+      },
+      {
+        "label": "F1_random_crit_n600_s20315610.opb",
+        "family": "F1_random_crit",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 160,
+        "timed_out": true,
+        "raw_root_steps": 3945,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0046
+      },
+      {
+        "label": "F2_planted_hard_n150_s20268187.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 300,
+        "timed_out": false,
+        "raw_root_steps": 574,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.4112
+      },
+      {
+        "label": "F2_planted_hard_n150_s20269196.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 300,
+        "timed_out": false,
+        "raw_root_steps": 533,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.3647
+      },
+      {
+        "label": "F2_planted_hard_n150_s20270205.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 300,
+        "timed_out": false,
+        "raw_root_steps": 636,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.4024
+      },
+      {
+        "label": "F2_planted_hard_n150_s20271214.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 300,
+        "timed_out": false,
+        "raw_root_steps": 553,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.3488
+      },
+      {
+        "label": "F2_planted_hard_n150_s20272223.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 150,
+        "m_clauses": 94,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 300,
+        "timed_out": false,
+        "raw_root_steps": 556,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.3641
+      },
+      {
+        "label": "F2_planted_hard_n300_s20292403.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 600,
+        "timed_out": false,
+        "raw_root_steps": 1079,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.6083
+      },
+      {
+        "label": "F2_planted_hard_n300_s20293412.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 600,
+        "timed_out": false,
+        "raw_root_steps": 1092,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.5505
+      },
+      {
+        "label": "F2_planted_hard_n300_s20294421.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 600,
+        "timed_out": false,
+        "raw_root_steps": 1350,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.6762
+      },
+      {
+        "label": "F2_planted_hard_n300_s20295430.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 600,
+        "timed_out": false,
+        "raw_root_steps": 1179,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.4827
+      },
+      {
+        "label": "F2_planted_hard_n300_s20296439.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 300,
+        "m_clauses": 188,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 600,
+        "timed_out": false,
+        "raw_root_steps": 1111,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.6502
+      },
+      {
+        "label": "F2_planted_hard_n600_s20316619.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 524,
+        "timed_out": true,
+        "raw_root_steps": 2367,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0004
+      },
+      {
+        "label": "F2_planted_hard_n600_s20317628.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 489,
+        "timed_out": true,
+        "raw_root_steps": 2369,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0112
+      },
+      {
+        "label": "F2_planted_hard_n600_s20318637.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 597,
+        "timed_out": true,
+        "raw_root_steps": 2221,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0049
+      },
+      {
+        "label": "F2_planted_hard_n600_s20319646.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 487,
+        "timed_out": true,
+        "raw_root_steps": 2154,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0066
+      },
+      {
+        "label": "F2_planted_hard_n600_s20320655.opb",
+        "family": "F2_planted_hard",
+        "n_vars": 600,
+        "m_clauses": 376,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 563,
+        "timed_out": true,
+        "raw_root_steps": 2207,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0045
+      },
+      {
+        "label": "F4_3sat_high_girth_t150_s20279286.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 154,
+        "m_clauses": 111,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 82,
+        "timed_out": false,
+        "raw_root_steps": 12424,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.9999
+      },
+      {
+        "label": "F4_3sat_high_girth_t150_s20280295.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 154,
+        "m_clauses": 111,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 162,
+        "timed_out": false,
+        "raw_root_steps": 11781,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 1.9738
+      },
+      {
+        "label": "F4_3sat_high_girth_t150_s20281304.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 154,
+        "m_clauses": 111,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 33,
+        "timed_out": false,
+        "raw_root_steps": 12642,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.4416
+      },
+      {
+        "label": "F4_3sat_high_girth_t150_s20282313.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 154,
+        "m_clauses": 111,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 182,
+        "timed_out": false,
+        "raw_root_steps": 11145,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 2.0392
+      },
+      {
+        "label": "F4_3sat_high_girth_t150_s20283322.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 154,
+        "m_clauses": 111,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 65,
+        "timed_out": false,
+        "raw_root_steps": 12329,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.811
+      },
+      {
+        "label": "F4_3sat_high_girth_t300_s20303502.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 306,
+        "m_clauses": 221,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 77,
+        "timed_out": true,
+        "raw_root_steps": 43211,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0032
+      },
+      {
+        "label": "F4_3sat_high_girth_t300_s20304511.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 306,
+        "m_clauses": 221,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 1,
+        "probes_run": 1,
+        "timed_out": false,
+        "raw_root_steps": 14403,
+        "pruned_root_steps": 457,
+        "pruned_combined_steps": 954,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseF2Axiom": 54,
+          "ClauseAnnihilator": 96,
+          "F2Xor": 134,
+          "DupLiteralZero": 1,
+          "FailedLiteralElim": 1,
+          "UnitOneForcesZero": 8,
+          "SubstAnnihilator": 36,
+          "Deg3TransitivityAnnihilator": 113,
+          "ConstOneAnnihilator": 3,
+          "ClauseMulAllZero": 5,
+          "UnitTwoZerosForceOne": 5,
+          "UnitTwoOnesContradiction": 1
+        },
+        "runtime_sec": 0.0685
+      },
+      {
+        "label": "F4_3sat_high_girth_t300_s20305520.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 306,
+        "m_clauses": 221,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 1,
+        "probes_run": 1,
+        "timed_out": false,
+        "raw_root_steps": 48970,
+        "pruned_root_steps": 605,
+        "pruned_combined_steps": 1233,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseF2Axiom": 98,
+          "ClauseAnnihilator": 58,
+          "F2Xor": 331,
+          "DupLiteralZero": 1,
+          "FailedLiteralElim": 1,
+          "UnitOneForcesZero": 15,
+          "SubstAnnihilator": 42,
+          "ClauseMulAllZero": 1,
+          "Deg3TransitivityAnnihilator": 53,
+          "ConstOneAnnihilator": 5
+        },
+        "runtime_sec": 0.1164
+      },
+      {
+        "label": "F4_3sat_high_girth_t300_s20306529.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 306,
+        "m_clauses": 221,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 57,
+        "timed_out": true,
+        "raw_root_steps": 37405,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0104
+      },
+      {
+        "label": "F4_3sat_high_girth_t300_s20307538.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 306,
+        "m_clauses": 221,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 64,
+        "timed_out": true,
+        "raw_root_steps": 35780,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0244
+      },
+      {
+        "label": "F4_3sat_high_girth_t600_s20327718.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 610,
+        "m_clauses": 441,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 1,
+        "probes_run": 9,
+        "timed_out": true,
+        "raw_root_steps": 13256,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.0656
+      },
+      {
+        "label": "F4_3sat_high_girth_t600_s20328727.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 610,
+        "m_clauses": 441,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 2,
+        "probes_run": 2,
+        "timed_out": false,
+        "raw_root_steps": 192158,
+        "pruned_root_steps": 1948,
+        "pruned_combined_steps": 6833,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 343,
+          "ClauseF2Axiom": 161,
+          "F2Xor": 530,
+          "DupLiteralZero": 1,
+          "FailedLiteralElim": 2,
+          "UnitOneForcesZero": 13,
+          "SubstAnnihilator": 192,
+          "Deg3TransitivityAnnihilator": 680,
+          "ClauseMulAllZero": 16,
+          "ConstOneAnnihilator": 8,
+          "EquivAnnihilatorZero": 2
+        },
+        "runtime_sec": 1.2369
+      },
+      {
+        "label": "F4_3sat_high_girth_t600_s20329736.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 610,
+        "m_clauses": 441,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 1,
+        "probes_run": 1,
+        "timed_out": false,
+        "raw_root_steps": 191668,
+        "pruned_root_steps": 2105,
+        "pruned_combined_steps": 4660,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 386,
+          "ClauseF2Axiom": 140,
+          "F2Xor": 432,
+          "DupLiteralZero": 1,
+          "FailedLiteralElim": 1,
+          "UnitOneForcesZero": 6,
+          "SubstAnnihilator": 118,
+          "Deg3TransitivityAnnihilator": 997,
+          "ClauseMulAllZero": 17,
+          "ConstOneAnnihilator": 7
+        },
+        "runtime_sec": 1.1601
+      },
+      {
+        "label": "F4_3sat_high_girth_t600_s20330745.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 610,
+        "m_clauses": 441,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 2,
+        "probes_run": 8,
+        "timed_out": true,
+        "raw_root_steps": 115547,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 5.1411
+      },
+      {
+        "label": "F4_3sat_high_girth_t600_s20331754.opb",
+        "family": "F4_3sat_high_girth",
+        "n_vars": 610,
+        "m_clauses": 441,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 14,
+        "timed_out": true,
+        "raw_root_steps": 3269,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 4.2568
+      },
+      {
+        "label": "F6_hybrid_f2_z_unsat_trap_t150_s20262134.opb",
+        "family": "F6_hybrid_f2_z_unsat",
+        "n_vars": 264,
+        "m_clauses": 193,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 1,
+        "probes_run": 17,
+        "timed_out": false,
+        "raw_root_steps": 20505,
+        "pruned_root_steps": 821,
+        "pruned_combined_steps": 1078,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 235,
+          "ClauseF2Axiom": 61,
+          "F2Xor": 194,
+          "DupLiteralZero": 1,
+          "SubstAnnihilator": 23,
+          "Deg3TransitivityAnnihilator": 276,
+          "ClauseMulAllZero": 5,
+          "UnitOneForcesZero": 12,
+          "ConstOneAnnihilator": 13,
+          "FailedLiteralElim": 1
+        },
+        "runtime_sec": 0.7403
+      },
+      {
+        "label": "F6_hybrid_f2_z_unsat_trap_t300_s20270206.opb",
+        "family": "F6_hybrid_f2_z_unsat",
+        "n_vars": 384,
+        "m_clauses": 284,
+        "ground_truth": "UNSAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 90,
+        "timed_out": true,
+        "raw_root_steps": 13443,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 5.0629
+      },
+      {
+        "label": "F6_hybrid_f2_z_unsat_trap_t600_s20274242.opb",
+        "family": "F6_hybrid_f2_z_unsat",
+        "n_vars": 783,
+        "m_clauses": 580,
+        "ground_truth": "UNSAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 30,
+        "timed_out": true,
+        "raw_root_steps": 100218,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 5.1366
+      },
+      {
+        "label": "g5_crit_n160_m100",
+        "family": "synthetic_g5",
+        "n_vars": 160,
+        "m_clauses": 100,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 320,
+        "timed_out": false,
+        "raw_root_steps": 610,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.5176,
+        "g_hyp": 5
+      },
+      {
+        "label": "g5_dense_n200_m130",
+        "family": "synthetic_g5",
+        "n_vars": 200,
+        "m_clauses": 130,
+        "ground_truth": "SAT",
+        "status": "TIMED_OUT_PROBE_SCAN",
+        "unsat": false,
+        "num_elims": 4,
+        "probes_run": 340,
+        "timed_out": true,
+        "raw_root_steps": 2017,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 5.0004,
+        "g_hyp": 5
+      },
+      {
+        "label": "g5_unsat_n90_m59",
+        "family": "synthetic_g5",
+        "n_vars": 90,
+        "m_clauses": 59,
+        "ground_truth": "UNSAT",
+        "status": "REFUTED_FLE",
+        "unsat": true,
+        "num_elims": 2,
+        "probes_run": 2,
+        "timed_out": false,
+        "raw_root_steps": 2142,
+        "pruned_root_steps": 370,
+        "pruned_combined_steps": 825,
+        "verified_pruned": true,
+        "pruned_root_step_counts": {
+          "ClauseAnnihilator": 62,
+          "ClauseF2Axiom": 40,
+          "F2Xor": 150,
+          "FailedLiteralElim": 2,
+          "SubstAnnihilator": 14,
+          "Deg3TransitivityAnnihilator": 90,
+          "ClauseMulAllZero": 11,
+          "EquivAnnihilatorZero": 1
+        },
+        "runtime_sec": 0.0086,
+        "g_hyp": 5
+      },
+      {
+        "label": "g6_crit_n220_m138",
+        "family": "synthetic_g6",
+        "n_vars": 220,
+        "m_clauses": 138,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 440,
+        "timed_out": false,
+        "raw_root_steps": 986,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.6601,
+        "g_hyp": 6
+      },
+      {
+        "label": "g6_dense_n260_m165",
+        "family": "synthetic_g6",
+        "n_vars": 260,
+        "m_clauses": 165,
+        "ground_truth": "SAT",
+        "status": "UNRESOLVED_FULL_SCAN",
+        "unsat": false,
+        "num_elims": 0,
+        "probes_run": 520,
+        "timed_out": false,
+        "raw_root_steps": 1134,
+        "pruned_root_steps": null,
+        "pruned_combined_steps": null,
+        "verified_pruned": null,
+        "pruned_root_step_counts": null,
+        "runtime_sec": 0.925,
+        "g_hyp": 6
+      }
+    ]
+  }
+}

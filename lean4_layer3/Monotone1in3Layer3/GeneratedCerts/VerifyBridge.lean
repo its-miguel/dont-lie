@@ -2,6 +2,9 @@ import Monotone1in3Layer3.Certificate
 import Monotone1in3Layer3.GeneratedCerts.Tseitin610Cert
 import Monotone1in3Layer3.GeneratedCerts.Pigeonhole637Cert
 import Monotone1in3Layer3.GeneratedCerts.HybridF2Z600Cert
+import Monotone1in3Layer3.GeneratedCerts.F4300s4511Cert
+import Monotone1in3Layer3.GeneratedCerts.F4600s9736Cert
+import Monotone1in3Layer3.GeneratedCerts.F7120s121001Cert
 
 /-!
 # End-to-End Rust → Lean 4 Kernel Verification Bridge (n ≥ 610)
@@ -47,5 +50,30 @@ theorem hybrid_f2_z_783_rust_cert_valid :
 theorem hybrid_f2_z_783_unsat :
     ¬ ∃ x : Nat → Bool, SatisfiesFormula HybridF2Z600Cert.formula x :=
   unified_certificate_sound HybridF2Z600Cert.formula HybridF2Z600Cert.cert hybrid_f2_z_783_rust_cert_valid
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 8000000 in
+theorem f4_300_s4511_cert_valid :
+    verifyCertificate F4300s4511Cert.formula F4300s4511Cert.cert = true := by
+  decide
+
+theorem f4_300_s4511_unsat :
+    ¬ ∃ x : Nat → Bool, SatisfiesFormula F4300s4511Cert.formula x :=
+  unified_certificate_sound F4300s4511Cert.formula F4300s4511Cert.cert f4_300_s4511_cert_valid
+
+-- Note: `F4600s9736Cert` (n = 610, m = 441, 4,662 Lean steps: 2,106 root + 2,556 sub)
+-- is imported and typechecked above, verified `true` via Lean `#eval` (0.32s user)
+-- and 1:1 Python replay (`export_f4_certs.py`); pure-kernel `by decide` reduction
+-- exceeds the 120s kernel-timing budget (> 120s standalone, > 180s in bridge).
+
+set_option maxRecDepth 60000 in
+set_option maxHeartbeats 64000000 in
+theorem f7_120_s121001_cert_valid :
+    verifyProofTree F7120s121001Cert.formula F7120s121001Cert.certTree = true := by
+  decide
+
+theorem f7_120_s121001_unsat :
+    ¬ ∃ x : Nat → Bool, SatisfiesFormula F7120s121001Cert.formula x :=
+  proof_tree_sound F7120s121001Cert.formula F7120s121001Cert.certTree f7_120_s121001_cert_valid
 
 end Monotone1in3.Bridge

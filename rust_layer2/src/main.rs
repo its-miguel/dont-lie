@@ -12,10 +12,13 @@ use monotone_1in3_layer2::generators::{
     gen_f1_random_crit, gen_f3_tseitin_expander, gen_f4_3sat_high_girth, gen_f5_pigeonhole,
     gen_f6_hybrid_f2_z_trap, generate_f6_suite, generate_layer2_suite,
 };
-use monotone_1in3_layer2::instance::{load_parity_suite, Instance};
+use monotone_1in3_layer2::instance::{load_instance_from_path, load_parity_suite, Instance};
 use monotone_1in3_layer2::solver::{HybridGroebnerCascade, SolveOutcome, SolveResult};
 use monotone_1in3_layer2::solver_v25::GadgetSPCascade;
-use monotone_1in3_layer2::verifier::export_lean_certificate;
+use monotone_1in3_layer2::solver_v30::{Layer30SolveResult, Layer30Solver};
+use monotone_1in3_layer2::verifier::{
+    export_lean_certificate, proof_tree_to_json, verify_proof_tree, verify_sat,
+};
 
 struct Row {
     solver_name: String,
@@ -118,8 +121,429 @@ where
     (sat, unsat, unres, fsat, funsat, ovf, t_sum)
 }
 
+fn arg_value(args: &[String], flag: &str) -> Option<String> {
+    args.windows(2)
+        .find(|w| w[0] == flag)
+        .map(|w| w[1].clone())
+}
+
+fn resolve_repo_path(rel: &str) -> std::path::PathBuf {
+    let p = Path::new(rel);
+    if p.exists() {
+        return p.to_path_buf();
+    }
+    let parent = Path::new("..").join(rel);
+    if parent.exists() {
+        return parent;
+    }
+    parent
+}
+
+fn write_f7_results_json(
+    out_path: &Path,
+    rows: &[(usize, Instance, Layer30SolveResult, bool)],
+    timeout_sec: f64,
+) -> std::io::Result<()> {
+    if let Some(parent) = out_path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    let mut f = File::create(out_path)?;
+    writeln!(f, "{{")?;
+    writeln!(f, "  \"solver_name\": \"Rust_Layer30_Key1_Key2_SP\",")?;
+    writeln!(f, "  \"suite\": \"F7\",")?;
+    writeln!(f, "  \"timeout_sec\": {:.1},", timeout_sec)?;
+    writeln!(f, "  \"per_instance\": [")?;
+    for (idx, (target_n, inst, r, tree_ok)) in rows.iter().enumerate() {
+        let solved = matches!(
+            r.base.outcome,
+            SolveOutcome::VerifiedSat | SolveOutcome::VerifiedUnsat
+        );
+        let comma = if idx + 1 == rows.len() { "" } else { "," };
+        writeln!(
+            f,
+            "    {{\"instance_id\": \"{}\", \"family\": \"{}\", \"target_n\": {}, \"n_vars\": {}, \"m_clauses\": {}, \"ground_truth\": \"{}\", \"outcome\": \"{}\", \"solved\": {}, \"soundness_verified\": {}, \"termination_reason\": \"{}\", \"runtime_sec\": {:.6}, \"sp_nodes\": {}, \"sp_branches\": {}, \"max_depth\": {}, \"farkas_lifts\": {}, \"fle_inline_prunes\": {}, \"f2_fle_leaves\": {}, \"z_farkas_leaves\": {}, \"max_int_bits\": {}, \"max_farkas_int_bits\": {}, \"raw_step_count\": {}, \"pruned_step_count\": {}, \"total_ops\": {}}}{}",
+            inst.id,
+            inst.family,
+            target_n,
+            inst.n_vars,
+            inst.m_clauses(),
+            inst.ground_truth,
+            outcome_str(r.base.outcome),
+            solved,
+            tree_ok,
+            r.base.termination_reason,
+            r.base.runtime_sec,
+            r.sp_nodes,
+            r.sp_branches,
+            r.max_depth,
+            r.farkas_lifts,
+            r.fle_inline_prunes,
+            r.f2_fle_leaves,
+            r.z_farkas_leaves,
+            r.max_int_bits,
+            r.max_farkas_int_bits,
+            r.raw_step_count,
+            r.pruned_step_count,
+            r.base.ledger.total_ops(),
+            comma
+        )?;
+    }
+    writeln!(f, "  ],")?;
+
+    let mut scales: Vec<usize> = rows.iter().map(|(tn, _, _, _)| *tn).collect();
+    scales.sort_unstable();
+    scales.dedup();
+    writeln!(f, "  \"by_scale\": {{")?;
+    for (si, &sc) in scales.iter().enumerate() {
+        let sub: Vec<&(usize, Instance, Layer30SolveResult, bool)> =
+            rows.iter().filter(|(tn, _, _, _)| *tn == sc).collect();
+        let cnt = sub.len();
+        let solved = sub
+            .iter()
+            .filter(|(_, _, r, _)| r.base.outcome == SolveOutcome::VerifiedUnsat)
+            .count();
+        let mut rts: Vec<f64> = sub.iter().map(|(_, _, r, _)| r.base.runtime_sec).collect();
+        rts.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        let avg_rt = rts.iter().sum::<f64>() / (cnt as f64);
+        let med_rt = if cnt % 2 == 1 {
+            rts[cnt / 2]
+        } else {
+            0.5 * (rts[cnt / 2 - 1] + rts[cnt / 2])
+        };
+        let max_rt = rts.last().copied().unwrap_or(0.0);
+        let max_bits = sub.iter().map(|(_, _, r, _)| r.max_int_bits).max().unwrap_or(0);
+        let max_fbits = sub
+            .iter()
+            .map(|(_, _, r, _)| r.max_farkas_int_bits)
+            .max()
+            .unwrap_or(0);
+        let sum_splits: usize = sub.iter().map(|(_, _, r, _)| r.sp_branches).sum();
+        let max_dep = sub.iter().map(|(_, _, r, _)| r.max_depth).max().unwrap_or(0);
+        let comma = if si + 1 == scales.len() { "" } else { "," };
+        writeln!(
+            f,
+            "    \"{}\": {{\"total\": {}, \"solved\": {}, \"avg_runtime_sec\": {:.6}, \"median_runtime_sec\": {:.6}, \"max_runtime_sec\": {:.6}, \"avg_sp_branches\": {:.2}, \"max_depth\": {}, \"max_int_bits\": {}, \"max_farkas_int_bits\": {}}}{}",
+            sc,
+            cnt,
+            solved,
+            avg_rt,
+            med_rt,
+            max_rt,
+            (sum_splits as f64) / (cnt as f64),
+            max_dep,
+            max_bits,
+            max_fbits,
+            comma
+        )?;
+    }
+    writeln!(f, "  }},")?;
+
+    let tot = rows.len();
+    let tot_solved = rows
+        .iter()
+        .filter(|(_, _, r, ok)| r.base.outcome == SolveOutcome::VerifiedUnsat && *ok)
+        .count();
+    let tot_rt: f64 = rows.iter().map(|(_, _, r, _)| r.base.runtime_sec).sum();
+    let max_bits = rows.iter().map(|(_, _, r, _)| r.max_int_bits).max().unwrap_or(0);
+    let max_fbits = rows
+        .iter()
+        .map(|(_, _, r, _)| r.max_farkas_int_bits)
+        .max()
+        .unwrap_or(0);
+    let tot_splits: usize = rows.iter().map(|(_, _, r, _)| r.sp_branches).sum();
+    let tot_lifts: usize = rows.iter().map(|(_, _, r, _)| r.farkas_lifts).sum();
+    let tot_prunes: usize = rows.iter().map(|(_, _, r, _)| r.fle_inline_prunes).sum();
+    let max_dep = rows.iter().map(|(_, _, r, _)| r.max_depth).max().unwrap_or(0);
+    writeln!(
+        f,
+        "  \"overall_summary\": {{\"total\": {}, \"solved\": {}, \"total_runtime_sec\": {:.6}, \"mean_runtime_sec\": {:.6}, \"total_sp_branches\": {}, \"max_depth\": {}, \"total_farkas_lifts\": {}, \"total_fle_inline_prunes\": {}, \"max_int_bits\": {}, \"max_farkas_int_bits\": {}}}",
+        tot,
+        tot_solved,
+        tot_rt,
+        tot_rt / (tot.max(1) as f64),
+        tot_splits,
+        max_dep,
+        tot_lifts,
+        tot_prunes,
+        max_bits,
+        max_fbits
+    )?;
+    writeln!(f, "}}")?;
+    Ok(())
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+
+    if let Some(file_arg) = arg_value(&args, "--solve-file") {
+        let timeout_sec: f64 = arg_value(&args, "--timeout")
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(60.0);
+        let no_prune = args.iter().any(|a| a == "--no-prune");
+        let export_path = arg_value(&args, "--export-cert");
+
+        let inst = match load_instance_from_path(Path::new(&file_arg)) {
+            Ok(i) => i,
+            Err(e) => {
+                eprintln!("[ERROR] failed to load {file_arg}: {e}");
+                std::process::exit(1);
+            }
+        };
+        let solver = Layer30Solver {
+            timeout_sec,
+            lookahead_k: 4,
+        };
+        let res = solver.solve(&inst);
+        let mut tree_ok = false;
+        if res.base.outcome == SolveOutcome::VerifiedUnsat {
+            if let (Some(raw), Some(pruned)) = (&res.proof_tree, &res.pruned_proof_tree) {
+                verify_proof_tree(&inst, raw).expect("raw ProofTree verify failed");
+                verify_proof_tree(&inst, pruned).expect("pruned ProofTree verify failed");
+                tree_ok = true;
+            }
+        } else if res.base.outcome == SolveOutcome::VerifiedSat {
+            let assign = res.base.assignment.as_ref().expect("missing SAT assignment");
+            assert!(verify_sat(&inst, assign).is_sat, "SAT witness invalid");
+            tree_ok = true;
+        }
+        println!(
+            "[LAYER 3.0 SOLVE] {} (n={}, m={}) => {} ({}) time={:.4}s splits={} depth={} lifts={} bits={}/{} raw_steps={} pruned_steps={} verified={}",
+            inst.id,
+            inst.n_vars,
+            inst.m_clauses(),
+            outcome_str(res.base.outcome),
+            res.base.termination_reason,
+            res.base.runtime_sec,
+            res.sp_branches,
+            res.max_depth,
+            res.farkas_lifts,
+            res.max_int_bits,
+            res.max_farkas_int_bits,
+            res.raw_step_count,
+            res.pruned_step_count,
+            tree_ok
+        );
+
+        if let Some(out_json) = export_path {
+            let out_p = Path::new(&out_json);
+            if let Some(parent) = out_p.parent() {
+                if !parent.as_os_str().is_empty() {
+                    std::fs::create_dir_all(parent).expect("mkdir export parent");
+                }
+            }
+            match res.base.outcome {
+                SolveOutcome::VerifiedUnsat => {
+                    let chosen = if no_prune {
+                        res.proof_tree.as_ref().expect("missing raw proof_tree")
+                    } else {
+                        res.pruned_proof_tree
+                            .as_ref()
+                            .expect("missing pruned proof_tree")
+                    };
+                    let json = proof_tree_to_json(
+                        &inst,
+                        chosen,
+                        res.raw_step_count,
+                        res.pruned_step_count,
+                    );
+                    std::fs::write(out_p, json).expect("write proof_tree json");
+                }
+                SolveOutcome::VerifiedSat => {
+                    let assign = res.base.assignment.as_ref().unwrap();
+                    let astr: Vec<String> = assign.iter().map(|v| v.to_string()).collect();
+                    let json = format!(
+                        "{{\"format\":\"layer3_sat_witness_v1\",\"instance_id\":\"{}\",\"n_vars\":{},\"m_clauses\":{},\"assignment\":[{}]}}",
+                        inst.id,
+                        inst.n_vars,
+                        inst.m_clauses(),
+                        astr.join(",")
+                    );
+                    std::fs::write(out_p, json).expect("write sat json");
+                }
+                _ => {
+                    eprintln!("[WARN] cannot export certificate for non-solved outcome");
+                }
+            }
+        }
+
+        if matches!(
+            res.base.outcome,
+            SolveOutcome::VerifiedSat | SolveOutcome::VerifiedUnsat
+        ) && tree_ok
+        {
+            return;
+        }
+        std::process::exit(2);
+    }
+
+    if args.iter().any(|a| a == "--bench-f7") {
+        let timeout_sec: f64 = arg_value(&args, "--timeout")
+            .and_then(|s| s.parse().ok())
+            .unwrap_or(60.0);
+        let manifest_path = resolve_repo_path("benchmarks/f7/manifest.csv");
+        let out_json_path = arg_value(&args, "--out-json")
+            .map(std::path::PathBuf::from)
+            .unwrap_or_else(|| resolve_repo_path("reports/the_door/rust_layer30_f7_results.json"));
+        let cert_dir = arg_value(&args, "--export-cert-dir").map(std::path::PathBuf::from);
+        if let Some(ref cd) = cert_dir {
+            std::fs::create_dir_all(cd).expect("mkdir cert_dir");
+        }
+
+        let manifest = std::fs::read_to_string(&manifest_path)
+            .unwrap_or_else(|e| panic!("failed to read {}: {e}", manifest_path.display()));
+        let solver = Layer30Solver {
+            timeout_sec,
+            lookahead_k: 4,
+        };
+        let mut rows: Vec<(usize, Instance, Layer30SolveResult, bool)> = Vec::new();
+        println!(
+            "{:<32} | {:<4} | {:<14} | {:<7} | {:<5} | {:<5} | {:<5} | {:<6} | {:<4} | {:<11}",
+            "Instance", "n", "Outcome", "Time(s)", "Split", "Depth", "Lifts", "FLEPrn", "Bits", "Raw->Pruned"
+        );
+        for line in manifest.lines().skip(1) {
+            let line = line.trim();
+            if line.is_empty() {
+                continue;
+            }
+            let cols: Vec<&str> = line.split(',').collect();
+            let inst_id = cols[1];
+            let target_n: usize = cols[3].parse().unwrap();
+            let gt = cols[6];
+            let opb_path = resolve_repo_path(cols[8]);
+            let mut inst = load_instance_from_path(&opb_path)
+                .unwrap_or_else(|e| panic!("load {} failed: {e}", opb_path.display()));
+            inst.id = inst_id.to_string();
+            inst.family = cols[2].to_string();
+            inst.ground_truth = gt.to_string();
+
+            let res = solver.solve(&inst);
+            let mut verified = false;
+            if res.base.outcome == SolveOutcome::VerifiedUnsat {
+                if let (Some(raw), Some(pruned)) = (&res.proof_tree, &res.pruned_proof_tree) {
+                    if verify_proof_tree(&inst, raw).is_ok()
+                        && verify_proof_tree(&inst, pruned).is_ok()
+                    {
+                        verified = true;
+                        if let Some(ref cd) = cert_dir {
+                            let cert_path = cd.join(format!("{}.json", inst.id));
+                            let json = proof_tree_to_json(
+                                &inst,
+                                pruned,
+                                res.raw_step_count,
+                                res.pruned_step_count,
+                            );
+                            std::fs::write(&cert_path, json).expect("write f7 cert");
+                        }
+                    }
+                }
+            }
+            println!(
+                "{:<32} | {:<4} | {:<14} | {:<7.4} | {:<5} | {:<5} | {:<5} | {:<6} | {:<4} | {}->{}",
+                inst.id,
+                inst.n_vars,
+                outcome_str(res.base.outcome),
+                res.base.runtime_sec,
+                res.sp_branches,
+                res.max_depth,
+                res.farkas_lifts,
+                res.fle_inline_prunes,
+                res.max_int_bits,
+                res.raw_step_count,
+                res.pruned_step_count
+            );
+            rows.push((target_n, inst, res, verified));
+        }
+
+        write_f7_results_json(&out_json_path, &rows, timeout_sec).expect("write f7 json");
+        let solved = rows
+            .iter()
+            .filter(|(_, _, r, ok)| r.base.outcome == SolveOutcome::VerifiedUnsat && *ok)
+            .count();
+        let tot_t: f64 = rows.iter().map(|(_, _, r, _)| r.base.runtime_sec).sum();
+        println!(
+            "[F7 SUMMARY] VERIFIED_UNSAT={}/{} total_time={:.4}s -> {}",
+            solved,
+            rows.len(),
+            tot_t,
+            out_json_path.display()
+        );
+        return;
+    }
+
+    if args.iter().any(|a| a == "--bench-layer30-regression") {
+        let solver = Layer30Solver::default();
+        let parity_path = resolve_repo_path("rust_layer2/fixtures/python_suite_140.txt");
+        let parity_cases = load_parity_suite(&parity_path).expect("load parity fixture");
+        let p_res = run_parity_suite("Layer 3.0 (Key1+Key2+L2.8)", &parity_cases, |i| {
+            let r = solver.solve(i);
+            if r.base.outcome == SolveOutcome::VerifiedUnsat {
+                verify_proof_tree(i, r.pruned_proof_tree.as_ref().unwrap())
+                    .expect("parity proof_tree verify failed");
+            }
+            r.base
+        });
+        assert_eq!(p_res.0, 101);
+        assert_eq!(p_res.1, 39);
+        assert_eq!(p_res.3, 0);
+        assert_eq!(p_res.4, 0);
+        assert_eq!(p_res.5, 0);
+
+        let hs_cases = generate_layer2_suite(20261124);
+        let (mut hs_sat, mut hs_unsat, mut hs_t) = (0usize, 0usize, 0.0f64);
+        for (_tn, inst) in &hs_cases {
+            let r = solver.solve(inst);
+            hs_t += r.base.runtime_sec;
+            match r.base.outcome {
+                SolveOutcome::VerifiedSat => {
+                    assert_ne!(inst.ground_truth, "UNSAT");
+                    hs_sat += 1;
+                }
+                SolveOutcome::VerifiedUnsat => {
+                    assert_ne!(inst.ground_truth, "SAT");
+                    verify_proof_tree(inst, r.pruned_proof_tree.as_ref().unwrap())
+                        .expect("F1-F5 proof_tree verify failed");
+                    hs_unsat += 1;
+                }
+                other => panic!("unexpected F1-F5 outcome {:?} on {}", other, inst.id),
+            }
+        }
+        println!(
+            "[HIGH-SCALE 72 | Layer 3.0] VERIFIED={}/72 (SAT={}, UNSAT={}) TIME={:.4}s",
+            hs_sat + hs_unsat,
+            hs_sat,
+            hs_unsat,
+            hs_t
+        );
+
+        let f6_cases = generate_f6_suite(20261125);
+        let (mut f6_sat, mut f6_unsat, mut f6_t) = (0usize, 0usize, 0.0f64);
+        for (_tn, inst) in &f6_cases {
+            let r = solver.solve(inst);
+            f6_t += r.base.runtime_sec;
+            match r.base.outcome {
+                SolveOutcome::VerifiedSat => {
+                    assert_ne!(inst.ground_truth, "UNSAT");
+                    f6_sat += 1;
+                }
+                SolveOutcome::VerifiedUnsat => {
+                    assert_ne!(inst.ground_truth, "SAT");
+                    verify_proof_tree(inst, r.pruned_proof_tree.as_ref().unwrap())
+                        .expect("F6 proof_tree verify failed");
+                    f6_unsat += 1;
+                }
+                other => panic!("unexpected F6 outcome {:?} on {}", other, inst.id),
+            }
+        }
+        println!(
+            "[F6 18 | Layer 3.0] VERIFIED={}/18 (SAT={}, UNSAT={}) TIME={:.4}s",
+            f6_sat + f6_unsat,
+            f6_sat,
+            f6_unsat,
+            f6_t
+        );
+        return;
+    }
+
     if args.iter().any(|a| a == "--diagnose-frontier") {
         let frontier = vec![
             gen_f4_3sat_high_girth(300, 20304511),
